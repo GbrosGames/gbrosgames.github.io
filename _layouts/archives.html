@@ -1,0 +1,24 @@
+---
+layout: gb
+---
+{% comment %} Chronicle index: every post, grouped by year. Also serves /archives/. {% endcomment %}
+<section class="section wrap">
+  <p class="eyebrow">{{ page.eyebrow | default: 'The Chronicle' }}</p>
+  <h1 class="display-2">{{ page.heading | default: page.title }}</h1>
+  <p class="body-lg muted">Patterns, tools and hard lessons from building games in Unity and C#.</p>
+  {% if page.show_cards %}
+    <div class="grid-3 section--tight">
+      {% for post in site.posts %}{% include gb-post-card.html post=post %}{% endfor %}
+    </div>
+  {% else %}
+    {% assign by_year = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+    {% for year in by_year %}
+      <h2 class="year">{{ year.name }}</h2>
+      <ul class="ledger">
+        {% for post in year.items %}
+          <li><span class="stamp">{{ post.date | date: '%d %b' }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  {% endif %}
+</section>

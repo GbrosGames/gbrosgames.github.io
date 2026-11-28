@@ -1,0 +1,27 @@
+<footer class="footer">
+  <div class="divider" aria-hidden="true"><span></span><i>⁂</i><span></span></div>
+  <div class="footer__inner">
+    <a href="{{ '/' | relative_url }}" class="footer__logo" aria-label="{{ site.title }} home">
+      <img src="{{ '/assets/img/brand/logo-wide.png' | relative_url }}" alt="GBros Games Studio" width="208" height="112">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          {% for item in site.data.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a href="https://github.com/{{ site.github.username }}" rel="noopener">GitHub</a></li>
+          <li><a href="https://twitter.com/{{ site.twitter.username }}" rel="noopener">X / Twitter</a></li>
+          <li><a href="https://www.instagram.com/gbrosgames/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/GbrosGames" rel="noopener">Facebook</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © {{ 'now' | date: '%Y' }} {{ site.social.name }}. Forged in C# and candlelight.</p>
+</footer>

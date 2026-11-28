@@ -1,0 +1,9 @@
+{% assign p = include.post %}
+{% assign words = p.content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+<a class="card card--link" href="{{ p.url | relative_url }}">
+  <span class="eyebrow">{{ p.categories | first | default: 'Chronicle' }}</span>
+  <h3 class="card__title">{{ p.title }}</h3>
+  <p class="card__body">{{ p.content | strip_html | truncatewords: 26 }}</p>
+  <span class="card__foot"><span>{{ minutes }} min</span><span>{{ p.date | date: '%d %b %Y' }}</span></span>
+</a>

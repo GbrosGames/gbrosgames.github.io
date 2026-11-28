@@ -1,0 +1,70 @@
+---
+layout: gb
+body_class: page-home
+---
+<section class="hero">
+  <div class="hero__light" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <img class="hero__mark" src="{{ '/assets/img/brand/logo-shield.png' | relative_url }}" alt="" width="220" height="220">
+    <div class="hero__text">
+      <p class="eyebrow">From the workshop · Est. MMXVIII</p>
+      <h1 class="display-1 hero__title">Two brothers.<br>One forge.</h1>
+      <p class="body-lg hero__lede">An indie studio drawing games and Unity tools in shadow and C#.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ '/toolkit/' | relative_url }}">Explore The Toolkit &nbsp;→</a>
+        <a class="btn btn--secondary" href="{{ '/chronicle/' | relative_url }}">Read The Chronicle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split">
+  <div class="split__main">
+    <p class="eyebrow">Act I — The Tools</p>
+    <h2 class="display-3">GBros Toolkit</h2>
+    <p class="body-lg muted">The instruments we forged for our own games, cut down and polished for yours. A Unity asset distilled from years of production code.</p>
+    <ul class="feature-list">
+      <li><span class="feature-list__k">Watchers</span> live debugging boards inside the editor</li>
+      <li><span class="feature-list__k">Commands</span> serializable conditions and actions, wired in the inspector</li>
+      <li><span class="feature-list__k">Reactive</span> pausable, time-based observables for gameplay loops</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn--secondary" href="{{ '/toolkit/' | relative_url }}">See The Toolkit</a>
+      <a class="btn btn--ghost" href="mailto:{{ site.social.email }}?subject=GBros%20Toolkit">notify me</a>
+    </div>
+  </div>
+  <aside class="card card--featured split__aside">
+    <span class="badge badge--gold"><span class="dot"></span>Now Forging</span>
+    <h3 class="card__title">GBros Toolkit</h3>
+    <p class="card__body">Coming to the Unity Asset Store. Sign for word and you will be among the first to hold it.</p>
+    <span class="card__foot"><span>Unity 2022.3+</span><span>v0.x-pre</span></span>
+  </aside>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span></span><i>†</i><span></span></div>
+
+<section class="section wrap teaser">
+  <p class="eyebrow">Act II — The Game</p>
+  <h2 class="display-2">A new title is taking shape.</h2>
+  <p class="body-lg muted teaser__lede">Medieval. Candlelit. Built on the combat system we have been forging for years. More when it is ready, not before.</p>
+  <div class="actions actions--center">
+    <a class="btn btn--secondary" href="{{ '/game/' | relative_url }}">Enter The Dark</a>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+
+<section class="section wrap">
+  <div class="section__head">
+    <div>
+      <p class="eyebrow">Act III — The Chronicle</p>
+      <h2 class="display-3">Notes from the workbench</h2>
+    </div>
+    <a class="link-more" href="{{ '/chronicle/' | relative_url }}">Read the chronicle →</a>
+  </div>
+  <div class="grid-3">
+    {% for post in site.posts limit: 3 %}
+      {% include gb-post-card.html post=post %}
+    {% endfor %}
+  </div>
+</section>
