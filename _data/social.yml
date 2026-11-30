@@ -1,0 +1,10 @@
+# Studio channels. Drives the footer "Elsewhere" column and the Studio page.
+- title: YouTube
+  url: https://www.youtube.com/@gbrosgamesstudio
+- title: X
+  url: https://x.com/GbrosGames
+- title: GitHub
+  url: https://github.com/GbrosGames
+- title: RSS
+  url: /feed.xml
+  local: true

@@ -84,13 +84,13 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .hero__light--center { background: radial-gradient(circle at 50% 30%, rgba(230,180,85,.12), transparent 45%); }
 .hero--game { background: radial-gradient(circle at 50% 30%, var(--gold-ember) 0%, #0a0608 40%, var(--bg-canvas) 75%); }
 .hero__grid { position: relative; display: grid; grid-template-columns: 260px 1fr; gap: var(--space-8); align-items: center; }
-.hero__mark { width: 260px; mix-blend-mode: screen; }
+.hero__mark { width: 240px; max-width: 100%; mix-blend-mode: screen; }
 .hero__title { margin-bottom: var(--space-5); }
 .hero__lede { color: var(--fg-2); max-width: 34ch; }
 .hero__center { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .hero__center .hero__lede { max-width: 46ch; }
 .hero__center .badge { margin-bottom: var(--space-5); }
-.hero__sword { width: 200px; mix-blend-mode: screen; margin-bottom: var(--space-6); }
+.hero__sword { width: 520px; max-width: 100%; mix-blend-mode: screen; margin-bottom: var(--space-6); }
 .hero--product .wrap { position: relative; }
 .hero--product .badge { margin-bottom: var(--space-5); }
 .specs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
@@ -227,7 +227,7 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .footer__inner { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-5); display: flex; justify-content: space-between; gap: var(--space-7); flex-wrap: wrap; }
 .footer__logo { border: 0; }
 .footer__logo:hover { border: 0; }
-.footer__logo img { width: 260px; mix-blend-mode: screen; }
+.footer__logo img { width: 400px; max-width: 100%; height: auto; mix-blend-mode: screen; }
 .footer__cols { display: flex; gap: var(--space-8); }
 .footer__cols ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
 .footer__cols a { color: var(--fg-2); font-size: var(--fs-sm); }
@@ -241,7 +241,7 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
   .ledger-dl > div { grid-template-columns: 1fr; gap: var(--space-1); }
   .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .hero__grid { grid-template-columns: 1fr; gap: var(--space-6); }
-  .hero__mark { width: 140px; }
+  .hero__mark { width: 160px; }
   .section { padding-top: var(--space-8); padding-bottom: var(--space-8); }
 }
 @media (max-width: 720px) {

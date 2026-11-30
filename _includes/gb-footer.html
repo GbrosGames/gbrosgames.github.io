@@ -2,7 +2,7 @@
   <div class="divider" aria-hidden="true"><span></span><i>⁂</i><span></span></div>
   <div class="footer__inner">
     <a href="{{ '/' | relative_url }}" class="footer__logo" aria-label="{{ site.title }} home">
-      <img src="{{ '/assets/img/brand/logo-horizontal-wide.webp' | relative_url }}" alt="GBros Games Studio" width="260" height="66">
+      <img src="{{ '/assets/img/brand/logo-horizontal.webp' | relative_url }}" alt="GBros Games Studio" width="400" height="166">
     </a>
     <div class="footer__cols">
       <div>
@@ -14,11 +14,7 @@
       <div>
         <p class="label">Elsewhere</p>
         <ul>
-          <li><a href="https://github.com/{{ site.github.username }}" rel="noopener">GitHub</a></li>
-          <li><a href="https://twitter.com/{{ site.twitter.username }}" rel="noopener">X / Twitter</a></li>
-          <li><a href="https://www.instagram.com/gbrosgames/" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/GbrosGames" rel="noopener">Facebook</a></li>
-          <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+          {% for s in site.data.social %}<li><a href="{% if s.local %}{{ s.url | relative_url }}{% else %}{{ s.url }}{% endif %}"{% unless s.local %} rel="noopener"{% endunless %}>{{ s.title }}</a></li>{% endfor %}
         </ul>
       </div>
     </div>
