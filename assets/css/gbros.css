@@ -34,7 +34,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .nav__inner { height: 56px; max-width: 1160px; margin: 0 auto; padding: 0 var(--space-5); display: flex; align-items: center; gap: var(--space-6); }
 .nav__brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 13px; letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--fg-1); border: 0; }
 .nav__brand:hover { color: var(--fg-1); border: 0; }
-.nav__shield { width: 32px; height: 32px; mix-blend-mode: screen; } /* logos ship on black with a baked glow: screen drops the black */
+.nav__shield { width: auto; height: 32px; filter: drop-shadow(0 0 6px rgba(230,150,50,.45)); }
 .nav__links { display: flex; gap: var(--space-5); margin-left: auto; }
 .nav__links a { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: var(--fw-medium); color: var(--fg-2); padding: 4px 0; }
 .nav__links a:hover { color: var(--fg-1); border-bottom-color: var(--border-2); }
@@ -84,20 +84,19 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .hero__light--center { background: radial-gradient(circle at 50% 30%, rgba(230,180,85,.12), transparent 45%); }
 .hero--game { background: radial-gradient(circle at 50% 30%, var(--gold-ember) 0%, #0a0608 40%, var(--bg-canvas) 75%); }
 .hero__grid { position: relative; display: grid; grid-template-columns: 260px 1fr; gap: var(--space-8); align-items: center; }
-.hero__mark { width: 240px; max-width: 100%; mix-blend-mode: screen; }
+.hero__mark { width: 220px; max-width: 100%; height: auto; }
 .hero__title { margin-bottom: var(--space-5); }
 .hero__lede { color: var(--fg-2); max-width: 34ch; }
 .hero__center { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .hero__center .hero__lede { max-width: 46ch; }
 .hero__center .badge { margin-bottom: var(--space-5); }
-.hero__sword { width: 520px; max-width: 100%; mix-blend-mode: screen; margin-bottom: var(--space-6); }
+.hero__sword { width: 480px; max-width: 100%; height: auto; margin-bottom: var(--space-7); }
 .hero--product .wrap { position: relative; }
 .hero--product .badge { margin-bottom: var(--space-5); }
 .specs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
 
 @keyframes emerge { from { opacity: 0; transform: translateY(8px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
 .hero__text, .hero__center > *, .hero--product .wrap > * { animation: emerge var(--dur-cinematic) var(--ease-emerge) both; }
-.hero__sword { animation: none; } /* an animated parent would isolate it and break mix-blend-mode */
 .hero__mark { animation: emerge var(--dur-cinematic) var(--ease-emerge) both; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -227,7 +226,7 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .footer__inner { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-5); display: flex; justify-content: space-between; gap: var(--space-7); flex-wrap: wrap; }
 .footer__logo { border: 0; }
 .footer__logo:hover { border: 0; }
-.footer__logo img { width: 400px; max-width: 100%; height: auto; mix-blend-mode: screen; }
+.footer__logo img { width: 340px; max-width: 100%; height: auto; }
 .footer__cols { display: flex; gap: var(--space-8); }
 .footer__cols ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
 .footer__cols a { color: var(--fg-2); font-size: var(--fs-sm); }
@@ -255,15 +254,10 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
   .footer__cols { gap: var(--space-6); }
 }
 
-/* Brand logos ship on a near-black plate with a baked amber glow. `screen` drops the black;
-   on the wide lockup a radial mask also feathers the plate's edges. */
-.footer__logo img {
-  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
-          mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
+/* Brand logos are transparent cream marks; the torchlight glow is drawn here, so it never gets boxed in. */
+.hero__mark, .hero__sword, .footer__logo img {
+  filter: drop-shadow(0 0 1px rgba(255,220,160,.6)) drop-shadow(0 0 18px rgba(230,150,50,.5)) drop-shadow(0 0 56px rgba(200,110,30,.4));
 }
-.hero__mark, .hero__sword {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-          mask-composite: intersect;
-}
+/* `emerge` animates filter, which would wipe the glow; logos rise without it. */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero__mark, .hero__sword { animation-name: rise; }
