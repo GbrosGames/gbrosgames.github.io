@@ -16,10 +16,12 @@ pitch_close: "Not for glory. Not for conquest. For survival."
 # Concept art. Drop new images in assets/img/game/ and add a line here.
 concept:
   - src: /assets/img/game/concept-01.webp
-    caption: "The Imbued knight. A monster's magic stone burns in his chest."
+    caption: "Elderglen at dusk, sheltered beneath the last light of its core."
   - src: /assets/img/game/concept-02.webp
     caption: "The fading core of Elderglen, and the barrier it can no longer hold."
   - src: /assets/img/game/concept-03.webp
+    caption: "The Imbued knight. A monster's magic stone burns in his chest."
+  - src: /assets/img/game/concept-04.webp
     caption: "Dungeon-born materials at the workbench: crystal dust, enchanted steel, core machinery."
 
 world:
