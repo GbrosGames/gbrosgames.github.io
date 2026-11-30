@@ -5,39 +5,41 @@ body_class: page-home
 <section class="hero">
   <div class="hero__light" aria-hidden="true"></div>
   <div class="wrap hero__grid">
-    <img class="hero__mark" src="{{ '/assets/img/brand/logo-shield.png' | relative_url }}" alt="" width="220" height="220">
+    <img class="hero__mark" src="{{ '/assets/img/brand/logo-small.webp' | relative_url }}" alt="GBros Games shield" width="260" height="260">
     <div class="hero__text">
       <p class="eyebrow">From the workshop · Est. MMXVIII</p>
       <h1 class="display-1 hero__title">Two brothers.<br>One forge.</h1>
       <p class="body-lg hero__lede">An indie studio drawing games and Unity tools in shadow and C#.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="{{ '/toolkit/' | relative_url }}">Explore The Toolkit &nbsp;→</a>
+        <a class="btn btn--primary" href="#work">See Our Work &nbsp;→</a>
         <a class="btn btn--secondary" href="{{ '/chronicle/' | relative_url }}">Read The Chronicle</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section wrap split">
+{% assign t = site.data.toolkit %}
+<section class="section wrap split" id="work">
   <div class="split__main">
     <p class="eyebrow">Act I — The Tools</p>
-    <h2 class="display-3">GBros Toolkit</h2>
-    <p class="body-lg muted">The instruments we forged for our own games, cut down and polished for yours. A Unity asset distilled from years of production code.</p>
+    <h2 class="display-3">{{ t.name }}</h2>
+    <p class="hero__tagline">{{ t.tagline }}</p>
+    <p class="body-lg muted">{{ t.subtitle }}</p>
     <ul class="feature-list">
-      <li><span class="feature-list__k">Watchers</span> live debugging boards inside the editor</li>
-      <li><span class="feature-list__k">Commands</span> serializable conditions and actions, wired in the inspector</li>
-      <li><span class="feature-list__k">Reactive</span> pausable, time-based observables for gameplay loops</li>
+      <li><span class="feature-list__k">Spline geometry</span> offset, boolean, distribute and reshape paths</li>
+      <li><span class="feature-list__k">Inspector-driven</span> components in ordered layers, realtime preview</li>
+      <li><span class="feature-list__k">Burst-fast</span> native jobs, seeded and reproducible</li>
     </ul>
     <div class="actions">
       <a class="btn btn--secondary" href="{{ '/toolkit/' | relative_url }}">See The Toolkit</a>
-      <a class="btn btn--ghost" href="mailto:{{ site.social.email }}?subject=GBros%20Toolkit">notify me</a>
+      <a class="btn btn--ghost" href="mailto:{{ site.social.email }}?subject=Gbros%20Toolkit">get notified</a>
     </div>
   </div>
   <aside class="card card--featured split__aside">
     <span class="badge badge--gold"><span class="dot"></span>Now Forging</span>
-    <h3 class="card__title">GBros Toolkit</h3>
+    <h3 class="card__title">Splines in, levels out.</h3>
     <p class="card__body">Coming to the Unity Asset Store. Sign for word and you will be among the first to hold it.</p>
-    <span class="card__foot"><span>Unity 2022.3+</span><span>v0.x-pre</span></span>
+    <span class="card__foot"><span>Unity 6000.6+</span><span>URP 17.6</span></span>
   </aside>
 </section>
 

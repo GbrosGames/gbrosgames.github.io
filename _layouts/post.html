@@ -12,11 +12,11 @@ body_class: page-post
     <p class="post__meta">
       <span class="stamp">{{ page.date | date: '%d %b %Y' }}</span>
       <span class="stamp">{{ minutes }} min read</span>
-      {% for tag in page.tags %}<a class="badge" href="{{ '/tags/' | append: tag | slugify | append: '/' | relative_url }}">{{ tag }}</a>{% endfor %}
+      {% for tag in page.tags %}<a class="badge" href="{% assign tslug = tag | slugify %}{{ '/tags/' | append: tslug | append: '/' | relative_url }}">{{ tag }}</a>{% endfor %}
     </p>
   </header>
   <div class="prose">
-    {{ content }}
+    {{ content | replace: '<img src=', '<img loading="lazy" data-proofer-ignore src=' }}
   </div>
   <div class="divider" aria-hidden="true"><span></span><i>†</i><span></span></div>
   <nav class="post__pager" aria-label="More from the chronicle">

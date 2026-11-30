@@ -21,5 +21,12 @@
     {{ content }}
   </main>
   {% include gb-footer.html %}
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
 </body>
 </html>

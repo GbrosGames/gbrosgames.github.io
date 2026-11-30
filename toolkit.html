@@ -1,70 +1,144 @@
 ---
 layout: gb
-title: GBros Toolkit
+title: Gbros Toolkit
 permalink: /toolkit/
-description: A Unity asset distilled from the GBros Games production code. Coming soon to the Unity Asset Store.
+description: Procedural spline tools for Unity 6, built on Burst and driven from the Inspector. Coming soon to the Unity Asset Store.
 ---
-{% comment %} PLACEHOLDER product page. Copy, feature list and specs are drafts to be replaced before launch. {% endcomment %}
+{% comment %} Copy lives in _data/toolkit.yml. Video and gallery show placeholders until filled in there. {% endcomment %}
+{% assign t = site.data.toolkit %}
+{% capture notify %}mailto:{{ site.social.email }}?subject=Gbros%20Toolkit{% endcapture %}
+
 <section class="hero hero--product">
   <div class="hero__light" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="badge badge--gold"><span class="dot"></span>Now Forging</span>
-    <h1 class="display-1 hero__title">GBros<br>Toolkit</h1>
-    <p class="body-lg hero__lede">The instruments behind our own games. Hand-cut for Unity, tempered in production.</p>
+    <span class="badge badge--gold"><span class="dot"></span>Now Forging · Unity 6</span>
+    <h1 class="display-1 hero__title">{{ t.name }}</h1>
+    <p class="hero__tagline">{{ t.tagline }}</p>
+    <p class="body-lg hero__lede">{{ t.subtitle }}</p>
     <div class="actions">
-      <a class="btn btn--primary" href="mailto:{{ site.social.email }}?subject=GBros%20Toolkit">Sign For Word &nbsp;→</a>
-      <span class="btn btn--disabled" aria-disabled="true">Asset Store — Soon</span>
+      <a class="btn btn--primary" href="{{ notify }}">Get Notified &nbsp;→</a>
+      {% if t.store_url != "" %}
+        <a class="btn btn--secondary" href="{{ t.store_url }}" rel="noopener">View On The Asset Store</a>
+      {% else %}
+        <span class="btn btn--disabled" aria-disabled="true">Asset Store — Soon</span>
+      {% endif %}
     </div>
-    <p class="specs"><span class="stamp">Unity 2022.3 LTS+</span><span class="stamp">C# · .NET Standard 2.1</span><span class="stamp">Editor + Runtime</span></p>
+    <p class="specs">{% for s in t.specs %}<span class="stamp">{{ s }}</span>{% endfor %}</p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="video">
+    {% if t.video_youtube_id != "" %}
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ t.video_youtube_id }}" title="{{ t.name }} trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    {% else %}
+      <div class="video__placeholder">
+        <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="label">Promo video</span>
+        <span class="caption">Striking flint… the trailer is in the forge.</span>
+      </div>
+    {% endif %}
+  </div>
+  <p class="body-lg one-liner">{{ t.one_liner }}</p>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span></span><i>†</i><span></span></div>
+
+<section class="section wrap">
+  <p class="eyebrow">The longer story</p>
+  <h2 class="display-3">A third route</h2>
+  <p class="body-lg muted measure">{{ t.story_intro }}</p>
+  <div class="grid-2 section--tight">
+    {% for s in t.story %}
+      <div class="card">
+        <span class="eyebrow">{{ forloop.index | prepend: '0' }}</span>
+        <h3 class="card__title">{{ s.title }}</h3>
+        <p class="card__body">{{ s.body }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="section__head">
+    <div>
+      <p class="eyebrow">From the Editor</p>
+      <h2 class="display-3">Gallery</h2>
+    </div>
+  </div>
+  <div class="gallery">
+    {% for g in t.gallery %}
+      <figure class="gallery__item">
+        {% if g.src != "" %}
+          <img src="{{ g.src | relative_url }}" alt="{{ g.caption }}" loading="lazy">
+        {% else %}
+          <div class="gallery__placeholder" aria-hidden="true"><span class="stamp">{{ forloop.index | prepend: 'IMG_0' }}</span></div>
+        {% endif %}
+        <figcaption class="caption">{{ g.caption }}</figcaption>
+      </figure>
+    {% endfor %}
   </div>
 </section>
 
 <section class="section wrap">
   <p class="eyebrow">What lies within</p>
-  <h2 class="display-3">Three tools, one forge</h2>
-  <div class="grid-3 section--tight">
-    <div class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-      <h3 class="card__title">Watchers</h3>
-      <p class="card__body">Boards, cards and containers that show any value live in the editor. No more hunting through hierarchies and logs.</p>
-      <a class="link-more" href="{{ site.posts | where: 'title', 'Watchers' | map: 'url' | first | relative_url }}">read the chronicle →</a>
-    </div>
-    <div class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 17.5-11-11V3h3.5l11 11"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>
-      <h3 class="card__title">Commands</h3>
-      <p class="card__body">Conditions and commands built on SerializeReference. Compose behaviour in the inspector, test it in seconds.</p>
-      <a class="link-more" href="{{ site.posts | where_exp: 'p', "p.title contains 'SerializeReference'" | map: 'url' | first | relative_url }}">read the chronicle →</a>
-    </div>
-    <div class="card">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14 0-5.5 3-7 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-      <h3 class="card__title">Reactive</h3>
-      <p class="card__body">PowerObservables and a message broker: pausable, time-based streams that keep gameplay loops honest.</p>
-      <a class="link-more" href="{{ site.posts | where_exp: 'p', "p.title contains 'PowerObservables'" | map: 'url' | first | relative_url }}">read the chronicle →</a>
-    </div>
+  <h2 class="display-3">Features</h2>
+  <div class="grid-3 section--tight features">
+    {% for f in t.features %}
+      <div>
+        <h3 class="h3">{{ f.title }}</h3>
+        <ul class="ticks">
+          {% for i in f.items %}<li>{{ i | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
   </div>
 </section>
 
-<section class="section wrap split">
+<div class="divider wrap" aria-hidden="true"><span></span><i>⁂</i><span></span></div>
+
+<section class="section wrap split split--top">
   <div class="split__main">
-    <p class="eyebrow">In the hand</p>
-    <h2 class="display-3">Written the way we write it</h2>
-    <p class="body-lg muted">Fluent, typed, and readable a year later. The same code style we use in our .NET day jobs, carried into Unity.</p>
+    <p class="eyebrow">Who it's for</p>
+    <h2 class="display-3">Made for builders of worlds</h2>
+    <ul class="feature-list">
+      {% for a in t.audience %}<li><span class="feature-list__k">{{ a.who }}</span> {{ a.why }}</li>{% endfor %}
+    </ul>
   </div>
   <div class="split__aside">
-<pre class="codeblock"><code><span class="c">// Watch a value live, no inspector digging</span>
-<span class="k">var</span> board = Watchers.<span class="f">Board</span>(<span class="s">"Combat"</span>);
-board.<span class="f">Watch</span>(<span class="s">"Stamina"</span>, () =&gt; player.Stamina)
-     .<span class="f">WithCard</span>(<span class="s">"Player"</span>);</code></pre>
-    <p class="caption">Illustrative snippet. Final API to be confirmed.</p>
+    <p class="eyebrow">Why Gbros Toolkit</p>
+    <dl class="ledger-dl">
+      {% for w in t.why %}<div><dt>{{ w.want }}</dt><dd>{{ w.get }}</dd></div>{% endfor %}
+    </dl>
   </div>
 </section>
 
-<section class="section wrap">
-  <p class="eyebrow">Letters from the workshop</p>
-  <h2 class="display-3">Questions, answered</h2>
-  <dl class="faq">
-    <dt>When will it be released?</dt><dd>When it is ready. Sign for word and you will hear first.</dd>
-    <dt>Which Unity versions are supported?</dt><dd>We target the current LTS. Exact support will be listed at launch.</dd>
-    <dt>Is source code included?</dt><dd>To be decided. Placeholder answer.</dd>
-  </dl>
+<section class="section wrap split split--top">
+  <div class="split__main">
+    <p class="eyebrow">What's next</p>
+    <h2 class="display-3">One toolkit, many modules</h2>
+    <p class="body-lg muted">{{ t.roadmap.intro }}</p>
+    <ol class="roadmap">
+      {% for m in t.roadmap.modules %}
+        <li><span class="roadmap__name">{{ m.name }}</span><span class="badge{% if m.badge == 'gold' %} badge--gold{% endif %}"><span class="dot"></span>{{ m.state }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <aside class="card split__aside">
+    <span class="label">Requirements</span>
+    <ul class="ticks ticks--sm">
+      {% for r in t.requirements %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+  </aside>
+</section>
+
+<section class="cta-band">
+  <div class="hero__light hero__light--center" aria-hidden="true"></div>
+  <div class="wrap hero__center">
+    <h2 class="display-2">{{ t.cta.title }}</h2>
+    <p class="body-lg muted">{{ t.cta.body }}</p>
+    <div class="actions actions--center">
+      <a class="btn btn--primary" href="{{ notify }}">Get Notified &nbsp;→</a>
+    </div>
+  </div>
 </section>

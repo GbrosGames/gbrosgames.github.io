@@ -6,6 +6,6 @@ layout: gb
   <h1 class="display-2">{{ page.title }}</h1>
   <div class="chips">
     {% assign cats = site.categories | sort %}
-    {% for c in cats %}<a class="badge" href="{{ '/categories/' | append: c[0] | slugify | append: '/' | relative_url }}">{{ c[0] }} <span class="count">{{ c[1].size }}</span></a>{% endfor %}
+    {% for c in cats %}<a class="badge" href="{% assign cslug = c[0] | slugify %}{{ '/categories/' | append: cslug | append: '/' | relative_url }}">{{ c[0] }} <span class="count">{{ c[1].size }}</span></a>{% endfor %}
   </div>
 </section>

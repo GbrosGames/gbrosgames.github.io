@@ -1,5 +1,9 @@
 # Primary navigation. Order here is order on screen.
 # `match` is the URL prefix that marks the link as active.
+- title: Home
+  url: /
+  match: /
+  exact: true
 - title: Toolkit
   url: /toolkit/
   match: /toolkit/
