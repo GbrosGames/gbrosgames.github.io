@@ -261,3 +261,15 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 /* `emerge` animates filter, which would wipe the glow; logos rise without it. */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .hero__mark, .hero__sword { animation-name: rise; }
+
+/* ---------- Game page ---------- */
+.pitch-close { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wider); color: var(--gold-flare); }
+.concept { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.concept__item { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.concept__item:first-child { grid-column: 1 / -1; }
+.concept__item a { border: 0; display: block; }
+.concept__item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border-1); box-shadow: var(--shadow-1); }
+.card__body p { margin: 0 0 var(--space-3); }
+.card__body p:last-child { margin-bottom: 0; }
+.pillars { row-gap: var(--space-6); }
+@media (max-width: 900px) { .concept { grid-template-columns: minmax(0, 1fr); } }
