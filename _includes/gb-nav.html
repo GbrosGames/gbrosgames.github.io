@@ -9,7 +9,8 @@
         {% assign active = false %}
         {% if item.exact %}{% if page.url == item.match or page.url == '/index.html' %}{% assign active = true %}{% endif %}{% elsif page.url contains item.match %}{% assign active = true %}{% endif %}
         {% if item.match == '/chronicle/' and page.layout == 'post' %}{% assign active = true %}{% endif %}
-        <a href="{{ item.url | relative_url }}"{% if active %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% capture cls %}{% if item.exact %}nav__home{% endif %}{% if active %} is-active{% endif %}{% endcapture %}{% assign cls = cls | strip %}
+        <a href="{{ item.url | relative_url }}"{% if cls != '' %} class="{{ cls }}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
     <a class="btn btn--primary btn--sm nav__cta" href="mailto:{{ site.social.email }}?subject=Word%20from%20the%20workshop">Sign for Word</a>

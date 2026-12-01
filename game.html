@@ -49,7 +49,7 @@ description: A dark medieval fantasy roguelike where civilization survives on th
   </div>
 </section>
 
-<div class="divider wrap" aria-hidden="true"><span></span><i>†</i><span></span></div>
+{% include gb-divider.html class="wrap" %}
 
 <section class="section wrap">
   <p class="eyebrow">The World</p>
@@ -73,7 +73,7 @@ description: A dark medieval fantasy roguelike where civilization survives on th
   </div>
 </section>
 
-<div class="divider wrap" aria-hidden="true"><span></span><i>⁂</i><span></span></div>
+{% include gb-divider.html class="wrap" %}
 
 <section class="section wrap">
   <p class="eyebrow">Game Pillars</p>
@@ -86,9 +86,14 @@ description: A dark medieval fantasy roguelike where civilization survives on th
 <section class="cta-band">
   <div class="hero__light hero__light--center" aria-hidden="true"></div>
   <div class="wrap hero__center">
-    <p class="eyebrow">Our Vision</p>
-    {% for v in g.vision %}<p class="body-lg muted measure">{{ v }}</p>{% endfor %}
-    <h2 class="display-3">{{ g.benediction }}</h2>
+    <div class="vision">
+      <p class="eyebrow">Our Vision</p>
+      <div class="vision__body">
+        {% for v in g.vision %}<p>{{ v }}</p>{% endfor %}
+      </div>
+      {% include gb-divider.html class="vision__rule" %}
+      <h2 class="vision__benediction">{{ g.benediction }}</h2>
+    </div>
     <div class="actions actions--center">
       <a class="btn btn--primary" href="{{ notify }}">Sign For Word &nbsp;→</a>
     </div>

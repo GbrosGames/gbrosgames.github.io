@@ -18,7 +18,7 @@ body_class: page-post
   <div class="prose">
     {{ content | replace: '<img src=', '<img loading="lazy" data-proofer-ignore src=' }}
   </div>
-  <div class="divider" aria-hidden="true"><span></span><i>†</i><span></span></div>
+  {% include gb-divider.html %}
   <nav class="post__pager" aria-label="More from the chronicle">
     {% if page.previous %}<a class="card card--link" href="{{ page.previous.url | relative_url }}"><span class="label">Earlier</span><span class="card__title card__title--sm">{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a class="card card--link pager--next" href="{{ page.next.url | relative_url }}"><span class="label">Later</span><span class="card__title card__title--sm">{{ page.next.title }}</span></a>{% endif %}
