@@ -1,0 +1,145 @@
+# Content for /toolkit/. Source: gbros-toolkit-pitch.md
+# Edit copy here; the layout lives in toolkit.html.
+
+name: Gbros Toolkit
+tagline: Draw the shape. Let the toolkit build the level.
+subtitle: Procedural spline tools for Unity 6, built on Burst and driven from the Inspector.
+one_liner: >-
+  Gbros Toolkit turns splines into level layouts: offset them, cut and merge them,
+  split areas into regions and reshape paths, all as small Inspector components that
+  regenerate the moment you move a knot.
+short: >-
+  Sketch a boundary, a road or a river as a spline, and Gbros Toolkit does the geometry.
+  Offset shapes into borders and shoulders, combine them with boolean operations, partition
+  areas into regions, and route paths around obstacles. Every step is a component you stack
+  in the hierarchy, every input is configurable in the Inspector, and the heavy lifting runs
+  in Burst-compiled jobs.
+
+specs:
+  - Unity 6000.6+
+  - URP 17.6
+  - Burst + native collections
+  - Full C# source
+
+# Asset Store link. Leave empty until the store page is live.
+store_url: ""
+
+# Promo video. Set to a YouTube video id (e.g. dQw4w9WgXcQ) to replace the placeholder.
+video_youtube_id: ""
+
+# Editor screenshots. Drop files in /assets/img/toolkit/ and set `src`.
+gallery:
+  - src: ""
+    caption: Offset a closed shape into borders and shoulders
+  - src: ""
+    caption: Boolean union, difference, intersection and XOR
+  - src: ""
+    caption: Partition an area into weighted regions
+  - src: ""
+    caption: Obstacle avoidance on a road spline
+  - src: ""
+    caption: Execution layers reading top to bottom in the hierarchy
+  - src: ""
+    caption: Executable Diagnostics, step by step
+
+story_intro: >-
+  Procedural levels usually fail in one of two ways: hand-written scripts nobody else can tune,
+  or node graphs that turn into spaghetti by week three. Gbros Toolkit takes a third route.
+
+story:
+  - title: Your level is a recipe you can read
+    body: >-
+      Each operation is a small component: offset, boolean, distribute, bridge, split. Components
+      run in ordered execution layers (Start, Create, Edit, Decorate and more), so the hierarchy
+      reads top to bottom like a build script. Change a source spline, a setting or a seed, and
+      realtime preview regenerates the result in the Editor.
+  - title: Inputs are providers, not hard-coded numbers
+    body: >-
+      Any setting can come from a constant, a random range, a curve, another object or a value
+      computed earlier in the chain. Over a hundred ready-made value providers ship in the box,
+      picked from a searchable type picker. Designers tune without code; programmers extend with
+      a clean C# API and full source.
+  - title: Fast where it matters
+    body: >-
+      Generation paths run as Burst-compiled jobs on native collections, and the Executable
+      Diagnostics window shows exactly where time, GC and memory go, step by step, Burst jobs included.
+  - title: Reproducible by design
+    body: >-
+      Seeded random streams can be locked per stream, so the same seed gives the same level every
+      time, and a different seed gives you a new one.
+
+features:
+  - title: Spline geometry
+    items:
+      - "**Offset** closed shapes with rounded, square or mitered corners"
+      - "**Boolean operations**: union, difference, intersection and XOR, applied in order"
+      - "**Build splines** from procedural points and polygons (stars, circles, hexes and more)"
+      - "**Distribute inside areas**: partition a shape into weighted regions with radial sectors, straight cuts, clipped rectangular grids or weighted power diagrams"
+      - "**Path modifiers**: deterministic shape randomization, spline arrays, obstacle avoidance (separate output or in place) and paired bridge boundaries"
+      - "**Workflow tools**: resize, knot randomization, area-ranked selection and intersection-based splitting"
+      - "**Knot connections**: link knots across spline containers for aligned joins, offsets, chains and T/X junctions"
+  - title: Core framework
+    items:
+      - Ordered execution layers with per-component ordering and realtime preview
+      - Over 100 composable value providers for points, polygons, splines, meshes, masks and plain values
+      - "Async command system: sequences, parallel groups, conditions, repeat, delay and timeout, triggered from Inspector buttons or UnityEvents"
+      - Point domains with per-point attributes and an Attribute Domain Viewer with CSV import
+      - Seeded, lockable random streams for reproducible results
+      - Change detection that regenerates content when source splines or transforms move
+      - "Executable Diagnostics window: time, GC and memory per step"
+      - Motion system with Timeline clips and bindings for transforms, renderers and UI
+      - "Gbros Inspector: attribute-driven UI Toolkit Inspector with groups, tabs, buttons and conditional fields"
+  - title: Getting started
+    items:
+      - "**Intro Hub**: an Editor window that checks installed versions and sets up the Inspector define symbols for the build targets you choose"
+      - "**Eight workflow samples**, from a one-component offset to a full area-authoring chain, each with a scene, a guide and things to try"
+      - Offline manual for every product, plus a step-by-step installation guide
+
+audience:
+  - who: Level designers
+    why: who want procedural layouts they can steer by hand, not a black box that rolls dice
+  - who: Technical artists
+    why: who want to tune generation in the Inspector and see the result immediately
+  - who: Gameplay and tools programmers
+    why: who want a performant, well-structured C# foundation to build their own generators on
+  - who: Small teams and solo developers
+    why: who need open worlds, arenas, roads or dungeon outlines without hand-placing every edge
+
+why:
+  - want: Speed
+    get: Burst jobs and native collections in the hot paths
+  - want: Control
+    get: Every parameter exposed in the Inspector, every step visible in the hierarchy
+  - want: Iteration
+    get: "Realtime preview and change detection: move a knot, see the level"
+  - want: Repeatability
+    get: Seeded random streams you can lock
+  - want: Ownership
+    get: Full C# source, namespaced and split into assembly definitions
+  - want: Room to grow
+    get: One toolkit that gains new modules over time
+
+roadmap:
+  intro: >-
+    Gbros Toolkit grows by modules. Everything new builds on the same Core, so what you learn
+    today keeps paying off.
+  modules:
+    - name: Core + Splines
+      state: Now Forging
+      badge: gold
+    - name: Meshes
+      state: Next
+      badge: default
+    - name: Grids & Graphs
+      state: Planned
+      badge: default
+
+requirements:
+  - Unity 6000.6 or newer
+  - Universal Render Pipeline (URP) 17.6
+  - Tested on Windows Editor and Windows x64 standalone
+  - Two free Git packages installed before import (UniTask and Burst Triangulator); the installation guide walks you through it
+
+cta:
+  title: Stop placing every edge by hand.
+  body: Gbros Toolkit is coming to the Unity Asset Store.

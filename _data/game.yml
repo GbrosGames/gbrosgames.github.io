@@ -1,0 +1,77 @@
+# Copy for /game/, taken from GBros_Game_Pitch.md (editorial notes left out on purpose).
+title: "Untitled: Act I"
+epigraph: "Death is not the end. But neither is it salvation."
+hero: "A dark medieval fantasy roguelike where civilization survives on the power of ever-changing dungeons. Bound to a fading core, descend into the darkness, reclaim your strength and keep the last light of Elderglen alive."
+
+pitch:
+  - "A dark medieval fantasy roguelike set in a world where humanity survives by harnessing the very power that threatens to destroy it."
+  - "Dungeons appeared without warning. From their depths came monsters, and within their hearts lay something far more valuable: an extraordinary source of magic."
+  - "Centuries of discovery transformed this threat into the foundation of civilization. Cities rose around dungeons. Magic reshaped craftsmanship, warfare and everyday life. Nations fought for control of a resource upon which their survival depended."
+  - "And eventually, humanity learned to turn the power of the dungeons upon itself."
+  - "You are one of the Imbued Ones, a knight carrying a monster's magic stone within your chest. Recognized by the dungeons as one of their own, you can receive their blessings and return from death under certain conditions."
+  - "But even your power has its limits."
+  - "Bound to the fading core of a remote village, with your memories shattered and its protective barrier weakening, you must descend into the ever-changing depths of its dungeon."
+pitch_close: "Not for glory. Not for conquest. For survival."
+
+# Concept art. Drop new images in assets/img/game/ and add a line here.
+concept:
+  - src: /assets/img/game/concept-01.webp
+    caption: "Elderglen at dusk, sheltered beneath the last light of its core."
+  - src: /assets/img/game/concept-02.webp
+    caption: "The fading core of Elderglen, and the barrier it can no longer hold."
+  - src: /assets/img/game/concept-03.webp
+    caption: "The Imbued knight. A monster's magic stone burns in his chest."
+  - src: /assets/img/game/concept-04.webp
+    caption: "Dungeon-born materials at the workbench: crystal dust, enchanted steel, core machinery."
+
+world:
+  - title: A Civilization Built Upon Its Own Curse
+    body:
+      - "At the heart of every dungeon lies a core. Remove it, and the dungeon falls dormant. Harness its power, and it can protect an entire settlement from the monsters roaming beyond its borders."
+      - "But extracted cores slowly lose their power, while the dungeons eventually create new ones. Humanity must return to the depths, again and again, to sustain the civilization it has built."
+      - "From isolated villages to the mighty Circled Cities, entire societies depend upon this fragile cycle. Those who control the cores command wealth, influence and power. Those without them struggle to survive."
+  - title: Magic That Shapes Civilization
+    body:
+      - "Magic is more than a weapon. It is an essential resource woven into everyday life."
+      - "Smiths work enchanted materials. Mages discover new ways to power machinery. Herbalists study the strange properties of dungeon-grown ingredients. Guilds organize expeditions for the resources upon which communities depend."
+      - "Every dungeon holds distinct materials, creating opportunities for trade, craftsmanship and discovery, but also competition and conflict."
+      - "Humanity has learned to exploit this power. It has yet to understand it."
+  - title: The Imbued Ones
+    body:
+      - "Born from a controversial chapter of human experimentation, the Imbued Ones bridge the boundary between humanity and monsters."
+      - "Through the implantation of a magic stone, those who survive the procedure gain access to the blessings of the dungeons. Bound to a core, they can return from death when slain within the domain of core magic."
+      - "But beyond that domain, death remains real. Their gift is conditional, their existence dependent upon a power they do not fully comprehend."
+      - "When humanity borrows the nature of monsters to survive, what does it risk becoming?"
+  - title: Dungeons That Never Stand Still
+    body:
+      - "Active dungeons shift between expeditions. Familiar passages disappear, new paths emerge, and their inhabitants grow increasingly dangerous."
+      - "Each dungeon retains its own identity and distinctive resources, even as its architecture changes. Their origins remain unknown, their connection to the cores unexplained."
+      - "They are not merely places of danger. They are the central mystery of the world."
+
+act:
+  title: "Act I: The Fading Light"
+  body:
+    - "Your story begins in Elderglen, a remote village living beneath the protection of a dwindling core."
+    - "Sent to secure its future, you are ambushed before you can fulfill your mission. A Core Mage saves your life through an unprecedented act of magic, leaving you bound to the village's fading core."
+    - "Your memories are fractured. Your former strength is lost. Your fate is now intertwined with that of the people you were sent to protect."
+    - "Beyond the village lies the Goblin Keep, a shifting dungeon whose depths hold the power Elderglen needs to survive."
+    - "Within the village, life continues. The blacksmith shapes steel, the herbalist prepares remedies, the tavern shelters adventurers, and the guild organizes expeditions into the dark."
+    - "They each have their own stories, ambitions and reasons to endure. Your journey begins among them, with a single purpose: keep the light alive."
+
+pillars:
+  - title: Weighty Combat
+    body: "Every strike has a cost. Timing, patience, positioning and knowing when to retreat matter more than reckless aggression."
+  - title: Death With Meaning
+    body: "Resurrection belongs to the world's lore. Your connection to a core explains why you can return, while the limits of that connection preserve the consequences of death."
+  - title: Ever-Changing Depths
+    body: "Explore shifting dungeons, discover their distinctive resources and receive blessings that connect each expedition to the deeper mysteries of the world."
+  - title: A World Beyond the Dungeon
+    body: "The dungeon and the settlement are two sides of the same existence. Adventurers bring back resources, craftsmen turn them into tools for survival, and communities depend upon the cycle continuing."
+  - title: Discovery Through Worldbuilding
+    body: "Uncover a world through its people, professions, history, customs and contradictions. Discover not only what the dungeons can offer, but what their existence has done to humanity."
+
+vision:
+  - "We believe the most compelling fantasy worlds are those in which magic has consequences, power has a price, and gameplay and narrative reinforce one another."
+  - "We want to create a world that feels coherent beyond the player's immediate journey: a place where a blacksmith, a mage and an adventurer all inhabit the same system of survival, each experiencing its costs differently."
+  - "A world worth exploring not only for what lies in the next chamber, but for what lies behind the existence of the chamber itself."
+benediction: "By the Core's light, may tomorrow bring hope."

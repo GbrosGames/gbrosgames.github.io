@@ -1,0 +1,26 @@
+---
+layout: gb
+body_class: page-post
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="{{ '/chronicle/' | relative_url }}">← The Chronicle</a>
+    <p class="eyebrow">{{ page.categories | join: ' · ' | default: 'Chronicle' }}</p>
+    <h1 class="post__title">{{ page.title }}</h1>
+    <p class="post__meta">
+      <span class="stamp">{{ page.date | date: '%d %b %Y' }}</span>
+      <span class="stamp">{{ minutes }} min read</span>
+      {% for tag in page.tags %}<a class="badge" href="{% assign tslug = tag | slugify %}{{ '/tags/' | append: tslug | append: '/' | relative_url }}">{{ tag }}</a>{% endfor %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content | replace: '<img src=', '<img loading="lazy" data-proofer-ignore src=' }}
+  </div>
+  {% include gb-divider.html %}
+  <nav class="post__pager" aria-label="More from the chronicle">
+    {% if page.previous %}<a class="card card--link" href="{{ page.previous.url | relative_url }}"><span class="label">Earlier</span><span class="card__title card__title--sm">{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="card card--link pager--next" href="{{ page.next.url | relative_url }}"><span class="label">Later</span><span class="card__title card__title--sm">{{ page.next.title }}</span></a>{% endif %}
+  </nav>
+</article>

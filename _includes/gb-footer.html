@@ -1,0 +1,23 @@
+<footer class="footer">
+  {% include gb-divider.html %}
+  <div class="footer__inner">
+    <a href="{{ '/' | relative_url }}" class="footer__logo" aria-label="{{ site.title }} home">
+      <img src="{{ '/assets/img/brand/logo-horizontal.webp' | relative_url }}" alt="GBros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          {% for item in site.data.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          {% for s in site.data.social %}<li><a class="footer__social" href="{% if s.local %}{{ s.url | relative_url }}{% else %}{{ s.url }}{% endif %}"{% unless s.local %} rel="noopener"{% endunless %}><img data-proofer-ignore src="{{ '/assets/img/social/' | append: s.icon | append: '.webp' | relative_url }}" alt="" width="22" height="22" loading="lazy">{{ s.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © {{ 'now' | date: '%Y' }} {{ site.social.name }}. Forged in C# and candlelight.</p>
+</footer>

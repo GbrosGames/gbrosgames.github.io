@@ -1,0 +1,101 @@
+---
+layout: gb
+title: The Game
+permalink: /game/
+description: A dark medieval fantasy roguelike where civilization survives on the power of ever-changing dungeons.
+---
+{% comment %} Copy lives in _data/game.yml (from the game pitch). Concept art in assets/img/game/. {% endcomment %}
+{% assign g = site.data.game %}
+{% capture notify %}mailto:{{ site.social.email }}?subject=Word%20of%20the%20game{% endcapture %}
+
+<section class="hero hero--game">
+  <div class="hero__light hero__light--center" aria-hidden="true"></div>
+  <div class="wrap hero__center">
+    <img class="hero__sword" src="{{ '/assets/img/brand/logo-horizontal.webp' | relative_url }}" alt="GBros Games Studio" width="480" height="223">
+    <span class="badge badge--wine"><span class="dot"></span>In The Forge</span>
+    <h1 class="display-1 hero__title">Untitled<br>— Act I —</h1>
+    <p class="hero__tagline">{{ g.epigraph }}</p>
+    <p class="body-lg hero__lede">{{ g.hero }}</p>
+    <div class="actions actions--center">
+      <a class="btn btn--primary" href="{{ notify }}">Sign For Word &nbsp;→</a>
+      <span class="btn btn--disabled" aria-disabled="true">Wishlist On Steam — Soon</span>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap wrap--prose">
+  <p class="eyebrow">The Pitch</p>
+  <h2 class="display-3">Civilization was built upon its own curse</h2>
+  <div class="prose">
+    {% for p in g.pitch %}<p>{{ p }}</p>{% endfor %}
+    <p class="pitch-close">{{ g.pitch_close }}</p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="section__head">
+    <div>
+      <p class="eyebrow">From the sketchbook</p>
+      <h2 class="display-3">Concept Art</h2>
+    </div>
+  </div>
+  <div class="concept">
+    {% for c in g.concept %}
+      <figure class="concept__item">
+        <a href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.caption }}" width="960" height="540" loading="lazy"></a>
+        <figcaption class="caption">{{ c.caption }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+
+{% include gb-divider.html class="wrap" %}
+
+<section class="section wrap">
+  <p class="eyebrow">The World</p>
+  <h2 class="display-3">The darkness giveth. The darkness taketh.</h2>
+  <div class="grid-2 section--tight">
+    {% for w in g.world %}
+      <div class="card">
+        <span class="eyebrow">{{ forloop.index | prepend: '0' }}</span>
+        <h3 class="card__title">{{ w.title }}</h3>
+        <div class="card__body">{% for p in w.body %}<p>{{ p }}</p>{% endfor %}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section wrap wrap--prose">
+  <p class="eyebrow">The Story</p>
+  <h2 class="display-3">{{ g.act.title }}</h2>
+  <div class="prose">
+    {% for p in g.act.body %}<p>{{ p }}</p>{% endfor %}
+  </div>
+</section>
+
+{% include gb-divider.html class="wrap" %}
+
+<section class="section wrap">
+  <p class="eyebrow">Game Pillars</p>
+  <h2 class="display-3">What we are forging</h2>
+  <div class="grid-3 section--tight pillars">
+    {% for p in g.pillars %}<div><h3 class="h3">{{ p.title }}</h3><p class="body-sm">{{ p.body }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="hero__light hero__light--center" aria-hidden="true"></div>
+  <div class="wrap hero__center">
+    <div class="vision">
+      <p class="eyebrow">Our Vision</p>
+      <div class="vision__body">
+        {% for v in g.vision %}<p>{{ v }}</p>{% endfor %}
+      </div>
+      {% include gb-divider.html class="vision__rule" %}
+      <h2 class="vision__benediction">{{ g.benediction }}</h2>
+    </div>
+    <div class="actions actions--center">
+      <a class="btn btn--primary" href="{{ notify }}">Sign For Word &nbsp;→</a>
+    </div>
+  </div>
+</section>
