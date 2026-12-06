@@ -1,24 +1,30 @@
-# Content for /toolkit/. Source: gbros-toolkit-pitch.md
+# Content for /toolkit/. Source: gbros-toolkit-pitch-full.md
 # Edit copy here; the layout lives in toolkit.html.
 
 name: Gbros Toolkit
-tagline: Draw the shape. Let the toolkit build the level.
-subtitle: Procedural spline tools for Unity 6, built on Burst and driven from the Inspector.
+tagline: Draw the shape. Let the toolkit build the world.
+subtitle: Procedural splines, meshes, foliage and surfaces for Unity 6, built on Burst and driven from the Inspector.
 one_liner: >-
-  Gbros Toolkit turns splines into level layouts: offset them, cut and merge them,
-  split areas into regions and reshape paths, all as small Inspector components that
-  regenerate the moment you move a knot.
+  Gbros Toolkit turns a few authored splines into a finished scene: shaped areas, walls, roofs,
+  cliffs, sculpted terrain, painted surfaces and wind-blown grass, all built from small Inspector
+  components that regenerate the moment you move a knot.
 short: >-
-  Sketch a boundary, a road or a river as a spline, and Gbros Toolkit does the geometry.
-  Offset shapes into borders and shoulders, combine them with boolean operations, partition
-  areas into regions, and route paths around obstacles. Every step is a component you stack
-  in the hierarchy, every input is configurable in the Inspector, and the heavy lifting runs
-  in Burst-compiled jobs.
+  Sketch a boundary, a road or a river as a spline, and Gbros Toolkit builds the rest. Offset and
+  combine shapes, turn them into meshes with matching colliders, raise walls and straight-skeleton
+  roofs, sculpt metaball caves, run mesh booleans, paint the ground with layered PBR materials, and
+  cover it in GPU-instanced foliage that sways in the wind and bends underfoot. Every step is a
+  component you stack in the hierarchy, every input is configurable in the Inspector, and the heavy
+  lifting runs in Burst-compiled jobs.
+# Used by social cards and anywhere a single sentence is needed.
+social: >-
+  Gbros Toolkit for Unity 6: turn splines into terrain, walls, roofs, painted ground and wind-blown
+  grass with Burst-fast components you tune in the Inspector.
 
 specs:
   - Unity 6000.6+
   - URP 17.6
   - Burst + native collections
+  - GPU-instanced foliage
   - Full C# source
 
 # Asset Store link. Leave empty until the store page is live.
@@ -27,109 +33,169 @@ store_url: ""
 # Promo video. Set to a YouTube video id (e.g. dQw4w9WgXcQ) to replace the placeholder.
 video_youtube_id: ""
 
+# The four modules, in the order a scene is built. One Core runs them all.
+modules:
+  intro: >-
+    Splines define the layout. Meshes give it form. Surface Layers and Textures give it material.
+    Foliage brings it to life. One Core runs them all, so every module speaks the same language.
+  items:
+    - name: Splines
+      role: The layout
+      body: Offset, combine, partition and route shapes. Boundaries, roads and rivers become the plan of the scene.
+    - name: Meshes
+      role: The form
+      body: Area surfaces, walls, stairs, cliffs, roofs, metaball volumes and mesh booleans, with matching colliders.
+    - name: Surfaces
+      role: The material
+      body: Layered PBR surfaces with blended transitions, identical on generated meshes and painted ground.
+    - name: Foliage
+      role: The life
+      body: GPU-instanced grass and flowers that sway in the ambient wind and bend underfoot.
+
 # Editor screenshots. Drop files in /assets/img/toolkit/ and set `src`.
 gallery:
   - src: ""
-    caption: Offset a closed shape into borders and shoulders
+    caption: From a few splines to a finished scene
   - src: ""
-    caption: Boolean union, difference, intersection and XOR
+    caption: Boolean union, difference, intersection and XOR on splines
   - src: ""
-    caption: Partition an area into weighted regions
+    caption: Walls and a straight-skeleton roof from one footprint
   - src: ""
-    caption: Obstacle avoidance on a road spline
+    caption: Metaball caves with runtime sculpting
   - src: ""
-    caption: Execution layers reading top to bottom in the hierarchy
+    caption: Surface Layers blending on generated meshes and painted ground
   - src: ""
-    caption: Executable Diagnostics, step by step
+    caption: GPU-instanced grass in the wind, bending underfoot
 
 story_intro: >-
-  Procedural levels usually fail in one of two ways: hand-written scripts nobody else can tune,
+  Procedural worlds usually fail in one of two ways: hand-written scripts nobody else can tune,
   or node graphs that turn into spaghetti by week three. Gbros Toolkit takes a third route.
 
 story:
-  - title: Your level is a recipe you can read
+  - title: Your scene is a recipe you can read
     body: >-
-      Each operation is a small component: offset, boolean, distribute, bridge, split. Components
-      run in ordered execution layers (Start, Create, Edit, Decorate and more), so the hierarchy
-      reads top to bottom like a build script. Change a source spline, a setting or a seed, and
-      realtime preview regenerates the result in the Editor.
+      Each operation is a small component: offset, boolean, extrude, subdivide, elevate, paint,
+      scatter. Components run in ordered execution layers (Start, Create, Edit, Decorate and more),
+      so the hierarchy reads top to bottom like a build script. Change a source spline, a setting or
+      a seed, and realtime preview regenerates the result in the Editor.
   - title: Inputs are providers, not hard-coded numbers
     body: >-
       Any setting can come from a constant, a random range, a curve, another object or a value
-      computed earlier in the chain. Over a hundred ready-made value providers ship in the box,
-      picked from a searchable type picker. Designers tune without code; programmers extend with
-      a clean C# API and full source.
+      computed earlier in the chain. Hundreds of ready-made value providers ship in the box, picked
+      from a searchable type picker. Designers tune without code; programmers extend with a clean
+      C# API and full source.
   - title: Fast where it matters
     body: >-
-      Generation paths run as Burst-compiled jobs on native collections, and the Executable
-      Diagnostics window shows exactly where time, GC and memory go, step by step, Burst jobs included.
+      Generation paths run as Burst-compiled jobs on native collections, foliage renders through GPU
+      instancing, and the Executable Diagnostics window shows exactly where time, GC and memory go,
+      step by step, Burst jobs included.
   - title: Reproducible by design
     body: >-
-      Seeded random streams can be locked per stream, so the same seed gives the same level every
+      Seeded random streams can be locked per stream, so the same seed gives the same world every
       time, and a different seed gives you a new one.
 
 features:
-  - title: Spline geometry
+  - title: Splines
+    role: The layout
     items:
       - "**Offset** closed shapes with rounded, square or mitered corners"
       - "**Boolean operations**: union, difference, intersection and XOR, applied in order"
-      - "**Build splines** from procedural points and polygons (stars, circles, hexes and more)"
+      - "**Build splines** from procedural points and polygons"
       - "**Distribute inside areas**: partition a shape into weighted regions with radial sectors, straight cuts, clipped rectangular grids or weighted power diagrams"
-      - "**Path modifiers**: deterministic shape randomization, spline arrays, obstacle avoidance (separate output or in place) and paired bridge boundaries"
+      - "**Path modifiers**: deterministic shape randomization, spline arrays, obstacle avoidance and paired bridge boundaries"
       - "**Workflow tools**: resize, knot randomization, area-ranked selection and intersection-based splitting"
       - "**Knot connections**: link knots across spline containers for aligned joins, offsets, chains and T/X junctions"
+  - title: Meshes
+    role: The form
+    items:
+      - "**Procedural mesh providers**: primitives, polygons, ribbons, sweeps, rocks and rock formations, crystals, cliffs, mushrooms, trees and tree crowns"
+      - "**Spline to mesh**: area surfaces with holes and layers, walls, stairs and railings, palisades, repeated modules along a path, and matching colliders"
+      - "**Straight-skeleton roofs** from single, courtyard and compound footprints"
+      - "**Metaball meshes**: editable implicit surfaces from primitives, points, polygons, splines and meshes, with runtime sculpting and chunked rebuilds"
+      - "**Mesh booleans** powered by Manifold, with cap materials and synchronized colliders, plus a BSP fallback"
+      - "**Mesh editing**: subdivision, bend, noise deformation, elevation, vertex painting and normal projection, each limited by spatial influences (sphere, box, polygon, path, spline, mesh or composite)"
+      - "**Surface conforming**: shrink-wrap splines onto meshes, align them to surfaces and raise or sink ground along a path"
+      - "**Scatter** content across generated surfaces and point sources"
+      - "**Spline decals** projected onto generated surfaces"
+  - title: Surfaces & textures
+    role: The material
+    items:
+      - "**Surface Layers**: unlimited authored layers, each with a Base PBR surface and optional Top and Bottom surfaces"
+      - Blended layer transitions with shared profiles, width, noise and height, identical on generated meshes and painted textures
+      - Faceted, smooth and bevel-weighted normals, independent from material transitions
+      - "**Texture mask painting**: rasterize spline zones into masks with ordered blend modes and GPU accumulation"
+  - title: Foliage
+    role: The life
+    items:
+      - "**GPU-instanced foliage** for grass and flowers, decorated onto any point set"
+      - Coverage modes, scale ranges, billboards, optional LOD and culling
+      - "**Ambient wind** and a world-space **trample map** with moving tramplers"
   - title: Core framework
+    role: The engine
     items:
       - Ordered execution layers with per-component ordering and realtime preview
-      - Over 100 composable value providers for points, polygons, splines, meshes, masks and plain values
+      - Composable value providers for points, polygons, splines, meshes, masks and plain values
       - "Async command system: sequences, parallel groups, conditions, repeat, delay and timeout, triggered from Inspector buttons or UnityEvents"
       - Point domains with per-point attributes and an Attribute Domain Viewer with CSV import
       - Seeded, lockable random streams for reproducible results
-      - Change detection that regenerates content when source splines or transforms move
+      - Change detection that regenerates content when source splines, meshes or transforms move
       - "Executable Diagnostics window: time, GC and memory per step"
       - Motion system with Timeline clips and bindings for transforms, renderers and UI
       - "Gbros Inspector: attribute-driven UI Toolkit Inspector with groups, tabs, buttons and conditional fields"
   - title: Getting started
+    role: The way in
     items:
       - "**Intro Hub**: an Editor window that checks installed versions and sets up the Inspector define symbols for the build targets you choose"
-      - "**Eight workflow samples**, from a one-component offset to a full area-authoring chain, each with a scene, a guide and things to try"
-      - Offline manual for every product, plus a step-by-step installation guide
+      - "**Over 20 sample packs**, from a one-component offset to a complete house shell, each with scenes, a guide and things to try"
+      - Example components that show how to write your own generators
+      - Offline manual for every module, plus a step-by-step installation guide
 
 audience:
   - who: Level designers
     why: who want procedural layouts they can steer by hand, not a black box that rolls dice
-  - who: Technical artists
-    why: who want to tune generation in the Inspector and see the result immediately
+  - who: Environment and technical artists
+    why: who want terrain, structures, materials and foliage they can tune in the Inspector and see change immediately
   - who: Gameplay and tools programmers
     why: who want a performant, well-structured C# foundation to build their own generators on
   - who: Small teams and solo developers
-    why: who need open worlds, arenas, roads or dungeon outlines without hand-placing every edge
+    why: who need open worlds, villages, arenas or caves without modelling and placing every piece by hand
 
 why:
   - want: Speed
-    get: Burst jobs and native collections in the hot paths
+    get: Burst jobs, native collections and GPU-instanced foliage
   - want: Control
     get: Every parameter exposed in the Inspector, every step visible in the hierarchy
   - want: Iteration
-    get: "Realtime preview and change detection: move a knot, see the level"
+    get: "Realtime preview and change detection: move a knot, see the world"
+  - want: Consistency
+    get: One material system shared by meshes and painted ground
   - want: Repeatability
     get: Seeded random streams you can lock
   - want: Ownership
     get: Full C# source, namespaced and split into assembly definitions
   - want: Room to grow
-    get: One toolkit that gains new modules over time
+    get: One Core that new modules plug into
 
 roadmap:
   intro: >-
-    Gbros Toolkit grows by modules. Everything new builds on the same Core, so what you learn
-    today keeps paying off.
+    Gbros Toolkit keeps growing. Grid and graph tools are planned as future modules, built on the
+    same Core, so what you learn today keeps paying off.
   modules:
-    - name: Core + Splines
-      state: Now Forging
+    - name: Core
+      state: In the toolkit
+      badge: gold
+    - name: Splines
+      state: In the toolkit
       badge: gold
     - name: Meshes
-      state: Next
-      badge: default
+      state: In the toolkit
+      badge: gold
+    - name: Surfaces & Textures
+      state: In the toolkit
+      badge: gold
+    - name: Foliage
+      state: In the toolkit
+      badge: gold
     - name: Grids & Graphs
       state: Planned
       badge: default
@@ -138,6 +204,7 @@ requirements:
   - Unity 6000.6 or newer
   - Universal Render Pipeline (URP) 17.6
   - Tested on Windows Editor and Windows x64 standalone
+  - Mesh booleans with Manifold run on Windows x64, macOS, Linux x64 and Android ARM64; on iOS and WebGL, bake in the Editor or use the BSP mode
   - Two free Git packages installed before import (UniTask and Burst Triangulator); the installation guide walks you through it
 
 cta:

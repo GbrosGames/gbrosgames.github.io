@@ -2,7 +2,7 @@
 layout: gb
 title: Gbros Toolkit
 permalink: /toolkit/
-description: Procedural spline tools for Unity 6, built on Burst and driven from the Inspector. Coming soon to the Unity Asset Store.
+description: Procedural splines, meshes, foliage and surfaces for Unity 6, built on Burst and driven from the Inspector. Coming soon to the Unity Asset Store.
 ---
 {% comment %} Copy lives in _data/toolkit.yml. Video and gallery show placeholders until filled in there. {% endcomment %}
 {% assign t = site.data.toolkit %}
@@ -40,6 +40,21 @@ description: Procedural spline tools for Unity 6, built on Burst and driven from
     {% endif %}
   </div>
   <p class="body-lg one-liner">{{ t.one_liner }}</p>
+</section>
+
+<section class="section wrap">
+  <p class="eyebrow">From line to landscape</p>
+  <h2 class="display-3">Four modules, one Core</h2>
+  <p class="body-lg muted measure">{{ t.modules.intro }}</p>
+  <div class="grid-4 section--tight modules">
+    {% for m in t.modules.items %}
+      <div class="card module">
+        <span class="eyebrow">{{ m.role }}</span>
+        <h3 class="card__title">{{ m.name }}</h3>
+        <p class="card__body">{{ m.body }}</p>
+      </div>
+    {% endfor %}
+  </div>
 </section>
 
 {% include gb-divider.html class="wrap" %}
@@ -86,6 +101,7 @@ description: Procedural spline tools for Unity 6, built on Burst and driven from
   <div class="grid-3 section--tight features">
     {% for f in t.features %}
       <div>
+        <span class="eyebrow">{{ f.role }}</span>
         <h3 class="h3">{{ f.title }}</h3>
         <ul class="ticks">
           {% for i in f.items %}<li>{{ i | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}

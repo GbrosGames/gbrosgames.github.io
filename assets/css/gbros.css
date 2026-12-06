@@ -196,6 +196,9 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .measure { max-width: 62ch; }
 .one-liner { max-width: 62ch; margin: var(--space-7) auto 0; text-align: center; color: var(--fg-2); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+.module .card__title { margin: 0; }
+.features .eyebrow { display: block; margin-bottom: var(--space-1); }
 .split--top { align-items: start; }
 
 .video { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--border-1); background: var(--bg-sunken); box-shadow: var(--shadow-3); overflow: hidden; }
@@ -224,6 +227,7 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 
 .roadmap { list-style: none; padding: 0; margin: var(--space-6) 0 0; counter-reset: r; }
 .roadmap li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--border-1); counter-increment: r; }
+.roadmap .badge { flex: none; white-space: nowrap; }
 .roadmap__name { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--fg-1); }
 .roadmap__name::before { content: counter(r, upper-roman) " · "; color: var(--fg-3); }
 
@@ -268,6 +272,7 @@ figcaption.caption, .video__placeholder .caption { color: var(--fg-2); font-size
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .grid-3, .grid-2, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .gallery__item:first-child { grid-column: auto; grid-row: auto; }
   .gallery__item:first-child .gallery__placeholder, .gallery__item:first-child img { aspect-ratio: 16 / 10; min-height: 0; }
@@ -279,6 +284,7 @@ figcaption.caption, .video__placeholder .caption { color: var(--fg-2); font-size
 }
 @media (max-width: 720px) {
   .wrap, .nav__inner { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .nav__inner { gap: var(--space-4); }
   .nav__brand span, .nav__cta { display: none; }
   /* The shield is the home link on phones, so the Home tab steps aside and the rest fit without clipping. */
