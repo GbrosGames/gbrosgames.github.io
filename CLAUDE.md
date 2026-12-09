@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+The Gbros Games website (https://gbrosgames.github.io): a Jekyll site for a small indie studio that makes games and Unity tools in C#. It started from the Chirpy starter (`jekyll-theme-chirpy` 5.0.2, pulled in as a gem), so most layouts, includes and Sass on `main` live inside the gem, not in this repo. Run `bundle info --path jekyll-theme-chirpy` to read them. Override a theme file by creating one with the same path locally (for example `_layouts/home.html`).
+
+`.github/copilot-instructions.md` holds the post-writing conventions for other AI tools. Keep it in sync with this file when conventions change.
+
+## Commands
+
+```bash
+bundle install
+bundle exec jekyll serve                      # preview at http://127.0.0.1:4000
+JEKYLL_ENV=production bundle exec jekyll b -d _site
+bundle exec htmlproofer --disable-external --check-html --allow_hash_href _site   # the CI test
+bash tools/deploy.sh --dry-run                # build + html-proofer exactly as CI does, no deploy
+```
+
+There are no unit tests. html-proofer over the built `_site` is the only check, and it fails the deploy on broken internal links, missing images or invalid HTML.
+
+`tools/deploy.sh` without `--dry-run` refuses to run outside GitHub Actions. Never run it that way: it force-pushes the built site to `gh-pages`.
+
+**Ruby version.** CI uses Ruby 2.7 and the committed `Gemfile.lock` pins Jekyll 4.2.1. On Ruby 3.3 that lock does not build. Use a scratch Gemfile outside the commit (Jekyll ~> 4.4 plus the `csv`, `base64` and `bigdecimal` gems, same Chirpy and html-proofer versions) via `BUNDLE_GEMFILE=...`, and never commit its lock file or a changed `Gemfile.lock`.
+
+## Deploy pipeline
+
+`.github/workflows/pages-deploy.yml` runs on every push to `main`: checkout with `fetch-depth: 0`, Ruby 2.7, then `tools/deploy.sh`, which builds, runs html-proofer and force-pushes `_site` to the `gh-pages` branch that GitHub Pages serves. Pushing to `main` is publishing to production. Feature branches and PRs are not built by CI, so run the dry run locally before merging.
+
+`_plugins/posts-lastmod-hook.rb` sets each post's `last_modified_at` from `git log`. It needs full history; in a shallow clone it silently stops setting the date.
+
+## Content model
+
+- **Posts** (`_posts/`): Unity and C# technical articles. Filename `YYYY-MM-DD-Title.md`. Front matter is `title`, `date`, `categories: [Unity]` (one category) and `tags`. No `image:` field; the hero image is an inline `<img>` at the top of the body. URLs are `/posts/:title/` (set in `_config.yml` defaults); don't change that, existing links depend on it. Older filenames contain spaces and em dashes; give new posts hyphenated names without spaces.
+- **Post images**: `assets/img/posts/<topic>/`, referenced with absolute paths. Prefer `.webp`, no spaces in filenames.
+- **Tabs** (`_tabs/*.md`): the top-level pages (About, Archives, Categories, Tags). They are a Jekyll collection with `layout: page`, `permalink: /:title/`, ordered by `order:`.
+- **Site data** (`_data/`): `contact.yml` (sidebar social icons), `share.yml` (post share targets), `locales/en.yml` (UI strings, the source of truth). Identity, social links and Google Analytics are in `_config.yml`.
+- Comments: posts default to `comments: true`, but `comments.active` in `_config.yml` is empty, so no comment provider is rendered.
+
+## In-flight redesign (not on `main` yet)
+
+Draft PR #1 (branch `claude/project-thread-byo5mj`) replaces the Chirpy look with the GBros Games brand while keeping all posts and their `/posts/:title/` URLs. Check that branch before restyling anything, or you will redo or conflict with it. Its shape:
+
+- Local overrides of every Chirpy layout (`_layouts/gb.html` as the shell, `home`, `page`, `post`, archive/tag/category layouts) and `gb-*` includes for nav, footer, post cards, dividers and social channels.
+- Design tokens in `assets/css/gbros-tokens.css`, site styles in `assets/css/gbros.css`. The tokens come from Bart's "GBros Games Design System" artifact; take colours and type from the tokens rather than hardcoding.
+- New pages: `/toolkit/` (`toolkit.html`, the GBros Toolkit Unity asset), `/game/` (`game.html`), `/chronicle/` (the blog index). Page copy lives in `_data/*.yml` (`toolkit.yml`, `game.yml`, `social.yml`, `nav.yml`) and the templates loop over it, so edit copy in the data files.
+- Brand assets are WebP: logos in `assets/img/brand/`, concept art in `assets/img/game/`, social icons in `assets/img/social/`.
+
+Brand voice: dark tenebrist look, Cinzel / Spectral / JetBrains Mono, torch-gold accent, no emoji and no exclamation marks in site copy. The studio name is spelled inconsistently across the site ("GBros Games" vs "Gbros Games"); ask before standardising it.
