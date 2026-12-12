@@ -52,20 +52,21 @@ modules:
       role: The life
       body: GPU-instanced grass and flowers that sway in the ambient wind and bend underfoot.
 
-# Editor screenshots. Drop files in /assets/img/toolkit/ and set `src`.
+# Gallery stills come from the promo storyboard posters (v13). Files live in /assets/img/toolkit/.
+# The first item is the large tile.
 gallery:
-  - src: ""
+  - src: /assets/img/toolkit/bellwatch-crossing.webp
     caption: From a few splines to a finished scene
-  - src: ""
-    caption: Boolean union, difference, intersection and XOR on splines
-  - src: ""
+  - src: /assets/img/toolkit/beacon-reach-regions.webp
+    caption: Weighted regions divide the island, a path finds its way across
+  - src: /assets/img/toolkit/copperleaf-roof.webp
     caption: Walls and a straight-skeleton roof from one footprint
-  - src: ""
-    caption: Metaball caves with runtime sculpting
-  - src: ""
-    caption: Surface Layers blending on generated meshes and painted ground
-  - src: ""
-    caption: GPU-instanced grass in the wind, bending underfoot
+  - src: /assets/img/toolkit/metaball-sculpt-trail.webp
+    caption: Metaball terrain sculpted along a spline
+  - src: /assets/img/toolkit/shared-surface-material.webp
+    caption: One Surface Layers material across rocks and ground
+  - src: /assets/img/toolkit/foliage-trample.webp
+    caption: GPU-instanced grass bending underfoot and recovering
 
 story_intro: >-
   Procedural worlds usually fail in one of two ways: hand-written scripts nobody else can tune,
