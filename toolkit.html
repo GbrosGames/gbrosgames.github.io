@@ -85,7 +85,7 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
     {% for g in t.gallery %}
       <figure class="gallery__item">
         {% if g.src != "" %}
-          <img src="{{ g.src | relative_url }}" alt="{{ g.caption }}" loading="lazy">
+          <div class="gallery__frame"><img src="{{ g.src | relative_url }}" alt="{{ g.caption }}" loading="lazy"></div>
         {% else %}
           <div class="gallery__placeholder" aria-hidden="true"><span class="stamp">{{ forloop.index | prepend: 'IMG_0' }}</span></div>
         {% endif %}
