@@ -40,11 +40,11 @@ There are no unit tests. html-proofer over the built `_site` is the only check, 
 
 ## In-flight redesign (not on `main` yet)
 
-Draft PR #1 (branch `claude/project-thread-byo5mj`) replaces the Chirpy look with the GBros Games brand while keeping all posts and their `/posts/:title/` URLs. Check that branch before restyling anything, or you will redo or conflict with it. Its shape:
+Draft PR #1 (branch `claude/project-thread-byo5mj`) replaces the Chirpy look with the Gbros Games brand while keeping all posts and their `/posts/:title/` URLs. Check that branch before restyling anything, or you will redo or conflict with it. Its shape:
 
 - Local overrides of every Chirpy layout (`_layouts/gb.html` as the shell, `home`, `page`, `post`, archive/tag/category layouts) and `gb-*` includes for nav, footer, post cards, dividers and social channels.
-- Design tokens in `assets/css/gbros-tokens.css`, site styles in `assets/css/gbros.css`. The tokens come from Bart's "GBros Games Design System" artifact; take colours and type from the tokens rather than hardcoding.
-- New pages: `/toolkit/` (`toolkit.html`, the GBros Toolkit Unity asset), `/game/` (`game.html`), `/chronicle/` (the blog index). Page copy lives in `_data/*.yml` (`toolkit.yml`, `game.yml`, `social.yml`, `nav.yml`) and the templates loop over it, so edit copy in the data files.
+- Design tokens in `assets/css/gbros-tokens.css`, site styles in `assets/css/gbros.css`. The tokens come from Bart's design system artifact (titled "GBros Games Design System"); take colours and type from the tokens rather than hardcoding.
+- New pages: `/toolkit/` (`toolkit.html`, the Gbros Toolkit Unity asset), `/game/` (`game.html`), `/chronicle/` (the blog index). Page copy lives in `_data/*.yml` (`toolkit.yml`, `game.yml`, `social.yml`, `nav.yml`) and the templates loop over it, so edit copy in the data files.
 - Brand assets are WebP: logos in `assets/img/brand/`, concept art in `assets/img/game/`, social icons in `assets/img/social/`.
 
-Brand voice: dark tenebrist look, Cinzel / Spectral / JetBrains Mono, torch-gold accent, no emoji and no exclamation marks in site copy. The studio name is spelled inconsistently across the site ("GBros Games" vs "Gbros Games"); ask before standardising it.
+Brand voice: dark tenebrist look, Cinzel / Spectral / JetBrains Mono, torch-gold accent, no emoji and no exclamation marks in site copy. The studio name is spelled **Gbros** (Gbros Games, Gbros Toolkit), never "GBros", in copy, titles and alt text. Older pages and the PR #1 branch still use "GBros" in places; correct it when you touch them. Asset filenames and CSS names (`gbros-*`) stay lowercase.
