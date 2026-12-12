@@ -1,0 +1,12 @@
+{% comment %} Social channels as gilded tiles. Data: _data/social.yml. {% endcomment %}
+<ul class="channels">
+  {% for s in site.data.social %}
+    <li>
+      <a class="channel" href="{% if s.local %}{{ s.url | relative_url }}{% else %}{{ s.url }}{% endif %}"{% unless s.local %} rel="noopener"{% endunless %}>
+        <img class="channel__icon" data-proofer-ignore src="{{ '/assets/img/social/' | append: s.icon | append: '.webp' | relative_url }}" alt="" width="72" height="72" loading="lazy">
+        <span class="channel__name">{{ s.title }}</span>
+        <span class="channel__handle">{{ s.handle }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
