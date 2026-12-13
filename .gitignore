@@ -5,6 +5,12 @@
 !.nojekyll
 !.travis.yml
 
+# agent skills (Claude Code, Codex); keep local Claude settings out
+!.agents/
+!.claude/
+.claude/*
+!.claude/skills/
+
 # bundler cache
 _site
 vendor

@@ -15,7 +15,9 @@ Deploy is automated via GitHub Actions (`push` to `main`). The `tools/deploy.sh`
 
 ## Writing Posts
 
-**File naming**: `_posts/YYYY-MM-DD-Title-With-Hyphens.md`
+For any new Chronicle article, follow the repository skill in `.agents/skills/gbros-chronicle-article/` (`SKILL.md` plus `references/style-guide.md`, `references/post-format.md` and `assets/post-template.md`). It is the full guide to voice, structure and markup; the summary below must stay consistent with it and with `CLAUDE.md` / `AGENTS.md`.
+
+**File naming**: `_posts/YYYY-MM-DD-Title-With-Hyphens.md` (unfinished articles: `_drafts/Title-With-Hyphens.md`, preview with `bundle exec jekyll serve --drafts`)
 
 **Required front matter**:
 ```yaml
@@ -24,12 +26,16 @@ title: "Post Title"
 date: YYYY-MM-DD
 categories: [Unity]
 tags: [Unity, Intermediate]
+description: "One sentence; becomes the Chronicle card excerpt."
 ---
 ```
 
 - `categories` — single-element array matching existing category (e.g. `[Unity]`)
 - `tags` — array of relevant keywords
+- `description` — optional but recommended; one sentence used as the card excerpt and meta description
 - No `image:` field is used; featured images are embedded inline in the post body
+- Every post ends with `## Where To Go From Here` then `## Resources`; headings in Title Case, no trailing colons
+- Brand spelling is **Gbros** (Gbros Games, Gbros Toolkit), never "GBros"; no emoji in posts
 
 ## Images & Assets
 
@@ -42,9 +48,9 @@ Store post images under `assets/img/posts/<topic>/` — create a new topic subfo
 ## Conventions
 
 - All posts have **TOC enabled** globally (via `_config.yml` defaults)
-- Comments are **disabled globally**; enable per-post with `comments: true`
+- Comments: posts default to `comments: true`, but no comment provider is configured, so none render
 - Kramdown is the Markdown renderer; Rouge is the syntax highlighter
-- Every code block names its language (```` ```csharp ````, ```` ```json ````, ```` ```text ```` or `{% highlight csharp %}`); both markups render the same framed block with a language header. No line numbers, no screenshots of code
+- Every code block names its language. New posts use fenced blocks (```` ```csharp ````, ```` ```json ````, ```` ```text ````); older posts still use `{% highlight csharp %}`, which renders the same framed block. No line numbers, no screenshots of code
 - Give every `<img>` an `alt`; put a caption under a demo as a paragraph followed by `{: .caption}` (not `<center>`)
 - Localization strings live in `_data/locales/` — `en.yml` is the source of truth
 - Social links configured in `_data/contact.yml`; sharing targets in `_data/share.yml`
