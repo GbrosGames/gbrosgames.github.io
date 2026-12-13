@@ -30,7 +30,7 @@ description: "One sentence; becomes the Chronicle card excerpt."
 ---
 ```
 
-- `categories` — single-element array matching existing category (e.g. `[Unity]`)
+- `categories` — single-element array matching existing category (e.g. `[Unity]`); reader levels such as `Intermediate` go in `tags`, never here
 - `tags` — array of relevant keywords
 - `description` — optional but recommended; one sentence used as the card excerpt and meta description
 - No `image:` field is used; featured images are embedded inline in the post body
@@ -41,9 +41,11 @@ description: "One sentence; becomes the Chronicle card excerpt."
 
 Store post images under `assets/img/posts/<topic>/` — create a new topic subfolder per post series.
 
-- Preferred format: `.webp` (used in newer posts); `.jpg` acceptable
+- Format: `.webp` for new posts (convert `.png`/`.jpg` first, lossless for screenshots); `.gif` for short demos
 - Reference images with absolute paths: `/assets/img/posts/<topic>/filename.webp`
 - **Avoid spaces in filenames** — existing posts use URL-encoded paths (`%20`) which is error-prone
+- Internal links must match the built slug's letter case (GitHub Pages is case-sensitive); `/toolkit/`, `/game/`, `/chronicle/` exist only once the redesign is on `main`
+- Unity docs links use the current `docs.unity.com/en-us/engine/<version>/...` addresses
 
 ## Conventions
 
