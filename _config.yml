@@ -156,6 +156,7 @@ exclude:
   - tools
   - docs
   - README.md
+  - CLAUDE.md
   - LICENSE
   - gulpfile.js
   - node_modules
