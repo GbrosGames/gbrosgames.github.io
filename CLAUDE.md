@@ -6,7 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The Gbros Games website (https://gbrosgames.github.io): a Jekyll site for a small indie studio that makes games and Unity tools in C#. It started from the Chirpy starter (`jekyll-theme-chirpy` 5.0.2, pulled in as a gem), so most layouts, includes and Sass on `main` live inside the gem, not in this repo. Run `bundle info --path jekyll-theme-chirpy` to read them. Override a theme file by creating one with the same path locally (for example `_layouts/home.html`).
 
-`.github/copilot-instructions.md` holds the post-writing conventions for other AI tools. Keep it in sync with this file when conventions change.
+`.github/copilot-instructions.md` holds the post-writing conventions for other AI tools, and `AGENTS.md` points Codex and other agents at this file. Keep them in sync with this file when conventions change. All three, and the skill folders below, are excluded from the built site (`exclude:` in `_config.yml`; Jekyll also skips dot-folders).
+
+## Writing Chronicle articles
+
+Use the `gbros-chronicle-article` skill for any new post. Its source of truth is `.agents/skills/gbros-chronicle-article/` (`SKILL.md`, `references/style-guide.md`, `references/post-format.md`, `assets/post-template.md`), which Codex discovers directly. `.claude/skills/gbros-chronicle-article/SKILL.md` is only a pointer to it so Claude Code finds the same skill; edit the skill in `.agents/skills/` and keep the pointer's `name` and `description` identical. Change a post convention there and here together.
 
 ## Commands
 
@@ -33,6 +37,7 @@ There are no unit tests. html-proofer over the built `_site` is the only check, 
 ## Content model
 
 - **Posts** (`_posts/`): Unity and C# technical articles. Filename `YYYY-MM-DD-Title.md`. Front matter is `title`, `date`, `categories: [Unity]` (one category) and `tags`. No `image:` field; the hero image is an inline `<img>` at the top of the body. URLs are `/posts/:title/` (set in `_config.yml` defaults); don't change that, existing links depend on it. Older filenames contain spaces and em dashes; give new posts hyphenated names without spaces.
+- **Post markup** (new posts): fenced code blocks that always name a language (`csharp`, `json`, `text`), no `{% highlight %}`, no line numbers, no code screenshots; every `<img>` has a specific `alt`; captions are a paragraph followed by `{: .caption}`, never `<center>` or `<br>`; headings in Title Case with no trailing colon; every post ends with `## Where To Go From Here` then `## Resources`. Optional `description:` front matter becomes the Chronicle card excerpt. Unfinished articles go in `_drafts/` (preview with `jekyll serve --drafts`).
 - **Post images**: `assets/img/posts/<topic>/`, referenced with absolute paths. Prefer `.webp`, no spaces in filenames.
 - **Tabs** (`_tabs/*.md`): the top-level pages (About, Archives, Categories, Tags). They are a Jekyll collection with `layout: page`, `permalink: /:title/`, ordered by `order:`.
 - **Site data** (`_data/`): `contact.yml` (sidebar social icons), `share.yml` (post share targets), `locales/en.yml` (UI strings, the source of truth). Identity, social links and Google Analytics are in `_config.yml`.
