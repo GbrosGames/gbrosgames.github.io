@@ -26,15 +26,15 @@ We were looking for lightweight solution for managing state of entities in Unity
 ## Unity Installation
 Open NuGet package manager and search for [Stateless](https://github.com/dotnet-state-machine/stateless)
 
-<img src="/assets/img/posts/stateless/01.webp" />
+<img src="/assets/img/posts/stateless/01.webp" alt="Unity Package Manager listing the Stateless NuGet package" />
 
 After installation, copy Stateless.dll and Stateless.xml from YourProject\Packages\Stateless.5.1.2\lib\netstandard2.0
 
-<img src="/assets/img/posts/stateless/02.webp" />
+<img src="/assets/img/posts/stateless/02.webp" alt="Stateless.dll and Stateless.xml inside the package netstandard2.0 folder" />
 
 Create folder for external, non-unity packages in Assets directory. It may be something like
 
-```
+```text
 \Assets\Libraries\Stateless\
 ```
 
@@ -227,6 +227,6 @@ All related scripts (and more!) can be found in our examples [repository](https:
 Finally If you want to do more reading check resources section!
 
 ## Resources
-[Official Stateless Repository](https://github.com/dotnet-state-machine/stateless)<br>
-[Really good introduction to Stateless library by S. Henselman](https://www.hanselman.com/blog/stateless-30-a-state-machine-library-for-net-core)<br>
-[Great read about state pattern](https://deviq.com/design-patterns/state-design-pattern)
+- [Official Stateless Repository](https://github.com/dotnet-state-machine/stateless)
+- [Really good introduction to Stateless library by S. Henselman](https://www.hanselman.com/blog/stateless-30-a-state-machine-library-for-net-core)
+- [Great read about state pattern](https://deviq.com/design-patterns/state-design-pattern)

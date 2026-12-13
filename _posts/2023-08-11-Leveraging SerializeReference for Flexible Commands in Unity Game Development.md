@@ -11,7 +11,7 @@ In the fast-paced world of game development, time is often a precious commodity.
 
 Our secret weapon? The [SerializeReference](https://docs.unity3d.com/ScriptReference/SerializeReference.html) attribute coupled with a tailored Condition/Command pattern. While our exploration of this technique is still ongoing, the preliminary results are incredibly promising. We're excited to share our insights and invite you to join the conversation.
 
-<img src="/assets/img/posts/commands/Unity%20SerializeReference%20Commands.jpg"/>
+<img src="/assets/img/posts/commands/Unity%20SerializeReference%20Commands.jpg" alt="Inspector with a SerializeReference command list and its type dropdown" />
 
 If you're curious about the base capabilities of SerializeReference, check out this basic yet powerful example in [Reddit thread](https://www.reddit.com/r/Unity3D/comments/14y0c1q/serializereference_is_very_powerfull_why_is_no/).
 
@@ -20,10 +20,10 @@ Let's dive into the tools that helped us craft this solution:
 - **UniTask**: A free library offering efficient allocation-free async/await integration for Unity.
 - **OdinInspector**: A library that facilitates instance creation from dropdowns using the **SerializeReference** attribute (You can also create custom editors or explore alternatives like [Unity-SerializeReferenceExtensions](https://github.com/mackysoft/Unity-SerializeReferenceExtensions)). These tools emphasize the use of Commands through **SerializeReference**, with a special nod to the added brilliance when employing async/await principles.
 
-### Unleashing Commands:
+### Unleashing Commands
 But what exactly are these "commands" we keep referring to? In essence, commands are serializable configurations of actions that can be executed within a given context. They're like the building blocks of dynamic behavior in your game.
 
-```
+```csharp
 public interface ICommand<TContext>
 {
     UniTask ExecuteAsync(TContext context, CancellationToken cancellationToken);
@@ -32,9 +32,9 @@ public interface ICommand<TContext>
 
 Let's explore some examples:
 
-#### Simple Contextual Commands for Character Behavior:
+#### Simple Contextual Commands for Character Behavior
 
-```
+```csharp
 public class RestoreHPCharacterCommand : ICharacterCommand
 {
     public UniTask Execute(Character context, CancellationToken cancellationToken)
@@ -45,7 +45,7 @@ public class RestoreHPCharacterCommand : ICharacterCommand
 }
 ```
 
-```
+```csharp
 public class ModifyStatisticCharacterCommand : ICharacterCommand
 {
     public Id StatisticId;
@@ -59,11 +59,11 @@ public class ModifyStatisticCharacterCommand : ICharacterCommand
 }
 ```
 
-#### Versatile Commands for Any GameObject:
+#### Versatile Commands for Any GameObject
 
 Behold an asynchronous command example:
 
-```
+```csharp
 public class MoveGameObjectCommand : IGameObjectCommand
 {
     public Vector3 Direction;
@@ -89,11 +89,11 @@ public class MoveGameObjectCommand : IGameObjectCommand
 }
 ```
 
-#### Building Blocks with Boilerplate Commands:
+#### Building Blocks with Boilerplate Commands
 
 Meet the Command Group—a highly useful construct enabling the execution of multiple commands in parallel or sequentially:
 
-```
+```csharp
 public class CommandGroup<TCommand, TContext> : ICommand<TContext> where TCommand : ICommand<TContext>
 {
     public List<CommandSetup> Commands = new();
@@ -118,7 +118,7 @@ public class CommandGroup<TCommand, TContext> : ICommand<TContext> where TComman
 
 Enter the Delay Command—perfect for orchestrating pauses between command executions:
 
-```
+```csharp
 public class DelayCommand<TContext> : ICommand<TContext>
 {
     public float DelayMs;
@@ -131,7 +131,7 @@ public class DelayCommand<TContext> : ICommand<TContext>
 
 Bridge the Unity world with the UnityEventCommand, facilitating actions like starting particle systems or toggling game objects:
 
-```
+```csharp
 public class UnityEventCommand<TCommand, TContext> : ICommand<TContext> where TCommand : ICommand<TContext>
 {
     public UnityEvent Event;
@@ -151,14 +151,14 @@ Conditions are an integral piece of the puzzle, perfectly complementing the conc
 
 Conditions are logic checks that determine whether a certain command or set of commands should be executed based on the state of the game. This powerful addition allows us to create decision branches that respond dynamically to the gameplay context.
 
-```
+```csharp
 public interface ICondition<TContext>
 {
     UniTask<bool> ExecuteAsync(TContext context, CancellationToken cancellationToken);
 }
 ```
 
-#### Examples of Condition-Driven Behavior:
+#### Examples of Condition-Driven Behavior
 
 - If a character's HP drops to 0, execute the PlayFeedbacksCommand.
 - Depending on the damage severity from a DamageInfo context, trigger either a Critical Effect or a Default Effect.
@@ -169,7 +169,7 @@ public interface ICondition<TContext>
 
 To harness the full potential of conditions, we can group them together to create more intricate decision-making structures. These groups allow us to determine whether all conditions must be met before executing a command or if just a single condition suffices.
 
-```
+```csharp
 public class ConditionGroup<TCondition, TContext> : ICondition<TContext> where TCondition : ICondition<TContext>
 {
     public enum GroupType
@@ -211,7 +211,7 @@ public class ConditionGroup<TCondition, TContext> : ICondition<TContext> where T
 
 The synergy between conditions and commands allows us to craft more sophisticated behaviors. The `ConditionCommand` enables us to execute specific commands based on whether a condition is met or not. This adds a layer of intelligence to our gameplay, making it react dynamically to the context.
 
-```
+```csharp
 public class ConditionCommand<TCondition, TCommand, TContext> : ICommand<TContext>
         where TCommand : ICommand<TContext>
         where TCondition : ICondition<TContext>
@@ -238,7 +238,7 @@ public class ConditionCommand<TCondition, TCommand, TContext> : ICommand<TContex
 }
 ```
 
-## Pros and Cons:
+## Pros and Cons
 
 **Pros:**
 - Modularity
