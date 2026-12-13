@@ -44,6 +44,8 @@ Store post images under `assets/img/posts/<topic>/` — create a new topic subfo
 - All posts have **TOC enabled** globally (via `_config.yml` defaults)
 - Comments are **disabled globally**; enable per-post with `comments: true`
 - Kramdown is the Markdown renderer; Rouge is the syntax highlighter
+- Every code block names its language (```` ```csharp ````, ```` ```json ````, ```` ```text ```` or `{% highlight csharp %}`); both markups render the same framed block with a language header. No line numbers, no screenshots of code
+- Give every `<img>` an `alt`; put a caption under a demo as a paragraph followed by `{: .caption}` (not `<center>`)
 - Localization strings live in `_data/locales/` — `en.yml` is the source of truth
 - Social links configured in `_data/contact.yml`; sharing targets in `_data/share.yml`
 - Theme-level layouts/includes/sass are provided by the gem — do not recreate them locally unless overriding

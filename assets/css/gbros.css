@@ -166,29 +166,54 @@ a.badge:hover { border-color: var(--border-gold); color: var(--gold-flare); }
 .prose th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: var(--fs-xs); color: var(--fg-2); }
 .prose hr { border: 0; height: 1px; background: var(--border-1); margin: var(--space-7) 0; }
 
-/* Code — mono is the studio's .NET DNA */
-.prose div.highlighter-rouge, .prose figure.highlight, .codeblock { margin: var(--space-6) 0; max-width: 100%; }
-.prose div.highlighter-rouge { overflow-x: auto; background: var(--bg-sunken); border: 1px solid var(--border-1); border-radius: var(--radius-md); }
-.prose div.highlighter-rouge pre { border: 0; box-shadow: none; margin: 0; overflow: visible; }
-.prose pre, .codeblock { display: block; overflow-x: auto; padding: var(--space-5); background: var(--bg-sunken); border: 1px solid var(--border-1); border-radius: var(--radius-md); box-shadow: var(--shadow-inner-well); font-size: 14px; line-height: 1.6; color: var(--fg-1); }
-.prose pre, .codeblock { tab-size: 4; -moz-tab-size: 4; }
+/* Code — mono is the studio's .NET DNA.
+   Posts produce two markups: Liquid {% highlight %} gives figure.highlight > pre > code[data-lang],
+   markdown fences give div.highlighter-rouge.language-x > div.highlight > pre. Both get the same
+   well, the same language header and the same palette. */
+.prose {
+  --code-fg: var(--fg-1);
+  --code-muted: var(--fg-2);
+  --code-comment: #8a8474;      /* between fg-3 and fg-2: 5.6:1 on the void, fg-3 alone fails AA */
+  --code-keyword: var(--gold-flare);
+  --code-type: var(--gold-spark);
+  --code-string: #d9c79a;
+  --code-number: #c9a27a;
+  --code-meta: #a9b8a0;         /* attributes, preprocessor, JSON keys */
+}
+.prose pre, .codeblock { display: block; overflow-x: auto; padding: var(--space-5); background: var(--bg-sunken); border: 1px solid var(--border-1); border-radius: var(--radius-md); box-shadow: var(--shadow-inner-well); font-size: 14px; line-height: 1.65; color: var(--code-fg); tab-size: 4; -moz-tab-size: 4; }
 .prose pre code, .codeblock code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
-.prose .highlight table { display: table; margin: 0; font-size: inherit; }
-.prose .highlight td { padding: 0; border: 0; }
-.prose .highlight .gutter, .prose .highlight .lineno { color: var(--fg-4); padding-right: var(--space-4); user-select: none; }
-.prose .highlight .rouge-gutter pre { border: 0; padding-right: var(--space-4); box-shadow: none; color: var(--fg-4); }
-.prose .highlight .rouge-code pre { border: 0; padding: 0; box-shadow: none; }
-.prose :not(pre) > code { font-size: .88em; }
 
-/* Rouge tokens — warm on void. Keywords in torch gold, strings in parchment. */
-.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .codeblock .c { color: var(--fg-3); font-style: italic; }
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kt, .highlight .kc, .highlight .kp, .codeblock .k { color: var(--gold-flare); }
-.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .codeblock .s { color: #d9c79a; }
-.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nn, .codeblock .f { color: var(--gold-spark); }
-.highlight .mi, .highlight .mf, .highlight .m, .highlight .il { color: #c9a27a; }
-.highlight .o, .highlight .p { color: var(--fg-2); }
-.highlight .na, .highlight .nt, .highlight .nb { color: #a9b8a0; }
-.highlight .err { color: #cc8088; }
+.prose figure.highlight, .prose div.highlighter-rouge { margin: var(--space-6) 0; max-width: 100%; background: var(--bg-sunken); border: 1px solid var(--border-1); border-radius: var(--radius-md); box-shadow: var(--shadow-inner-well); overflow: hidden; }
+.prose figure.highlight pre, .prose div.highlighter-rouge pre { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: none; overflow-x: auto; scrollbar-color: var(--border-2) transparent; }
+.prose div.highlighter-rouge .highlight { margin: 0; background: none; }
+.prose figure.highlight::before, .prose div.highlighter-rouge::before { content: "Code"; display: block; padding: var(--space-2) var(--space-5); border-bottom: 1px solid var(--border-1); background: var(--bg-surface); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-medium); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--fg-2); }
+.prose figure.highlight:has(code[data-lang="csharp"])::before, .prose div.language-csharp::before { content: "C#"; }
+.prose figure.highlight:has(code[data-lang="json"])::before, .prose div.language-json::before { content: "JSON"; }
+.prose figure.highlight:has(code[data-lang="text"])::before, .prose div.language-text::before, .prose div.language-plaintext::before { content: "Text"; }
+/* Line numbers (only if a post opts in with linenos): quiet gutter, same well */
+.prose .highlight table.rouge-table { display: table; width: auto; margin: 0; font-size: inherit; }
+.prose .highlight .rouge-table td { padding: 0; border: 0; }
+.prose .highlight .rouge-gutter pre { padding-right: 0; color: var(--code-comment); user-select: none; }
+.prose .highlight .rouge-code pre { padding-left: var(--space-4); }
+.prose :not(pre) > code { font-size: .86em; }
+
+/* Rouge tokens — warm on void. Keywords in torch gold, types in spark, strings in parchment. */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cd, .codeblock .c { color: var(--code-comment); font-style: italic; }
+.highlight .cp, .highlight .cpf { color: var(--code-meta); font-style: normal; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kp, .highlight .kv, .highlight .ow, .codeblock .k { color: var(--code-keyword); }
+.highlight .kt { color: var(--code-keyword); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sr, .highlight .ss, .highlight .sx, .highlight .dl, .codeblock .s { color: var(--code-string); }
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nn, .highlight .ne, .highlight .nd, .codeblock .f { color: var(--code-type); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .mb, .highlight .il { color: var(--code-number); }
+.highlight .o, .highlight .p { color: var(--code-muted); }
+.highlight .na, .highlight .nt, .highlight .nb, .highlight .bp, .highlight .nl { color: var(--code-meta); }
+.highlight .n, .highlight .nv, .highlight .nx, .highlight .w { color: var(--code-fg); }
+.highlight .err { color: var(--code-fg); background: none; }   /* Rouge lexer hiccups (e.g. an indented #if), not code errors */
+
+/* Inline captions under demos (markdown: a paragraph followed by {: .caption}) */
+.prose p.caption { text-align: center; font-size: var(--fs-sm); font-style: italic; color: var(--fg-2); letter-spacing: var(--tracking-wide); }
+.prose p.caption + p > img, .prose p.caption + img { margin-top: var(--space-4); }
+.prose h5 { margin-top: var(--space-6); font-family: var(--font-display); font-size: var(--fs-sm); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--fg-2); }
 
 
 /* ---------- Toolkit page ---------- */
