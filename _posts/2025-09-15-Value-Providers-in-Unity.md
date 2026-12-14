@@ -1,6 +1,6 @@
 ---
 title: "Value Providers in Unity"
-date: 2026-12-14
+date: 2025-09-15
 categories: [Unity]
 tags: [Unity, Intermediate]
 description: "Build a swappable source for a Unity field, choose when to sample it, and give designers a way to edit it in the Inspector."
