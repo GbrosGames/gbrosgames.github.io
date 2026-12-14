@@ -26,7 +26,7 @@ There are no unit tests. html-proofer over the built `_site` is the only check, 
 
 `tools/deploy.sh` without `--dry-run` refuses to run outside GitHub Actions. Never run it that way: it force-pushes the built site to `gh-pages`.
 
-**Ruby version.** CI uses Ruby 2.7 and the committed `Gemfile.lock` pins Jekyll 4.2.1. On Ruby 3.3 that lock does not build. Use a scratch Gemfile outside the commit (Jekyll ~> 4.4 plus the `csv`, `base64` and `bigdecimal` gems, same Chirpy and html-proofer versions) via `BUNDLE_GEMFILE=...`, and never commit its lock file or a changed `Gemfile.lock`.
+**Ruby version.** CI uses Ruby 2.7 and the committed `Gemfile.lock` pins Jekyll 4.2.1. On Ruby 3.3 that lock does not build. Use a scratch Gemfile outside the commit (Jekyll ~> 4.4 plus the `csv`, `base64` and `bigdecimal` gems, same Chirpy and html-proofer versions) via `BUNDLE_GEMFILE=...`, and never commit its lock file or a changed `Gemfile.lock`. Run html-proofer with `LC_ALL=C.UTF-8` there, or it crashes on non-ASCII text.
 
 ## Deploy pipeline
 
@@ -37,8 +37,8 @@ There are no unit tests. html-proofer over the built `_site` is the only check, 
 ## Content model
 
 - **Posts** (`_posts/`): Unity and C# technical articles. Filename `YYYY-MM-DD-Title.md`. Front matter is `title`, `date`, `categories: [Unity]` (one category) and `tags`. No `image:` field; the hero image is an inline `<img>` at the top of the body. URLs are `/posts/:title/` (set in `_config.yml` defaults); don't change that, existing links depend on it. Older filenames contain spaces and em dashes; give new posts hyphenated names without spaces.
-- **Post markup** (new posts): fenced code blocks that always name a language (`csharp`, `json`, `text`), no `{% highlight %}`, no line numbers, no code screenshots; every `<img>` has a specific `alt`; captions are a paragraph followed by `{: .caption}`, never `<center>` or `<br>`; headings in Title Case with no trailing colon; every post ends with `## Where To Go From Here` then `## Resources`. Optional `description:` front matter becomes the Chronicle card excerpt. Unfinished articles go in `_drafts/` (preview with `jekyll serve --drafts`).
-- **Post images**: `assets/img/posts/<topic>/`, referenced with absolute paths. Prefer `.webp`, no spaces in filenames.
+- **Post markup** (new posts): fenced code blocks that always name a language (`csharp`, `json`, `text`), no `{% highlight %}`, no line numbers, no code screenshots; every `<img>` has a specific `alt`; captions are a paragraph followed by `{: .caption}`, never `<center>` or `<br>`; headings in Title Case with no trailing colon; `categories: [Unity]` only, reader levels go in `tags`; internal links match the built slug's letter case, and links to `/toolkit/`, `/game/` or `/chronicle/` need the redesign on `main`; every post ends with `## Where To Go From Here` then `## Resources`. Optional `description:` front matter becomes the Chronicle card excerpt. Unfinished articles go in `_drafts/` (preview with `jekyll serve --drafts`).
+- **Post images**: `assets/img/posts/<topic>/`, referenced with absolute paths. New posts use `.webp` (convert `.png`/`.jpg` first; lossless for screenshots) or `.gif` for demos, no spaces in filenames.
 - **Tabs** (`_tabs/*.md`): the top-level pages (About, Archives, Categories, Tags). They are a Jekyll collection with `layout: page`, `permalink: /:title/`, ordered by `order:`.
 - **Site data** (`_data/`): `contact.yml` (sidebar social icons), `share.yml` (post share targets), `locales/en.yml` (UI strings, the source of truth). Identity, social links and Google Analytics are in `_config.yml`.
 - Comments: posts default to `comments: true`, but `comments.active` in `_config.yml` is empty, so no comment provider is rendered.

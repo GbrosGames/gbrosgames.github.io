@@ -45,19 +45,27 @@ If the author dumps partial notes, ask at most five focused questions, then draf
 
 Go through this before handing over:
 
-- [ ] Front matter is valid YAML; `categories` has one entry; tags follow the tag table.
+- [ ] Front matter is valid YAML; `categories` is exactly `[Unity]`; reader levels (`Beginner`, `Intermediate`, `Advanced`) are in `tags`, never in `categories` (a second category silently creates a new `/categories/<name>/` page); tags follow the tag table.
 - [ ] No `#` H1 in the body; headings in Title Case, no trailing colons or question marks.
 - [ ] Every code block is a fenced block with a language (`csharp`, `json`, `text`, `yaml`, `bash`). No `{% highlight %}` in new posts, no line numbers, no screenshots of code.
+- [ ] Images are `.webp` (or `.gif` for animated demos); convert any `.png` or `.jpg` first, see `post-format.md`.
 - [ ] Every `<img>` has a specific `alt`; captions are a paragraph followed by `{: .caption}`; no `<center>` or `<br>`.
-- [ ] Internal links are root-relative `/posts/<slug>/` and point at posts that exist.
+- [ ] Internal links are root-relative `/posts/<slug>/`, match the built folder's letter case exactly (GitHub Pages paths are case-sensitive) and point at pages that exist on the branch the post will deploy from. `/toolkit/`, `/game/` and `/chronicle/` exist only once the redesign (PR #1) is on `main`.
+- [ ] Unity docs links use the current `docs.unity.com/en-us/engine/<version>/...` addresses; old `docs.unity3d.com` links only redirect there.
 - [ ] "Where To Go From Here" and "Resources" are present and last.
 - [ ] Brand spelled **Gbros** (Gbros Games, Gbros Toolkit); no emoji; no AI tool or model named in the article.
 - [ ] No `ASSET` comment is left whose file already exists (comments ship in the page source).
 - [ ] Code containing `{{` or `{%` is wrapped in `{% raw %}` / `{% endraw %}`.
+- [ ] Technical accuracy: the code compiles as shown, numbers quoted in the text (sample outputs, percentages) are recomputed from the code, and an API that needs a newer Unity says so (for example `[SerializeReference]` on a generic type instance needs Unity 2023.1 or later).
+- [ ] Claims about Gbros Toolkit or studio internals (class names, fallback values, pipeline steps) are checked against the source, or listed for the author to confirm.
 
-Then build it if Ruby is available (commands in `CLAUDE.md`): `bundle exec jekyll serve --drafts` to preview a draft, or the production build plus html-proofer for a post in `_posts/`. Report any failure other than the expected missing assets.
+Then build it if Ruby is available (commands in `CLAUDE.md`): `bundle exec jekyll serve --drafts` to preview a draft, or the production build plus html-proofer for a post in `_posts/`. Report any failure other than the expected missing assets. After the build, list `_site/categories/` and `_site/tags/`: a folder you did not expect means a front matter mistake. On Ruby 3.3, run html-proofer with `LC_ALL=C.UTF-8`, or it crashes on non-ASCII text (`"\xC2" on US-ASCII`).
 
-## 4. Hand over
+## 4. Reviewing a draft someone else wrote
+
+When asked to review rather than write, run the step 3 checklist against the draft and compare it with the newest posts in `_posts/`. Build with `--drafts` so html-proofer covers it. Report a verdict first, then must-fix issues, then technical notes, then optional nits. Do not edit the file until the author asks.
+
+## 5. Hand over
 
 Tell the author, briefly:
 - the file path and the URL it will have (`/posts/<slug>/`, see `post-format.md`),

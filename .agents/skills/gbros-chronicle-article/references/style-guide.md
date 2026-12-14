@@ -75,7 +75,7 @@ Sections 11 and 12 are mandatory, use those exact headings, and are always last.
 
 ## Tags and category
 
-`categories: [Unity]` always (one entry) unless the author asks for another.
+`categories: [Unity]` always (one entry) unless the author asks for another. Reader levels go in `tags`; `categories: [Unity, Intermediate]` is a common mistake that creates a stray category page.
 
 | Tag | Use when |
 |-----|----------|
