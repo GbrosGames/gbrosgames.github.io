@@ -1,6 +1,6 @@
 ---
 title: "Composing Async Commands in Unity"
-date: 2026-12-14
+date: 2026-07-29
 categories: [Unity]
 tags: [Unity, Intermediate]
 description: "Build a countdown with parallel commands, give an optional hint a timeout, and trigger the sequence from the Inspector or a UnityEvent."

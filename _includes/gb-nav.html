@@ -13,6 +13,6 @@
         <a href="{{ item.url | relative_url }}"{% if cls != '' %} class="{{ cls }}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
-    <a class="btn btn--primary btn--sm nav__cta" href="mailto:{{ site.social.email }}?subject=Word%20from%20the%20workshop">Sign for Word</a>
+    {% if site.signup_cta %}<a class="btn btn--primary btn--sm nav__cta" href="mailto:{{ site.social.email }}?subject=Word%20from%20the%20workshop">Sign for Word</a>{% endif %}
   </div>
 </header>

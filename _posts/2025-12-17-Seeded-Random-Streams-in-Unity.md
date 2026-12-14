@@ -1,6 +1,6 @@
 ---
 title: "Seeded, Lockable Random Streams in Unity"
-date: 2026-12-14
+date: 2025-12-17
 categories: [Unity]
 tags: [Unity, Intermediate]
 description: "Keep a dungeon layout stable while changing decoration, catch accidental random draws and replay a generation bug from a saved checkpoint."
