@@ -32,13 +32,13 @@ body_class: page-home
     </ul>
     <div class="actions">
       <a class="btn btn--secondary" href="{{ '/toolkit/' | relative_url }}">See The Toolkit</a>
-      <a class="btn btn--ghost" href="mailto:{{ site.social.email }}?subject=Gbros%20Toolkit">Get notified</a>
+      {% if site.signup_cta %}<a class="btn btn--ghost" href="mailto:{{ site.social.email }}?subject=Gbros%20Toolkit">Get notified</a>{% endif %}
     </div>
   </div>
   <aside class="card card--featured split__aside">
     <span class="badge badge--gold"><span class="dot"></span>Now Forging</span>
     <h3 class="card__title">Splines in, worlds out.</h3>
-    <p class="card__body">Coming to the Unity Asset Store. Sign for word and you will be among the first to hold it.</p>
+    <p class="card__body">Coming to the Unity Asset Store.{% if site.signup_cta %} Sign for word and you will be among the first to hold it.{% endif %}</p>
     <span class="card__foot"><span>Unity 6000.6+</span><span>URP 17.6</span></span>
   </aside>
 </section>

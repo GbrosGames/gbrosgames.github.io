@@ -16,7 +16,7 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
     <p class="hero__tagline">{{ t.tagline }}</p>
     <p class="body-lg hero__lede">{{ t.subtitle }}</p>
     <div class="actions">
-      <a class="btn btn--primary" href="{{ notify }}">Get Notified &nbsp;→</a>
+      {% if site.signup_cta %}<a class="btn btn--primary" href="{{ notify }}">Get Notified &nbsp;→</a>{% endif %}
       {% if t.store_url != "" %}
         <a class="btn btn--secondary" href="{{ t.store_url }}" rel="noopener">View On The Asset Store</a>
       {% else %}
@@ -153,8 +153,10 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
   <div class="wrap hero__center">
     <h2 class="display-2">{{ t.cta.title }}</h2>
     <p class="body-lg muted">{{ t.cta.body }}</p>
+    {% if site.signup_cta %}
     <div class="actions actions--center">
       <a class="btn btn--primary" href="{{ notify }}">Get Notified &nbsp;→</a>
     </div>
+    {% endif %}
   </div>
 </section>

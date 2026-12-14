@@ -33,6 +33,10 @@ github:
 twitter:
   username: GbrosGames            # change to your twitter username
 
+# Sign-up calls to action (Sign for Word, Get Notified). They only open a mailto link for now,
+# so they stay hidden until a real sign-up exists. Set to true to show them again.
+signup_cta: false
+
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
