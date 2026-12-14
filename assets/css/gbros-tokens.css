@@ -1,0 +1,321 @@
+/* Source: GBros Games Design System (colors_and_type.css), copied verbatim. Do not edit here; update the design system and re-copy. */
+/* =============================================================
+   GBros Games Studio — Colors & Type
+   Foundation tokens. Caravaggio tenebrism: light emerges from black.
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* ---------- CORE PALETTE ---------- */
+
+  /* Tenebrist blacks — the foundation. Most surfaces live here. */
+  --ink-void:        #000000;   /* absolute black, used full-bleed */
+  --ink-deep:        #07070a;   /* page bg, a hair off pure black  */
+  --ink-night:       #0e0e12;   /* card/panel surfaces             */
+  --ink-stone:       #16161b;   /* raised surfaces, hover bg       */
+  --ink-grave:       #1f1f25;   /* borders, divider lines on dark  */
+  --ink-iron:        #2a2a32;   /* hairlines, disabled fills       */
+
+  /* Torch Gold — signature accent. Use sparingly, like candlelight. */
+  --gold-ember:      #2a1a05;   /* deep glow, shadows under torch  */
+  --gold-flame:      #8a5a14;   /* burnished, struck-metal mid     */
+  --gold-torch:      #c8932b;   /* THE signature                   */
+  --gold-flare:      #e6b455;   /* lit highlight, hover            */
+  --gold-spark:      #f6dca0;   /* small text on dark, glints      */
+
+  /* Parchment — the rare light surface. Manuscripts, codices. */
+  --parchment-fog:   #ece4d2;   /* aged page                       */
+  --parchment-cream: #f5efde;   /* fresher vellum                  */
+  --parchment-bone:  #faf6ec;   /* near-white but never pure       */
+
+  /* Wine — a single accent of saved blood, used at most once per view. */
+  --wine-clot:       #3a0f12;
+  --wine-deep:       #6b1820;
+  --wine-blood:      #9a232c;
+
+  /* ---------- SEMANTIC TOKENS ---------- */
+
+  /* Backgrounds */
+  --bg-canvas:       var(--ink-deep);    /* page background */
+  --bg-surface:      var(--ink-night);   /* cards, panels   */
+  --bg-raised:       var(--ink-stone);   /* hover, popover  */
+  --bg-sunken:       var(--ink-void);    /* recessed wells  */
+  --bg-parchment:    var(--parchment-cream);
+
+  /* Foregrounds — on dark */
+  --fg-1:            #f1ece0;   /* primary text on dark, parchment-tinted */
+  --fg-2:            #b9b2a2;   /* secondary, subdued                     */
+  --fg-3:            #6e6a60;   /* tertiary, captions, metadata           */
+  --fg-4:            #3d3a35;   /* quaternary, disabled                   */
+
+  /* Foregrounds — on parchment (inverse mode) */
+  --fg-on-light-1:   #0a0a0a;
+  --fg-on-light-2:   #3a3a3a;
+  --fg-on-light-3:   #6e6a60;
+
+  /* Accent */
+  --accent:          var(--gold-torch);
+  --accent-hover:    var(--gold-flare);
+  --accent-press:    var(--gold-flame);
+  --accent-soft:     var(--gold-ember);
+  --accent-on:       var(--ink-void);    /* text color when on accent */
+
+  /* Borders */
+  --border-1:        var(--ink-grave);   /* default hairline   */
+  --border-2:        var(--ink-iron);    /* stronger, focused  */
+  --border-gold:     var(--gold-flame);  /* heraldic emphasis  */
+
+  /* Status — kept dim; this brand whispers, doesn't shout. */
+  --status-success:  #6b8e4e;
+  --status-warning:  var(--gold-torch);
+  --status-danger:   var(--wine-blood);
+  --status-info:     #5a7a8e;
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display:    "Cinzel", "Trajan Pro", "Cormorant Garamond", "Times New Roman", serif;
+  --font-body:       "Spectral", "Iowan Old Style", "Hoefler Text", "Garamond", Georgia, serif;
+  --font-mono:       "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --font-sans:       "Inter", -apple-system, "Segoe UI", system-ui, sans-serif; /* fallback only, avoid */
+
+  /* ---------- TYPE SCALE ---------- */
+  /* Modular scale, ratio ≈ 1.250 (major third), anchored 16px */
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-md:   16px;
+  --fs-lg:   18px;
+  --fs-xl:   22px;
+  --fs-2xl:  28px;
+  --fs-3xl:  36px;
+  --fs-4xl:  46px;
+  --fs-5xl:  60px;
+  --fs-6xl:  78px;
+  --fs-7xl:  104px;
+
+  /* Line heights */
+  --lh-tight:  1.02;
+  --lh-snug:   1.18;
+  --lh-normal: 1.45;
+  --lh-prose:  1.65;
+
+  /* Letter spacing — Cinzel sets best with positive tracking on caps */
+  --tracking-tightest: -0.02em;
+  --tracking-tight:    -0.01em;
+  --tracking-normal:    0;
+  --tracking-wide:      0.04em;
+  --tracking-wider:     0.08em;
+  --tracking-widest:    0.18em;   /* heraldic eyebrow caps */
+
+  /* Weights */
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-heavy:     800;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10: 128px;
+
+  /* ---------- RADII ---------- */
+  /* Subtle. This brand is forged metal & vellum, not bubbly software. */
+  --radius-none: 0;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;
+
+  /* ---------- ELEVATION / SHADOW ----------
+     Tenebrism: shadow is the absence of torchlight. Two systems:
+     1. Outer shadow — sits in the void, almost invisible
+     2. Inner ember — gold rim glow, sparingly                    */
+  --shadow-1: 0 1px 0 rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.5);
+  --shadow-2: 0 2px 0 rgba(0,0,0,0.7), 0 8px 24px rgba(0,0,0,0.6);
+  --shadow-3: 0 4px 0 rgba(0,0,0,0.8), 0 18px 48px rgba(0,0,0,0.7);
+  --shadow-ember: 0 0 0 1px var(--gold-flame), 0 0 24px -4px rgba(200,147,43,0.35);
+  --shadow-inner-well: inset 0 1px 0 rgba(255,255,255,0.02), inset 0 -1px 0 rgba(0,0,0,0.6);
+
+  /* ---------- MOTION ---------- */
+  /* Slow, deliberate. Like candlelight. Avoid spring/bounce. */
+  --ease-candle:   cubic-bezier(0.25, 0.1, 0.2, 1);
+  --ease-strike:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emerge:   cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:      120ms;
+  --dur-normal:    220ms;
+  --dur-slow:      400ms;
+  --dur-cinematic: 800ms;
+}
+
+/* =============================================================
+   SEMANTIC TYPE CLASSES
+   Apply these directly: <h1 class="display-1">...</h1>
+   ============================================================= */
+
+.display-1,
+.display-2,
+.display-3,
+.eyebrow,
+.heraldic {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+
+.display-1 {
+  font-size: var(--fs-7xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--fw-heavy);
+}
+.display-2 {
+  font-size: var(--fs-5xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-normal);
+  font-weight: var(--fw-bold);
+}
+.display-3 {
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-wide);
+  font-weight: var(--fw-semibold);
+}
+
+/* Heraldic eyebrow — small caps mark above titles, e.g. "ACT I" */
+.eyebrow {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-widest);
+  font-weight: var(--fw-medium);
+  color: var(--accent);
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-4xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg-1);
+  text-transform: uppercase;
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-normal);
+  color: var(--fg-1);
+  text-transform: uppercase;
+}
+h3, .h3 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+  font-style: italic;       /* Spectral italic — manuscript chapter feel */
+}
+h4, .h4 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-md);
+  line-height: var(--lh-prose);
+  color: var(--fg-1);
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-prose);
+  color: var(--fg-1);
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--fg-3);
+  letter-spacing: var(--tracking-wide);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+code, .code, kbd, pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--gold-spark);
+  background: var(--ink-void);
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--border-1);
+  border-radius: var(--radius-sm);
+}
+
+blockquote, .quote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-prose);
+  color: var(--fg-1);
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+a, .link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease-candle),
+              border-color var(--dur-fast) var(--ease-candle);
+}
+a:hover, .link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+/* =============================================================
+   BASE
+   ============================================================= */
+html, body {
+  background: var(--bg-canvas);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-on);
+}

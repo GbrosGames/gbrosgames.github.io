@@ -5,7 +5,7 @@ categories: [Unity]
 tags: [Unity, UniRx, Intermediate]
 ---
 
-<img src="/assets/img/posts/power-observables/01.webp"/>
+<img src="/assets/img/posts/power-observables/01.webp" alt="UniRx PowerObservables article cover" />
 
 ## Prerequisites
 - Familiar with Observer pattern
@@ -14,7 +14,17 @@ tags: [Unity, UniRx, Intermediate]
 ## Introduction
 PowerObservables are set of time-based operations with ability to pause and possibility to manage tick freqeuency
 
-<img src="/assets/img/posts/power-observables/02.webp"/>
+{% highlight csharp %}
+public static IObservable<TimeSpan> Countdown(float initialTime, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> Countdown(IObservable<bool> pause, float initialTime, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> CountedInterval(float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> CountedInterval(IObservable<bool> pause, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> PausableInterval(IObservable<bool> pause, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> TimerCountedInterval(float duration, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> TimerCountedInterval(IObservable<bool> pause, float duration, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> TimerInterval(float duration, float tick = 1, IScheduler scheduler = null);
+public static IObservable<TimeSpan> TimerInterval(IObservable<bool> pause, float duration, float tick = 1, IScheduler scheduler = null);
+{% endhighlight %}
 
 ## Why Power Observables
 - Easy access to time-based operations
@@ -38,13 +48,10 @@ PowerObservable
 	.AddTo(this);
 {% endhighlight %}
 
-<center>
-
 Sequence: Countdown(3) → 2 → 1 → done with 3rd tick
+{: .caption}
 
-</center>
-
-<img src="/assets/img/posts/power-observables/03.gif"/>
+<img src="/assets/img/posts/power-observables/03.gif" alt="Countdown timer demo, spacebar starts the countdown" />
 
 ### TimerInterval 
 Observable sequence that produces a value after each period for certain duration with ability to pause.
@@ -56,11 +63,8 @@ PowerObservable
 	.AddTo(this);
 {% endhighlight %}
 
-<center>
-
 Sequence: TimerInterval(3) → 1 → 1 → done with 3rd tick
-
-</center>
+{: .caption}
 
 ### CountedInterval  
 Returns an observable sequence with aggregated time since subscribe with pause option
@@ -72,13 +76,10 @@ PowerObservable
 	.AddTo(this);
 {% endhighlight %}
 
-<center>
-
 Sequence: CountedInterval() → 1 → 2 → 3 → 4 → 5…
+{: .caption}
 
-</center>
-
-<img src="/assets/img/posts/power-observables/04.gif"/>
+<img src="/assets/img/posts/power-observables/04.gif" alt="Counted interval demo, spacebar pauses and unpauses the timer" />
 
 ### TimerCountedInterval   
 Returns an observable sequence with aggregated time since subscribe. Lasts for certain duration. It’s the same concept as Countdown but reversed. Instead times go up from zero. It completes after certain duration.
@@ -90,11 +91,8 @@ PowerObservable
 	.AddTo(this);	   
 {% endhighlight %}
 
-<center>
-
 Sequence: TimerCountedInterval(3) → 1 → 2 → done with 3rd tick
-
-</center>
+{: .caption}
 
 ## How To Use
 Simple use case scenario below:
@@ -121,11 +119,11 @@ pause.Value = false; // interval will resume from previous point
 Since unity doesn’t support git dependencies in package.json you have to install [UniRx](https://github.com/neuecc/UniRx#upm-package) manually.
 Edit manifest.json file in your Unity Packages directory
 
-{% highlight javascript %}
+{% highlight json %}
 {
 	"dependencies": {
-		"com.gbros.tools.unirx.powerobservables": "[<https://github.com/GbrosGames/Tools.git?path=Assets/UniRx/PowerObservables>](<https://github.com/GbrosGames/Tools.git?path=Assets/UniRx/PowerObservables>)",
-		"com.neuecc.unirx": "[<https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts>](<https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts>)"
+		"com.gbros.tools.unirx.powerobservables": "https://github.com/GbrosGames/Tools.git?path=Assets/UniRx/PowerObservables",
+		"com.neuecc.unirx": "https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts"
 	}
 }
 {% endhighlight %}
@@ -143,4 +141,4 @@ This example shows how to create, restart and refresh Countdown and how to manag
 [MessageBroker](https://gbrosgames.github.io/posts/UniRx-Series-Part-1-MessageBroker/)
 
 ## Resources
-[UniRx Library](https://github.com/neuecc/UniRx)
+- [UniRx Library](https://github.com/neuecc/UniRx)

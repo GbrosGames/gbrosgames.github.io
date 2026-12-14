@@ -1,9 +1,15 @@
 ---
-title: About
+title: Studio
 icon: fas fa-info-circle
 order: 4
+eyebrow: Est. MMXVIII
+permalink: /about/
 ---
 
-Passion driven indie game studio. Currently working on combat system which will power up our games! Join us on our epic journey!
+Passion driven indie game studio. Two brothers. Senior devs. Building games on the side since 2018.
 
-<div class="tagembed-container" style=" width:100%;height:100%;overflow: auto;"><div class="tagembed-socialwall" data-wall-id="27486" view-url="https://widget.tagembed.com/27486?view">  </div> <script src="//widget.tagembed.com/embed.min.js" type="text/javascript"></script></div>
+Currently: procedural world generation toolkit in Unity, the [{{ site.data.toolkit.name }}]({{ '/toolkit/' | relative_url }}).
+
+## Find us
+
+{% include gb-channels.html %}

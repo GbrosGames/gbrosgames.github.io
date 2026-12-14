@@ -1,0 +1,19 @@
+# Studio channels. Drives the footer "Elsewhere" column and the Studio page.
+# `icon` is the file name in assets/img/social/ (160px gilded WebP).
+- title: YouTube
+  url: https://www.youtube.com/@gbrosgamesstudio
+  handle: "@gbrosgamesstudio"
+  icon: youtube
+- title: X
+  url: https://x.com/GbrosGames
+  handle: "@GbrosGames"
+  icon: x
+- title: GitHub
+  url: https://github.com/GbrosGames
+  handle: GbrosGames
+  icon: github
+- title: RSS
+  url: /feed.xml
+  local: true
+  handle: The Chronicle feed
+  icon: rss

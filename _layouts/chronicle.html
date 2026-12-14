@@ -1,0 +1,59 @@
+---
+layout: gb
+body_class: page-chronicle
+---
+{% comment %} Chronicle index: search, every post as a card, and a side column with recent updates and trending tags. {% endcomment %}
+<section class="section wrap">
+  <p class="eyebrow">{{ page.eyebrow | default: 'The Chronicle' }}</p>
+  <h1 class="display-2">{{ page.heading | default: page.title }}</h1>
+  <p class="body-lg muted">Patterns, tools and hard lessons from building games in Unity and C#.</p>
+
+  <div class="chronicle section--tight">
+    <div class="chronicle__main">
+      <form class="search" role="search" action="{{ '/chronicle/' | relative_url }}" method="get" data-index="{{ '/chronicle/search.json' | relative_url }}">
+        <label class="search__label" for="chronicle-search">Search the Chronicle</label>
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input class="search__input" id="chronicle-search" type="search" name="q" placeholder="Search the Chronicle" autocomplete="off" spellcheck="false">
+      </form>
+      <p class="search__status" id="chronicle-status" aria-live="polite"></p>
+      <div class="grid-2 chronicle__cards" id="chronicle-cards">
+        {% for post in site.posts %}{% include gb-post-card.html post=post %}{% endfor %}
+      </div>
+      <p class="search__empty body-lg muted" id="chronicle-empty" hidden>Nothing in the Chronicle answers to that. Try a shorter word or one of the trending tags.</p>
+    </div>
+
+    <aside class="chronicle__side" aria-label="Chronicle index">
+      <section class="side-panel">
+        <h2 class="label side-panel__title">Recently updated</h2>
+        {% assign updated = site.posts | sort: 'last_modified_at' | reverse %}
+        <ol class="side-list">
+          {% for post in updated limit: 5 %}
+            {% assign touched = post.last_modified_at | default: post.date %}
+            <li>
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+              <time class="side-list__date" datetime="{{ touched | date_to_xmlschema }}">{{ touched | date: '%d %b %Y' }}</time>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="side-panel">
+        <h2 class="label side-panel__title">Trending tags</h2>
+        {% comment %} Most used first, alphabetical within a count. Liquid has no sort-by-size, so pad the count into a sortable key. {% endcomment %}
+        {% capture tag_keys %}{% for t in site.tags %}{% assign n = t[1].size | plus: 1000 %}{{ n }}::{{ t[0] }}{% unless forloop.last %}||{% endunless %}{% endfor %}{% endcapture %}
+        {% assign tag_keys = tag_keys | split: '||' | sort | reverse %}
+        <div class="chips chips--tight">
+          {% for key in tag_keys limit: 10 %}
+            {% assign parts = key | split: '::' %}
+            {% assign tname = parts[1] %}
+            {% assign tcount = parts[0] | minus: 1000 %}
+            {% assign tslug = tname | slugify %}
+            <a class="badge" href="{{ '/tags/' | append: tslug | append: '/' | relative_url }}">{{ tname }} <span class="count">{{ tcount }}</span></a>
+          {% endfor %}
+        </div>
+        <a class="side-panel__more link-more" href="{{ '/tags/' | relative_url }}">All tags</a>
+      </section>
+    </aside>
+  </div>
+</section>
+<script src="{{ '/assets/js/gbros-search.js' | relative_url }}" defer></script>
