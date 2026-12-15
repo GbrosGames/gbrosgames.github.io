@@ -336,7 +336,9 @@ figcaption.caption, .video__placeholder .caption { color: var(--fg-2); font-size
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .gallery__item:first-child { grid-column: auto; grid-row: auto; }
-  .gallery__item:first-child .gallery__placeholder, .gallery__item:first-child .gallery__frame { aspect-ratio: 16 / 10; min-height: 0; }
+  /* Phones: every tile the same size. flex: none undoes the featured tile's stretch, so its frame keeps 16:10 when a neighbour's caption is longer. */
+  .gallery { align-items: start; }
+  .gallery__item:first-child .gallery__placeholder, .gallery__item:first-child .gallery__frame { aspect-ratio: 16 / 10; min-height: 0; flex: none; }
   .ledger-dl > div { grid-template-columns: 1fr; gap: var(--space-1); }
   .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .hero__grid { grid-template-columns: 1fr; gap: var(--space-6); }
