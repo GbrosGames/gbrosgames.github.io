@@ -20,12 +20,13 @@ timezone: Europe/Warsaw
 
 title: Gbros Games                     # the main title
 
-tagline: We are small indie game studio. Follow our adventures through  the world of game industry   # it will display as the sub-title
+tagline: Creating games and Unity tools in shadow, with passion, magic and C#   # used in the feed and as the site sub-title
 
-description:                      # used by seo meta and the atom feed
+# Link-preview text (WhatsApp, X, Slack, search) for pages without their own `description:`. Keep it under 160 characters.
+description: Gbros Games is a two-brother indie studio forging a dark fantasy roguelike and the Gbros Toolkit for Unity, in C#.
 
 # fill in the protocol & hostname for your site, e.g., 'https://username.github.io'
-url: 'https://gbrosgames.github.io'
+url: 'https://www.gbrosgames.com'   # the custom domain (CNAME on gh-pages); canonical and og:url use it
 
 github:
   username: GbrosGames             # change to your github username
@@ -118,6 +119,11 @@ collections:
     sort_by: order
 
 defaults:
+  -
+    scope:
+      path: ''          # every page and post
+    values:
+      image: /assets/img/brand/og-default.jpg   # 1200x630 link-preview card (og:image). A page can set its own `image:`.
   -
     scope:
       path: ''          # An empty string here means all files in the project

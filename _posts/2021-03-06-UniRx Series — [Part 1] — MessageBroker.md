@@ -3,6 +3,7 @@ title: UniRx Series — [Part 1] — MessageBroker
 date: 2021-03-06
 categories: [Unity]
 tags: [Unity, UniRx, Intermediate]
+description: Decouple Unity systems with UniRx MessageBroker, an in-memory publish and subscribe channel for game-wide events.
 ---
 
 <img src="/assets/img/posts/message-broker/01.webp" alt="UniRx MessageBroker article cover" />

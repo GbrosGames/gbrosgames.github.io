@@ -3,6 +3,7 @@ title: UniRx — PowerObservables
 date: 2021-07-21
 categories: [Unity]
 tags: [Unity, UniRx, Intermediate]
+description: Countdowns, pausable intervals and timers for Unity as UniRx observables, from the PowerObservables extension set.
 ---
 
 <img src="/assets/img/posts/power-observables/01.webp" alt="UniRx PowerObservables article cover" />
