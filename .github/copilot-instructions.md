@@ -33,7 +33,8 @@ description: "One sentence; becomes the Chronicle card excerpt."
 - `categories` — single-element array matching existing category (e.g. `[Unity]`); reader levels such as `Intermediate` go in `tags`, never here
 - `tags` — array of relevant keywords
 - `description` — optional but recommended; one sentence used as the card excerpt and meta description
-- No `image:` field is used; featured images are embedded inline in the post body
+- Featured images are embedded inline in the post body, not set with `image:` (that field only overrides the link-preview card, which defaults to the brand image)
+- Always set `description:` (under 160 characters): it is the link-preview text and the Chronicle card excerpt
 - Every post ends with `## Where To Go From Here` then `## Resources`; headings in Title Case, no trailing colons
 - Brand spelling is **Gbros** (Gbros Games, Gbros Toolkit), never "GBros"; no emoji in posts
 

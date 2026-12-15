@@ -3,6 +3,7 @@ title: Stateless in Unity
 date: 2021-02-09
 categories: [Unity]
 tags: [Unity, Intermediate]
+description: Model a chest's states and triggers with the Stateless library in Unity, and keep state logic out of MonoBehaviours.
 ---
 
 ## Prerequisites
