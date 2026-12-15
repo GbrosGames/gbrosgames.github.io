@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="Stateless in Unity" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Model a chest’s states and triggers with the Stateless library in Unity, and keep state logic out of MonoBehaviours." />
+<meta property="og:description" content="Model a chest’s states and triggers with the Stateless library in Unity, and keep state logic out of MonoBehaviours." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/Stateless-in-Unity/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/Stateless-in-Unity/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-02-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="Stateless in Unity" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"Stateless in Unity","dateModified":"2026-12-15T06:23:26+01:00","datePublished":"2021-02-09T00:00:00+01:00","description":"Model a chest’s states and triggers with the Stateless library in Unity, and keep state logic out of MonoBehaviours.","url":"https://www.gbrosgames.com/posts/Stateless-in-Unity/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/Stateless-in-Unity/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>Stateless in Unity · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">Stateless in Unity</h1>
+    <p class="post__meta">
+      <span class="stamp">09 Feb 2021</span>
+      <span class="stamp">7 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/intermediate/">Intermediate</a>
+    </p>
+  </header>
+  <div class="prose">
+    <h2 id="prerequisites">Prerequisites</h2>
+<ul>
+  <li>Familiar with state pattern</li>
+  <li>Hands on events</li>
+  <li>Hands on generics</li>
+</ul>
+
+<h2 id="introduction">Introduction</h2>
+<p>We were looking for lightweight solution for managing state of entities in Unity. We placed our bet on Stateless.NET library that we used previously during development of .NET Applications. It’s a nice and lightweight library under <a href="https://tldrlegal.com/license/apache-license-2.0-%28apache-2.0%29">Apache 2.0 License</a>.</p>
+
+<h2 id="why-stateless">Why stateless?</h2>
+<ul>
+  <li>Flexible</li>
+  <li>Lightweight</li>
+  <li>Hierarchical States</li>
+  <li>Possibility to reenter the state</li>
+  <li>Entry/Exit and Activation events</li>
+  <li>Guard clauses — for easy rules definition</li>
+  <li>Graph preview</li>
+  <li>Easy to read and maintain</li>
+</ul>
+
+<h2 id="unity-installation">Unity Installation</h2>
+<p>Open NuGet package manager and search for <a href="https://github.com/dotnet-state-machine/stateless">Stateless</a></p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/stateless/01.webp" alt="Unity Package Manager listing the Stateless NuGet package" /></p>
+
+<p>After installation, copy Stateless.dll and Stateless.xml from YourProject\Packages\Stateless.5.1.2\lib\netstandard2.0</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/stateless/02.webp" alt="Stateless.dll and Stateless.xml inside the package netstandard2.0 folder" /></p>
+
+<p>Create folder for external, non-unity packages in Assets directory. It may be something like</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\Assets\Libraries\Stateless\
+</code></pre></div></div>
+
+<p>and paste files there.</p>
+
+<p>Now we are ready to go! :)</p>
+
+<h2 id="how-to-use">How To Use</h2>
+<p>Let’s create our Chest class and define our Trigger and State types:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">public</span> <span class="k">class</span> <span class="nc">Chest</span> <span class="p">:</span> <span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+	<span class="k">public</span> <span class="k">enum</span> <span class="n">State</span> <span class="p">{</span> <span class="n">Opened</span><span class="p">,</span> <span class="n">Closed</span> <span class="p">}</span>
+	<span class="k">public</span> <span class="k">enum</span> <span class="n">Trigger</span> <span class="p">{</span> <span class="n">Open</span><span class="p">,</span> <span class="n">Close</span> <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Basic approach is to define representation of State as Enums, but thanks to generic types it can be everything, even MonoBehaviours.</p>
+
+<p>It’s also good to define states and triggers directly in the class so we will avoid possibility of name duplication while creating our state machines. After that we can create our StateMachine. Let’s do it in Awake method.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">private</span> <span class="n">StateMachine</span><span class="p">&lt;</span><span class="n">State</span><span class="p">,</span> <span class="n">Trigger</span><span class="p">&gt;</span> <span class="n">stateMachine</span><span class="p">;</span>
+
+<span class="k">private</span> <span class="k">void</span> <span class="nf">Awake</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="n">stateMachine</span> <span class="p">=</span> <span class="k">new</span> <span class="n">StateMachine</span><span class="p">&lt;</span><span class="n">State</span><span class="p">,</span> <span class="n">Trigger</span><span class="p">&gt;(</span><span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">);</span>
+
+	<span class="n">stateMachine</span>
+		<span class="p">.</span><span class="nf">Configure</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Opened</span><span class="p">)</span>
+		<span class="p">.</span><span class="nf">OnEntry</span><span class="p">(</span><span class="n">OnChestOpened</span><span class="p">)</span>
+		<span class="p">.</span><span class="nf">Permit</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Close</span><span class="p">,</span> <span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">);</span>
+
+	<span class="n">stateMachine</span>
+		<span class="p">.</span><span class="nf">Configure</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">)</span>
+		<span class="p">.</span><span class="nf">OnEntry</span><span class="p">(</span><span class="n">OnChestClosed</span><span class="p">)</span>
+		<span class="p">.</span><span class="nf">Permit</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Open</span><span class="p">,</span> <span class="n">State</span><span class="p">.</span><span class="n">Opened</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>We have to call Configure method on every state to set up rules and relations between our states. After that we can define what actions can be performed during each state. Most common methods used during configuration for state machines are:</p>
+<ul>
+  <li>OnEntry / OnExit — accepts Action which will be triggered on state enter / exit</li>
+  <li>OnEntryFrom — accepts Action which we want to perform after a transition from a certain state</li>
+  <li>Permit — the main method where we specify a valid state transition based on a trigger</li>
+  <li>PermitIf — as above with so called Guard (boolean function)</li>
+  <li>SubstateOf — method which sets parent state</li>
+</ul>
+
+<p>Lets look at the following example, where we are configuring state Opened and we are permitting Trigger Close to be called, after which state machine will transition its state to Closed:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">stateMachine</span>
+	<span class="p">.</span><span class="nf">Configure</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Opened</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">Permit</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Close</span><span class="p">,</span> <span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">);</span></code></pre></figure>
+
+<p>Next we will configure state Closed. This time with the use of PermitIf . It is almost the same as above Permit function, but with ability to set up the Guard Clause — which will act as a Rule that will tell us whether we can enter triggered state or not:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">stateMachine</span>
+	<span class="p">.</span><span class="nf">Configure</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">PermitIf</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Open</span><span class="p">,</span> <span class="n">State</span><span class="p">.</span><span class="n">Opened</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="n">player</span><span class="p">.</span><span class="nf">HasEpicKeyInInventory</span><span class="p">());</span></code></pre></figure>
+
+<p>Lastly lets use SubstateOf — method which allows us to define hierarchy of States. We will use it for locked state, and we will set it as a sub-state of state closed:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">stateMachine</span>
+	<span class="p">.</span><span class="nf">Configure</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Locked</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">SubstateOf</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">)</span></code></pre></figure>
+
+<p>To check in which sate our machine currently is, we can call IsInState method. But this check also honours state hierarchy. So if our state machine would be in State.Locked and we would do check for State.Closed</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">stateMachine</span><span class="p">.</span><span class="nf">IsInState</span><span class="p">(</span><span class="n">State</span><span class="p">.</span><span class="n">Closed</span><span class="p">);</span></code></pre></figure>
+
+<p>the answer would be true.</p>
+
+<p>Ok now lets see how we can harness benefits of using state machines! But first lets summarize what we did and what it gives us:</p>
+<ul>
+  <li>We have created state machine for our Chest</li>
+  <li>We have described that at any time Chest enters the state Opened the OnChestOpened action will be invoked</li>
+  <li>We have also permitted our Trigger.Close to happen with destination state of Closed</li>
+</ul>
+
+<p>As you can see we didn’t write a single if statement here. For everyone that loves “clean code” or “less code” approach its already huge benefit.
+Now let explore what potential advantages it gives us when we are constructing complicated state machines.
+First of all it minimizes conditional complexity and eliminating the need for if and switch statements.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">private</span> <span class="k">void</span> <span class="nf">OnChestClosed</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="c1">// play close animation</span>
+	<span class="c1">// play close sound</span>
+<span class="p">}</span>
+
+<span class="k">private</span> <span class="k">void</span> <span class="nf">OnChestOpened</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="c1">// play open animation</span>
+	<span class="c1">// play open sound</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Secondly we can easily, extend the API for our Chest class by exposing public methods with ability to trigger its state changing logic:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">public</span> <span class="k">void</span> <span class="nf">Open</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="k">if</span> <span class="p">(!</span><span class="n">stateMachine</span><span class="p">.</span><span class="nf">CanFire</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Open</span><span class="p">))</span> <span class="k">return</span><span class="p">;</span>
+	<span class="n">stateMachine</span><span class="p">.</span><span class="nf">Fire</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Open</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">public</span> <span class="k">void</span> <span class="nf">Close</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="k">if</span> <span class="p">(!</span><span class="n">stateMachine</span><span class="p">.</span><span class="nf">CanFire</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Close</span><span class="p">))</span> <span class="k">return</span><span class="p">;</span>
+	<span class="n">stateMachine</span><span class="p">.</span><span class="nf">Fire</span><span class="p">(</span><span class="n">Trigger</span><span class="p">.</span><span class="n">Close</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Please note that before firing specific trigger, we are validating if we have a permission to fire this trigger from current state.</p>
+
+<p>Firing a trigger that does not have an allowed transition associated with it will cause an exception to be thrown. To prevent that, simply register some default behaviour and override exception through OnUnhandledTrigger() method:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">stateMachine</span><span class="p">.</span><span class="nf">OnUnhandledTrigger</span><span class="p">((</span><span class="n">state</span><span class="p">,</span> <span class="n">trigger</span><span class="p">)</span> <span class="p">=&gt;</span> 
+<span class="p">{</span> 
+	<span class="n">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s">$"Unhandled trigger </span><span class="p">{</span><span class="n">trigger</span><span class="p">}</span><span class="s"> can't befired from state </span><span class="p">{</span><span class="n">state</span><span class="p">}</span><span class="s">"</span><span class="p">);</span> 
+<span class="p">});</span></code></pre></figure>
+
+<p>Last thing that is really great about stateless is that your state machine can be visualized as a graph. Be sure to check Samples section below to learn more and get info where to find some code examples!</p>
+
+<h2 id="graph-preview">Graph Preview</h2>
+<p>The big advantage of using Stateless .NET is that you can easily visualize your state machine. To serialize your state machine to standard text-based <a href="https://en.wikipedia.org/wiki/DOT_%28graph_description_language%29">DOT</a> format, you have to call stateMachine GetInfo() method:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="kt">var</span> <span class="n">graphVisualization</span> <span class="p">=</span> <span class="n">UmlDotGraph</span><span class="p">.</span><span class="nf">Format</span><span class="p">(</span><span class="n">stateMachine</span><span class="p">.</span><span class="nf">GetInfo</span><span class="p">());</span></code></pre></figure>
+
+<p>Copy graphVisualization variable value and paste it on the <a href="http://www.webgraphviz.com/">here</a> — to see how the graph looks like. Obviously, if someone deems it necessary, this can be easily incorporated into unity through the custom editor script.</p>
+
+<h2 id="unity-code-samples">Unity Code Samples</h2>
+<p>All code samples can be found on our GitHub <a href="https://github.com/GbrosGames/Tools/tree/main/Assets/Stateless">page</a></p>
+
+<h3 id="example-1--chest"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/Stateless/Samples~/Example%201/Chest.cs">Example 1</a> — Chest</h3>
+<p>The chest example with Key Code enum as a trigger. It works like a toggle. Whenever we press a Space bar the chest will open if it’s closed or will close if it’s opened. It’s the most simplistic example that shows us base usage of Stateless library.</p>
+
+<h3 id="example-2--chest"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/Stateless/Samples~/Example%202/Chest.cs">Example 2</a> — Chest</h3>
+<p>In this example we take whole idea from Example 1 a step further and we add custom trigger to open and close our chest. It’s good practice to nest State and Trigger inside the subject class, so we can avoid the name conflicts in case of multiple states and triggers are present in our project. We can refer to Chest state or trigger enum by calling it Chest.State / Chest.Trigger.</p>
+
+<h3 id="example-3--chest"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/Stateless/Samples~/Example%203/Chest.cs">Example 3</a> — Chest</h3>
+<p>In this example we will learn how to improve our code even further. We’ve exposed the public events that are triggered whenever the chest is open or closed. By doing that we have decoupled our animations from the Chest class itself. We’ve created the ChestAnimation component which is responsible just for playing animations. We do it cause It’s not the Chest component responsibility to do all of those things. Another key take-away — it’s good to subscribe to events in OnEnable / OnDisable methods:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">private</span> <span class="k">void</span> <span class="nf">OnEnable</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="n">chest</span><span class="p">.</span><span class="n">ChestClosed</span> <span class="p">+=</span> <span class="n">OnChestClosed</span><span class="p">;</span>
+	<span class="n">chest</span><span class="p">.</span><span class="n">ChestOpened</span> <span class="p">+=</span> <span class="n">OnChestOpened</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">private</span> <span class="k">void</span> <span class="nf">OnDisable</span><span class="p">()</span>
+<span class="p">{</span>
+	<span class="n">chest</span><span class="p">.</span><span class="n">ChestClosed</span> <span class="p">-=</span> <span class="n">OnChestClosed</span><span class="p">;</span>
+	<span class="n">chest</span><span class="p">.</span><span class="n">ChestOpened</span> <span class="p">-=</span> <span class="n">OnChestOpened</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Now we have fully modular solution. We can add another component like ChestSound, ChestParticles, ChestReward etc.</p>
+
+<h3 id="example-4--interactables--just-to-show-what-can-be-done-better"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/Stateless/Samples~/Example%204">Example 4</a> — Interactables — just to show what can be done better</h3>
+
+<p>In this example we have added simple Player and two chests with overlapping areas.
+We have removed Update method, which was listening for input, from Chest — because it’s not the Chest responsibility to manage user input. Instead of this, we’ve created Input Monitor with only one job: to gather user input. With this approach we can easily connect or replace this input system to a different one.</p>
+
+<p>We’ve also added Interaction Monitor. It is registering every Interactables that can be interacted with whenever Player enters an interaction area. We have also created IInteractable interface and we extended Chest API by implementing it.</p>
+
+<p>With this approach we are able to extend our system with ease. For example we can implement interface IInteractable in other places like Loot, Levers, Doors, and our Interaction Monitor will pick those up and handle all the communication between those components.</p>
+
+<h2 id="good-practices">Good Practices</h2>
+<p>Lastly, lets make notes around few good practices that are worth mentioning here:</p>
+<ul>
+  <li>Nest enum States and Triggers inside the subject class to avoid name conflicts in your solution</li>
+  <li>If you are creating states as separated classes, pass stateMachine Controller class to the constructor</li>
+  <li>Subscribe to events inside OnEnable method, and unsubscribe them in OnDisable</li>
+</ul>
+
+<h2 id="where-to-go-from-here">Where To Go From Here</h2>
+<p>In the incoming blog posts we will like to share more techniques, that we’ve found useful, while working with reactive state machines in our projects. We really hope that more developers can take benefit from using state machines and incorporate them into their toolbox.</p>
+
+<p>All related scripts (and more!) can be found in our examples <a href="https://github.com/GbrosGames/Tools?path=Assets/Stateless">repository</a>, so please give it a try!</p>
+
+<p>Finally If you want to do more reading check resources section!</p>
+
+<h2 id="resources">Resources</h2>
+<ul>
+  <li><a href="https://github.com/dotnet-state-machine/stateless">Official Stateless Repository</a></li>
+  <li><a href="https://www.hanselman.com/blog/stateless-30-a-state-machine-library-for-net-core">Really good introduction to Stateless library by S. Henselman</a></li>
+  <li><a href="https://deviq.com/design-patterns/state-design-pattern">Great read about state pattern</a></li>
+</ul>
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <span></span>
+    <a class="card card--link pager--next" href="/posts/UniRx-Series-Part-1-MessageBroker/"><span class="label">Later</span><span class="card__title card__title--sm">UniRx Series — [Part 1] — MessageBroker</span></a>
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>

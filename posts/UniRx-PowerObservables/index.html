@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="UniRx — PowerObservables" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Countdowns, pausable intervals and timers for Unity as UniRx observables, from the PowerObservables extension set." />
+<meta property="og:description" content="Countdowns, pausable intervals and timers for Unity as UniRx observables, from the PowerObservables extension set." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/UniRx-PowerObservables/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/UniRx-PowerObservables/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-07-21T00:00:00+02:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="UniRx — PowerObservables" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"UniRx — PowerObservables","dateModified":"2026-12-15T06:23:26+01:00","datePublished":"2021-07-21T00:00:00+02:00","description":"Countdowns, pausable intervals and timers for Unity as UniRx observables, from the PowerObservables extension set.","url":"https://www.gbrosgames.com/posts/UniRx-PowerObservables/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/UniRx-PowerObservables/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>UniRx — PowerObservables · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">UniRx — PowerObservables</h1>
+    <p class="post__meta">
+      <span class="stamp">21 Jul 2021</span>
+      <span class="stamp">2 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/unirx/">UniRx</a><a class="badge" href="/tags/intermediate/">Intermediate</a>
+    </p>
+  </header>
+  <div class="prose">
+    <p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/power-observables/01.webp" alt="UniRx PowerObservables article cover" /></p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+  <li>Familiar with Observer pattern</li>
+  <li>Hands on any Rx library</li>
+</ul>
+
+<h2 id="introduction">Introduction</h2>
+<p>PowerObservables are set of time-based operations with ability to pause and possibility to manage tick freqeuency</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">Countdown</span><span class="p">(</span><span class="kt">float</span> <span class="n">initialTime</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">Countdown</span><span class="p">(</span><span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="n">pause</span><span class="p">,</span> <span class="kt">float</span> <span class="n">initialTime</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">CountedInterval</span><span class="p">(</span><span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">CountedInterval</span><span class="p">(</span><span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="n">pause</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">PausableInterval</span><span class="p">(</span><span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="n">pause</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">TimerCountedInterval</span><span class="p">(</span><span class="kt">float</span> <span class="n">duration</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">TimerCountedInterval</span><span class="p">(</span><span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="n">pause</span><span class="p">,</span> <span class="kt">float</span> <span class="n">duration</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">TimerInterval</span><span class="p">(</span><span class="kt">float</span> <span class="n">duration</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span>
+<span class="k">public</span> <span class="k">static</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="n">TimeSpan</span><span class="p">&gt;</span> <span class="nf">TimerInterval</span><span class="p">(</span><span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="n">pause</span><span class="p">,</span> <span class="kt">float</span> <span class="n">duration</span><span class="p">,</span> <span class="kt">float</span> <span class="n">tick</span> <span class="p">=</span> <span class="m">1</span><span class="p">,</span> <span class="n">IScheduler</span> <span class="n">scheduler</span> <span class="p">=</span> <span class="k">null</span><span class="p">);</span></code></pre></figure>
+
+<h2 id="why-power-observables">Why Power Observables</h2>
+<ul>
+  <li>Easy access to time-based operations</li>
+  <li>Timers / Countdowns based on TimeSpans</li>
+  <li>Ability to pause an observable using another observable (i.e. BoolReactiveProperty)</li>
+</ul>
+
+<h2 id="power-observables">Power Observables</h2>
+
+<h3 id="countdown">Countdown</h3>
+<p>Observable sequence that produces a differed time value for certain duration with ability to pause and resume. Completes when there is no time left.</p>
+
+<p>It’s pretty usefull when it comes to</p>
+<ul>
+  <li>Limit time in Arcade Games</li>
+  <li>Countdown before race start when you want to prompt “3, 2, 1, GO”</li>
+  <li>Damage overtime — every tick deal 10 damage to player, on complete remove debuff</li>
+</ul>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">PowerObservable</span>
+	<span class="p">.</span><span class="nf">Countdown</span><span class="p">(</span><span class="n">Time</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="n">OnTick</span><span class="p">,</span> <span class="n">OnComplete</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">AddTo</span><span class="p">(</span><span class="k">this</span><span class="p">);</span></code></pre></figure>
+
+<p class="caption">Sequence: Countdown(3) → 2 → 1 → done with 3rd tick</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/power-observables/03.gif" alt="Countdown timer demo, spacebar starts the countdown" /></p>
+
+<h3 id="timerinterval">TimerInterval</h3>
+<p>Observable sequence that produces a value after each period for certain duration with ability to pause.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">PowerObservable</span>
+	<span class="p">.</span><span class="nf">TimerInterval</span><span class="p">(</span><span class="n">Time</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="n">OnTick</span><span class="p">,</span> <span class="n">OnComplete</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">AddTo</span><span class="p">(</span><span class="k">this</span><span class="p">);</span></code></pre></figure>
+
+<p class="caption">Sequence: TimerInterval(3) → 1 → 1 → done with 3rd tick</p>
+
+<h3 id="countedinterval">CountedInterval</h3>
+<p>Returns an observable sequence with aggregated time since subscribe with pause option</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">PowerObservable</span>
+	<span class="p">.</span><span class="nf">TimerInterval</span><span class="p">(</span><span class="n">Time</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="n">OnTick</span><span class="p">,</span> <span class="n">OnComplete</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">AddTo</span><span class="p">(</span><span class="k">this</span><span class="p">);</span></code></pre></figure>
+
+<p class="caption">Sequence: CountedInterval() → 1 → 2 → 3 → 4 → 5…</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/power-observables/04.gif" alt="Counted interval demo, spacebar pauses and unpauses the timer" /></p>
+
+<h3 id="timercountedinterval">TimerCountedInterval</h3>
+<p>Returns an observable sequence with aggregated time since subscribe. Lasts for certain duration. It’s the same concept as Countdown but reversed. Instead times go up from zero. It completes after certain duration.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">PowerObservable</span>
+	<span class="p">.</span><span class="nf">TimerInterval</span><span class="p">(</span><span class="n">Time</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="n">OnTick</span><span class="p">,</span> <span class="n">OnComplete</span><span class="p">)</span>
+	<span class="p">.</span><span class="nf">AddTo</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>	   </code></pre></figure>
+
+<p class="caption">Sequence: TimerCountedInterval(3) → 1 → 2 → done with 3rd tick</p>
+
+<h2 id="how-to-use">How To Use</h2>
+<p>Simple use case scenario below:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="kt">var</span> <span class="n">pause</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">BoolReactiveProperty</span><span class="p">();</span> <span class="c1">// create UniRx ReactiveProperty to manage pause</span>
+
+<span class="n">PowerObservables</span>
+	<span class="p">.</span><span class="nf">CountedInterval</span><span class="p">(</span><span class="n">pause</span><span class="p">,</span> <span class="n">tick</span><span class="p">:</span> <span class="m">1f</span><span class="p">)</span> <span class="c1">// you can provide the freqeuency of ticks</span>
+	<span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="n">time</span> <span class="p">=&gt;</span> 	
+	<span class="p">{</span> 
+		<span class="c1">// every tick </span>
+		<span class="c1">// 00:00 ...</span>
+		<span class="c1">// 00:01 ...</span>
+		<span class="c1">// 00:02</span>
+	<span class="p">})</span>
+	<span class="p">.</span><span class="nf">AddTo</span><span class="p">(</span><span class="k">this</span><span class="p">);</span> 
+
+<span class="n">pause</span><span class="p">.</span><span class="n">Value</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span> <span class="c1">// interval will stops</span>
+<span class="n">pause</span><span class="p">.</span><span class="n">Value</span> <span class="p">=</span> <span class="k">false</span><span class="p">;</span> <span class="c1">// interval will resume from previous point</span></code></pre></figure>
+
+<h2 id="unity-installation">Unity Installation</h2>
+<p>Since unity doesn’t support git dependencies in package.json you have to install <a href="https://github.com/neuecc/UniRx#upm-package">UniRx</a> manually.
+Edit manifest.json file in your Unity Packages directory</p>
+
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+	</span><span class="nl">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+		</span><span class="nl">"com.gbros.tools.unirx.powerobservables"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/GbrosGames/Tools.git?path=Assets/UniRx/PowerObservables"</span><span class="p">,</span><span class="w">
+		</span><span class="nl">"com.neuecc.unirx"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts"</span><span class="w">
+	</span><span class="p">}</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
+
+<h2 id="unity-examples">Unity Examples</h2>
+<p>All code samples can be found on our GitHub <a href="https://github.com/GbrosGames/Tools/tree/main/Assets/UniRx/PowerObservables">page</a></p>
+
+<h3 id="example-1---counted-interval"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/UniRx/PowerObservables/Samples~/Example%201/CountedInterval.cs">Example 1</a> - Counted Interval</h3>
+<p>This example shows how to create Interval observable that will return TimeSpan in the cumulative way. It shows the way of refreshing the UI. It also shows use case for BoolReactiveProperty from UniRx library to manage pause/resume functionality.</p>
+
+<h3 id="example-2--countdown"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/UniRx/PowerObservables/Samples~/Example%202/Countdown.cs">Example 2</a> — Countdown</h3>
+<p>This example shows how to create, restart and refresh Countdown and how to manage subscription and completion methods in observable.</p>
+
+<h2 id="where-to-go-from-here">Where To Go From Here</h2>
+<p><a href="https://gbrosgames.github.io/posts/UniRx-Series-Part-1-MessageBroker/">MessageBroker</a></p>
+
+<h2 id="resources">Resources</h2>
+<ul>
+  <li><a href="https://github.com/neuecc/UniRx">UniRx Library</a></li>
+</ul>
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <a class="card card--link" href="/posts/UniRx-Series-Part-1-MessageBroker/"><span class="label">Earlier</span><span class="card__title card__title--sm">UniRx Series — [Part 1] — MessageBroker</span></a>
+    <a class="card card--link pager--next" href="/posts/Watchers/"><span class="label">Later</span><span class="card__title card__title--sm">Watchers</span></a>
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>

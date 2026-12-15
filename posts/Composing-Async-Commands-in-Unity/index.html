@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="Composing Async Commands in Unity" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Build a countdown with parallel commands, give an optional hint a timeout, and trigger the sequence from the Inspector or a UnityEvent." />
+<meta property="og:description" content="Build a countdown with parallel commands, give an optional hint a timeout, and trigger the sequence from the Inspector or a UnityEvent." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/Composing-Async-Commands-in-Unity/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/Composing-Async-Commands-in-Unity/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-07-29T00:00:00+02:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="Composing Async Commands in Unity" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"Composing Async Commands in Unity","dateModified":"2026-12-14T20:47:06+01:00","datePublished":"2026-07-29T00:00:00+02:00","description":"Build a countdown with parallel commands, give an optional hint a timeout, and trigger the sequence from the Inspector or a UnityEvent.","url":"https://www.gbrosgames.com/posts/Composing-Async-Commands-in-Unity/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/Composing-Async-Commands-in-Unity/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>Composing Async Commands in Unity · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">Composing Async Commands in Unity</h1>
+    <p class="post__meta">
+      <span class="stamp">29 Jul 2026</span>
+      <span class="stamp">8 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/intermediate/">Intermediate</a>
+    </p>
+  </header>
+  <div class="prose">
+    <p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/async-commands/repeat.webp" alt="Transform Command Component Inspector showing three repetitions of a Tick log and a half-second delay above the Execute button" /></p>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Three ticks, half a second apart, then go. We can write that countdown in a few lines. Now we’d like to show a driving tip while the player waits. Sometimes the tip takes two seconds to load. Do we hold up the race for a tooltip?</p>
+
+<p>In <a href="/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/">our first post on commands</a> we used <code class="language-plaintext highlighter-rouge">[SerializeReference]</code> to choose an action in the Inspector. This time we’ll give the tip one second to arrive, keep the countdown running and see exactly what happens when we press <strong>Execute</strong>.</p>
+
+<h2 id="why-compose-commands">Why Compose Commands</h2>
+
+<p>A UnityEvent already lets us put several calls on a button. The interesting question is when the next call can start. If the first listener starts an async countdown and returns, the second listener can start the race on the first tick.</p>
+
+<p>We use a single listener to launch a command tree. Inside the tree we can express four decisions.</p>
+
+<ul>
+  <li>Which actions have to finish in order?</li>
+  <li>Which actions can overlap?</li>
+  <li>Which parts can we skip?</li>
+  <li>When we run out of time, which operation should stop?</li>
+</ul>
+
+<p>The last one is easy to get wrong. Put the timeout around the whole countdown and the player can lose a tick. Put it around the hint and the clock keeps running.</p>
+
+<h2 id="getting-started">Getting Started</h2>
+
+<p>We’re using Unity 6, <a href="https://github.com/Cysharp/UniTask">UniTask</a> and the command, predicate and provider types from the Core of <a href="/toolkit/">Gbros Toolkit</a>. The Inspector screenshots use the Toolkit’s Gbros Inspector and type picker. Some type names differ from the sketch in our first post, so follow the types shown here. If you’re building your own version, the part to borrow first is the contract.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System.Threading</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Cysharp.Threading.Tasks</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">interface</span> <span class="nc">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The context tells a command what it’s working with. The token tells it when to stop. The returned task lets its caller wait. A group can implement that same interface, so a sequence can contain another sequence, a single action or a whole set of parallel actions.</p>
+
+<p>If you’re following along with the Toolkit, use the existing <code class="language-plaintext highlighter-rouge">Gbros.Core.Commands.ICommand&lt;TContext&gt;</code>. Defining a second interface with the same name would give you two incompatible types.</p>
+
+<h2 id="build-the-first-three-ticks">Build the First Three Ticks</h2>
+
+<p>We’ll use Console messages for the ticks and a delay to stand in for loading the tip. That gives us a slow operation we can reproduce every time. Turn off <strong>Collapse</strong> in the Console so you can count the ticks.</p>
+
+<ol>
+  <li>Add a <code class="language-plaintext highlighter-rouge">TransformCommandComponent</code> to an empty GameObject.</li>
+  <li>In <strong>Command</strong>, choose <code class="language-plaintext highlighter-rouge">RepeatCommand&lt;Transform&gt;</code> and set <strong>Count</strong> to 3.</li>
+  <li>For its child choose <code class="language-plaintext highlighter-rouge">CommandGroup&lt;Transform&gt;</code> and select <strong>Sequential</strong>.</li>
+  <li>Add a <code class="language-plaintext highlighter-rouge">DebugLogCommand&lt;Transform&gt;</code> with the message <code class="language-plaintext highlighter-rouge">Tick</code>, followed by a <code class="language-plaintext highlighter-rouge">DelayCommand&lt;Transform&gt;</code> with <strong>Seconds</strong> set to 0.5.</li>
+  <li>Press <strong>Execute</strong>. This is the setup in the opening screenshot.</li>
+</ol>
+
+<p>The first tick happens immediately. The next two arrive roughly half a second apart. There’s one more half-second wait after the third tick. We need that gap so the start signal doesn’t land on top of the last tick.</p>
+
+<h2 id="put-go-outside-the-loop">Put Go Outside the Loop</h2>
+
+<p>Make the root a <strong>Sequential</strong> group with two children. Put the repeat we just built first and a log with the message <code class="language-plaintext highlighter-rouge">Go</code> second. If your picker replaces the current instance when you change its type, build the outer group first and recreate the repeat inside it.</p>
+
+<p>Here’s the same setup in C#. This example uses the Toolkit types directly. Save it as <code class="language-plaintext highlighter-rouge">CountdownExample.cs</code> and call <code class="language-plaintext highlighter-rouge">CountdownExample.Create()</code> to get the root command.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Gbros.Core.Commands</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Gbros.Core.Providers</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">CountdownExample</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span> <span class="nf">Create</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">ticks</span> <span class="p">=</span> <span class="k">new</span> <span class="n">RepeatCommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+        <span class="p">{</span>
+            <span class="n">Count</span> <span class="p">=</span> <span class="n">FlatValueProvider</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">,</span> <span class="kt">int</span><span class="p">&gt;.</span><span class="nf">Create</span><span class="p">(</span><span class="m">3</span><span class="p">),</span>
+            <span class="n">Command</span> <span class="p">=</span> <span class="k">new</span> <span class="n">CommandGroup</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+            <span class="p">{</span>
+                <span class="n">ExecutionMode</span> <span class="p">=</span> <span class="n">CommandExecutionMode</span><span class="p">.</span><span class="n">Sequential</span><span class="p">,</span>
+                <span class="n">Commands</span> <span class="p">=</span> <span class="p">{</span> <span class="nf">Log</span><span class="p">(</span><span class="s">"Tick"</span><span class="p">),</span> <span class="nf">Wait</span><span class="p">(</span><span class="m">0.5f</span><span class="p">)</span> <span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+
+        <span class="k">return</span> <span class="k">new</span> <span class="n">CommandGroup</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+        <span class="p">{</span>
+            <span class="n">ExecutionMode</span> <span class="p">=</span> <span class="n">CommandExecutionMode</span><span class="p">.</span><span class="n">Sequential</span><span class="p">,</span>
+            <span class="n">Commands</span> <span class="p">=</span> <span class="p">{</span> <span class="n">ticks</span><span class="p">,</span> <span class="nf">Log</span><span class="p">(</span><span class="s">"Go"</span><span class="p">)</span> <span class="p">}</span>
+        <span class="p">};</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">static</span> <span class="n">DebugLogCommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span> <span class="nf">Log</span><span class="p">(</span><span class="kt">string</span> <span class="n">message</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="k">new</span> <span class="n">DebugLogCommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+        <span class="p">{</span>
+            <span class="n">Message</span> <span class="p">=</span> <span class="n">FlatValueProvider</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">,</span> <span class="kt">string</span><span class="p">&gt;.</span><span class="nf">Create</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="p">};</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">static</span> <span class="n">DelayCommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span> <span class="nf">Wait</span><span class="p">(</span><span class="kt">float</span> <span class="n">seconds</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="k">new</span> <span class="n">DelayCommand</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+        <span class="p">{</span>
+            <span class="n">Seconds</span> <span class="p">=</span> <span class="n">FlatValueProvider</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">,</span> <span class="kt">float</span><span class="p">&gt;.</span><span class="nf">Create</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+        <span class="p">};</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Count and Seconds are <a href="/posts/Value-Providers-in-Unity/">Value Providers</a>. Repeat reads its count once when it starts. Delay reads its duration each time it runs. Supply a random duration and the rhythm can change on each beat, while the number of beats stays fixed for that run.</p>
+
+<h2 id="run-the-hint-in-parallel">Run the Hint in Parallel</h2>
+
+<p>Replace the first child of the outer sequence with a <strong>Parallel</strong> group. Move the repeat inside it. For the other child, add a timeout of one second around a sequence that waits two seconds and logs <code class="language-plaintext highlighter-rouge">Hint</code>.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/async-commands/parallel.webp" alt="Parallel command group with a repeat count of three on one branch and a one-second timeout on the other" /></p>
+
+<p class="caption">The parallel group on its own. Go belongs one level higher, after both branches have finished.</p>
+
+<p>A parallel group starts its children without waiting for each one to finish first. They can overlap at an await point. A long synchronous calculation in the first child can still hold up the second. There’s no automatic move to a worker thread.</p>
+
+<p>Try changing the delay inside the hint branch. Keep the one-second timeout in place.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Hint delay</th>
+      <th>Console output</th>
+      <th>What happened</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.25 seconds</td>
+      <td>Tick, Hint, Tick, Tick, Go</td>
+      <td>The hint arrived between the first two ticks.</td>
+    </tr>
+    <tr>
+      <td>2 seconds</td>
+      <td>Tick, Tick, Tick, Go</td>
+      <td>The timeout cancelled the wait before it reached the log.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In our Unity run the slow case printed ticks at 4, 525 and 1035 milliseconds, then Go at 1548 milliseconds. The three delays add up to 1.5 seconds. Scheduling and resuming work can add a little time. Use these timings to check the order of events, not to synchronize music.</p>
+
+<p>Remove the timeout and leave the two-second delay in place. Now the countdown finishes first. The parallel group still owes us a hint, so Go has to wait for it: the Console reads Tick, Tick, Tick, Hint, Go.</p>
+
+<h2 id="add-a-condition">Add a Condition</h2>
+
+<p>If the player has hidden the hint panel, we can skip the request altogether. A predicate answers a question about the current state. Here’s a small one you can add in <code class="language-plaintext highlighter-rouge">IsObjectActive.cs</code>.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">Gbros.Core.Predicates</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="p">[</span><span class="n">Serializable</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="nc">IsObjectActive</span> <span class="p">:</span> <span class="n">IPredicate</span><span class="p">&lt;</span><span class="n">Transform</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">GameObject</span> <span class="n">Target</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="kt">bool</span> <span class="nf">Result</span><span class="p">(</span><span class="n">Transform</span> <span class="n">context</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="n">Target</span> <span class="p">!=</span> <span class="k">null</span> <span class="p">&amp;&amp;</span> <span class="n">Target</span><span class="p">.</span><span class="n">activeInHierarchy</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Put a <code class="language-plaintext highlighter-rouge">ConditionalCommand&lt;Transform&gt;</code> around the timeout, select <code class="language-plaintext highlighter-rouge">IsObjectActive</code> as its predicate and assign the panel to <strong>Target</strong>. Put the timeout in <strong>When True</strong>. Leave <strong>When False</strong> empty. An empty selected branch completes immediately.</p>
+
+<p>Here’s the finished tree. Each indentation level tells you which command owns the wait.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Sequential
+    Parallel
+        Repeat 3
+            Sequential
+                Log "Tick"
+                Delay 0.5 s
+        Conditional "Hint panel active"
+            When True
+                Timeout 1 s
+                    Sequential
+                        Delay 2 s
+                        Log "Hint"
+    Log "Go"
+</code></pre></div></div>
+
+<p>The condition runs once when we enter that branch. Closing the panel halfway through the delay won’t cancel a request already in flight. If a late update matters, check the panel again immediately before displaying the result. If you also need to stop the work, give the request a cancellation token tied to the panel’s lifetime.</p>
+
+<h2 id="what-a-timeout-promises">What a Timeout Promises</h2>
+
+<p>Our <code class="language-plaintext highlighter-rouge">TimeoutCommand</code> links a new cancellation token to the caller’s token and schedules cancellation with <code class="language-plaintext highlighter-rouge">CancelAfter</code>. It then awaits the child. Two details follow from that implementation.</p>
+
+<p><strong>The child needs to cooperate.</strong> Our Delay uses <code class="language-plaintext highlighter-rouge">Task.Delay</code> with the supplied token. It stops on cancellation. A custom command that ignores the token can keep the group waiting past the deadline. The timers here use elapsed time, so setting <code class="language-plaintext highlighter-rouge">Time.timeScale</code> to zero won’t pause them.</p>
+
+<p><strong>Finishing the wrapper tells you very little about the result.</strong> When its own deadline cancels the child, Timeout handles that cancellation and returns normally. That’s useful for an optional hint. For a required scene load, we’d check that the scene is ready before letting the player start. A log after Timeout only proves that control returned.</p>
+
+<p>A few boundaries are worth testing when you wire up a new command.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Input or event</th>
+      <th>Behaviour in Gbros Toolkit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Repeat count of zero or less</td>
+      <td>The child never runs.</td>
+    </tr>
+    <tr>
+      <td>Delay of zero or less</td>
+      <td>The sequence continues immediately.</td>
+    </tr>
+    <tr>
+      <td>Timeout of zero</td>
+      <td>The child receives an already cancelled token.</td>
+    </tr>
+    <tr>
+      <td>Negative timeout</td>
+      <td>The wrapper throws an argument error.</td>
+    </tr>
+    <tr>
+      <td>Caller cancels during the wait</td>
+      <td>Cancellation propagates to the caller.</td>
+    </tr>
+    <tr>
+      <td>A parallel child throws</td>
+      <td>The group requests cancellation of its siblings, waits for them to exit and propagates the failure.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cancellation doesn’t undo an action that already happened. If a command turns on a light before it waits, decide who turns it off when the wait is interrupted.</p>
+
+<h2 id="triggering-the-sequence">Triggering the Sequence</h2>
+
+<p>The Inspector button and a UnityEvent can both call the same public <code class="language-plaintext highlighter-rouge">Execute()</code> method on <code class="language-plaintext highlighter-rouge">TransformCommandComponent</code>.</p>
+
+<ol>
+  <li>In Play Mode, press <strong>Execute</strong> to test the component in isolation.</li>
+  <li>On a UI Button, add a listener to <strong>On Click ()</strong> and drag the GameObject holding the command component into the target slot.</li>
+  <li>Select <strong>TransformCommandComponent → Execute ()</strong>. Keep the start signal inside the command tree.</li>
+</ol>
+
+<p>Our component passes its own Transform as context. The parameterless <code class="language-plaintext highlighter-rouge">ExecuteAsync()</code> uses <code class="language-plaintext highlighter-rouge">destroyCancellationToken</code>. The overload taking a cancellable token links it to the component lifetime. Disabling the component and destroying it are different events. If closing a screen should stop the sequence, have the screen owner cancel its own token.</p>
+
+<p>The button method starts the task and logs exceptions. It returns control to Unity while the work continues. We checked this by adding <code class="language-plaintext highlighter-rouge">Execute</code> as a UnityEvent listener and recording when <code class="language-plaintext highlighter-rouge">Invoke()</code> returned.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Tick
+Invoke returned
+Tick
+Tick
+Go
+</code></pre></div></div>
+
+<p>A second click can start a second countdown. For a race we’d disable the start button while the countdown runs and restore it in a <code class="language-plaintext highlighter-rouge">finally</code> block. Code that needs to know when to restore the button can hold a reference to the component and await its <code class="language-plaintext highlighter-rouge">ExecuteAsync(cancellationToken)</code> directly.</p>
+
+<h2 id="summary">Summary</h2>
+
+<p>The useful part of this countdown is where we put Go. Outside Repeat it runs once. After Parallel it waits for both branches. Outside the hint’s timeout it survives a missing tip. When a sequence behaves oddly, start by looking at which command owns the next step.</p>
+
+<h2 id="where-to-go-from-here">Where To Go From Here</h2>
+
+<ul>
+  <li><a href="/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/">Leveraging SerializeReference for Flexible Commands in Unity Game Development</a></li>
+  <li><a href="/posts/Value-Providers-in-Unity/">Value Providers in Unity</a></li>
+  <li><a href="/posts/Watchers/">Watchers</a></li>
+  <li><a href="/toolkit/">Gbros Toolkit</a></li>
+</ul>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://github.com/Cysharp/UniTask">UniTask on GitHub</a></li>
+  <li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/monobehaviour/destroycancellationtoken">MonoBehaviour.destroyCancellationToken</a></li>
+  <li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/events/unityevent">UnityEvent</a></li>
+</ul>
+
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <a class="card card--link" href="/posts/Seeded-Random-Streams-in-Unity/"><span class="label">Earlier</span><span class="card__title card__title--sm">Seeded, Lockable Random Streams in Unity</span></a>
+    
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>

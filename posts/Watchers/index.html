@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="Watchers" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Watchers is our Unity editor tool for tracking live values in one window, without digging through the hierarchy or logs." />
+<meta property="og:description" content="Watchers is our Unity editor tool for tracking live values in one window, without digging through the hierarchy or logs." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/Watchers/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/Watchers/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-06-11T00:00:00+02:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="Watchers" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"Watchers","dateModified":"2026-12-15T06:23:26+01:00","datePublished":"2022-06-11T00:00:00+02:00","description":"Watchers is our Unity editor tool for tracking live values in one window, without digging through the hierarchy or logs.","url":"https://www.gbrosgames.com/posts/Watchers/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/Watchers/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>Watchers · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">Watchers</h1>
+    <p class="post__meta">
+      <span class="stamp">11 Jun 2022</span>
+      <span class="stamp">4 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/unirx/">UniRx</a><a class="badge" href="/tags/beginner/">Beginner</a><a class="badge" href="/tags/intermediate/">Intermediate</a><a class="badge" href="/tags/advanced/">Advanced</a>
+    </p>
+  </header>
+  <div class="prose">
+    <p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_goblin.png" alt="Watchers window tracking a goblin character values" /></p>
+
+<h2 id="introduction">Introduction</h2>
+<p>Have you ever struggled with jumping from tab to tab, from window to window? Are you tired of the endless journey through the object hierarchy to find the right one? Are you tired of scrolling through countless logs to keep track of <em>that one specific</em> value?</p>
+
+<p>If you answered yes to any of the above questions, You’ve come to the right place! Jokes aside, in this post we would like to introduce our custom tool called Watchers.</p>
+
+<p>Watchers is a collection of handy windows and extensions that will speed up your workflow and make your life easier.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers.png" alt="Watchers editor window with a watcher, boards, cards and containers" /></p>
+
+<h2 id="why-watchers">Why Watchers</h2>
+<ul>
+  <li>most frequently used objects in one place and always at hand</li>
+  <li>tracking values of not only UnityEngine.Objects, but also instance values of ordinary classes</li>
+  <li>easiness of use</li>
+  <li>high extensibility</li>
+  <li>native solution</li>
+  <li>customizable solution with support for your own styles</li>
+</ul>
+
+<h2 id="unity-installation">Unity Installation</h2>
+<p>Since unity doesn’t support git dependencies in package.json you have to install <a href="https://github.com/neuecc/UniRx#upm-package">UniRx</a> manually.
+Edit manifest.json file in your Unity Packages directory</p>
+
+<figure class="highlight"><pre><code class="language-json" data-lang="json"><span class="p">{</span><span class="w">
+	</span><span class="nl">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+		</span><span class="nl">"com.gbros.tools.watchers"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/GbrosGames/Tools.git?path=Assets/Watchers"</span><span class="p">,</span><span class="w">
+		</span><span class="nl">"com.neuecc.unirx"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/neuecc/UniRx.git?path=Assets/Plugins/UniRx/Scripts"</span><span class="w">
+	</span><span class="p">}</span><span class="w">
+</span><span class="p">}</span></code></pre></figure>
+
+<h2 id="general">General</h2>
+
+<p>Watchers are created from bunch of UnityEngine.UIElements and UnityEditor.UIElements. Please see blow for detailed introduction to all core classes, methods and use case examples.</p>
+
+<h3 id="watchers">Watchers</h3>
+<p>Watcher is a base class that holds references to the boards. It’s responsible for clearing all subscriptions on the board. Every watcher can contain multiple boards.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_watchers.png" alt="Watchers window with the watcher list highlighted" /></p>
+
+<h3 id="boards">Boards</h3>
+<p>Board inherits from Unity native GraphView. It is a place where you can add your Nodes. Boards can contain multiple cards.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_boards.png" alt="Watchers window with the board tabs highlighted" /></p>
+
+<h3 id="card">Card</h3>
+<p>Card inherits from Unity native Node. It is the element that can be part of our Graph. You can create and add your custom nodes. Cards are used as data containers.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_cards.png" alt="Watchers window with the cards highlighted" /></p>
+
+<h3 id="container">Container</h3>
+<p>Container is styled UIElement with label that can have many UI Elements.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_containers.png" alt="Watchers window with the containers highlighted" /></p>
+
+<p>It can be easily extended with your own UIElements and stylized through the Watchers API or with custom .uss files.</p>
+
+<h2 id="getting-started">Getting Started</h2>
+
+<p>Since watchers is editor only solution to help you with debugging and increase your development speed we have to add proper usings at the top of the class.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="cp">#if UNITY_EDITOR
+</span><span class="k">using</span> <span class="nn">Gbros.Watchers</span><span class="p">;</span>
+<span class="err">#</span><span class="n">endif</span></code></pre></figure>
+
+<h3 id="creating-watcher">Creating Watcher</h3>
+
+<h4 id="fluent-way">Fluent way</h4>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">[</span><span class="n">Serializable</span><span class="p">]</span> 
+<span class="k">public</span> <span class="k">class</span> <span class="nc">SomeClass</span> 
+<span class="p">{</span> 
+	<span class="k">public</span> <span class="n">Color</span> <span class="n">SomeColor</span><span class="p">;</span>
+	<span class="k">public</span> <span class="kt">string</span> <span class="n">SomeText</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">SomeNotUnityObjectClass</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="n">SomeValue</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="k">set</span><span class="p">;</span> <span class="p">}</span>
+<span class="p">}</span>
+
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">SomeComponent</span> <span class="p">:</span> <span class="n">MonoBehaviour</span> 
+<span class="p">{</span>
+
+<span class="k">public</span> <span class="kt">int</span> <span class="n">SomeValue</span> <span class="p">=</span> <span class="m">2</span><span class="p">;</span>
+<span class="k">public</span> <span class="n">Vector2</span> <span class="n">SomeVector2</span> <span class="p">=</span> <span class="n">Vector2</span><span class="p">.</span><span class="n">up</span><span class="p">;</span>
+<span class="k">public</span> <span class="n">Vector3</span> <span class="n">SomeVector3</span> <span class="p">=</span> <span class="n">Vector3</span><span class="p">.</span><span class="n">up</span><span class="p">;</span>
+<span class="k">public</span> <span class="n">SomeClass</span> <span class="n">SomeClass</span><span class="p">;</span>
+
+<span class="k">private</span> <span class="k">void</span> <span class="nf">Awake</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">someNotUnityObjectClass</span> <span class="p">=</span> <span class="k">new</span> <span class="n">SomeNotUnityObjectClass</span>
+    <span class="p">{</span>
+        <span class="n">SomeValue</span> <span class="p">=</span> <span class="m">123</span>
+    <span class="p">};</span>
+		
+	<span class="err">#</span><span class="k">if</span> <span class="n">UNITY_EDITOR</span>
+       <span class="n">Watchers</span><span class="p">.</span><span class="nf">Watcher</span><span class="p">(</span><span class="s">"Watcher A"</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">Board</span><span class="p">(</span><span class="s">"Board A"</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">Card</span><span class="p">(</span><span class="s">"Card A"</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">Container</span><span class="p">(</span><span class="s">"Container A"</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddSelectorButton</span><span class="p">(</span><span class="s">$"Select </span><span class="p">{</span><span class="n">gameObject</span><span class="p">.</span><span class="n">name</span><span class="p">}</span><span class="s">"</span><span class="p">,</span> <span class="n">gameObject</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddSerializedProperty</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddSerializedProperty</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="s">"SomeVector2"</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddSerializedProperty</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeVector3</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddSerializedProperty</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeClass</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddProperty</span><span class="p">(</span><span class="s">"SomeValue in someNonSerializableClass"</span><span class="p">,</span> <span class="n">someNotUnityObjectClass</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">someNotUnityObjectClass</span><span class="p">.</span><span class="n">SomeValue</span> <span class="p">=</span> <span class="n">x</span><span class="p">)</span>
+               <span class="p">.</span><span class="nf">AddActionButton</span><span class="p">(</span><span class="s">"Some Action"</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="p">{</span> <span class="n">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s">$"Value from nonUnityObjectClass - </span><span class="p">{</span><span class="n">someNotUnityObjectClass</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">}</span><span class="s">"</span><span class="p">);</span> <span class="p">});</span>
+	<span class="err">#</span><span class="n">endif</span>
+<span class="p">}</span></code></pre></figure>
+
+<h4 id="classic">Classic</h4>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp">	<span class="kt">var</span> <span class="n">watcher</span> <span class="p">=</span> <span class="n">Watchers</span><span class="p">.</span><span class="nf">Watcher</span><span class="p">(</span><span class="s">"Watcher A"</span><span class="p">);</span>
+	<span class="kt">var</span> <span class="n">board</span> <span class="p">=</span> <span class="n">watcher</span><span class="p">.</span><span class="nf">Board</span><span class="p">(</span><span class="s">"Board A"</span><span class="p">);</span>
+	<span class="kt">var</span> <span class="n">card</span> <span class="p">=</span> <span class="n">board</span><span class="p">.</span><span class="nf">Card</span><span class="p">(</span><span class="s">"Card A"</span><span class="p">);</span>
+	<span class="kt">var</span> <span class="n">cardContainer</span> <span class="p">=</span> <span class="n">card</span><span class="p">.</span><span class="nf">Container</span><span class="p">(</span><span class="s">"Container A"</span><span class="p">);</span>
+	<span class="c1">// add whatever VisualElement to your cardContainer</span></code></pre></figure>
+
+<h4 id="nested">Nested</h4>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">Watchers</span><span class="p">.</span><span class="nf">Watcher</span><span class="p">(</span><span class="s">"Watcher C"</span><span class="p">)</span>
+<span class="p">.</span><span class="nf">Board</span><span class="p">(</span><span class="s">"Board A"</span><span class="p">,</span> <span class="n">board</span> <span class="p">=&gt;</span> 
+<span class="p">{</span> 
+	<span class="n">board</span><span class="p">.</span><span class="nf">Card</span><span class="p">(</span><span class="s">"Card A"</span><span class="p">,</span> <span class="n">card</span> <span class="p">=&gt;</span> 
+	<span class="p">{</span>
+		<span class="n">card</span><span class="p">.</span><span class="nf">Container</span><span class="p">(</span><span class="s">"Container A"</span><span class="p">)</span>
+			<span class="p">.</span><span class="nf">AddActionButton</span><span class="p">(</span><span class="s">"Click me"</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="n">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s">"Hello World"</span><span class="p">));</span>
+
+		<span class="n">card</span><span class="p">.</span><span class="nf">Container</span><span class="p">(</span><span class="s">"Container B"</span><span class="p">)</span>
+			<span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="s">"GeneralInfoKey"</span><span class="p">,</span> <span class="k">new</span> <span class="nf">Label</span><span class="p">(</span><span class="s">"General Info"</span><span class="p">),</span> <span class="n">label</span> <span class="p">=&gt;</span> <span class="n">label</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">yellow</span><span class="p">)</span>
+			<span class="p">.</span><span class="nf">AddProperty</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">SomeValue</span><span class="p">),</span> <span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">SomeValue</span> <span class="p">=</span> <span class="n">x</span><span class="p">);</span>
+	<span class="p">});</span>
+
+	<span class="n">board</span><span class="p">.</span><span class="nf">Card</span><span class="p">(</span><span class="s">"Card B"</span><span class="p">);</span>
+<span class="p">});</span></code></pre></figure>
+
+<h3 id="watcher-ui-elements">Watcher UI Elements</h3>
+<h4 id="selector-buttons">Selector Buttons</h4>
+<p>Extension that adds button which will find your object in the scene hierarchy. It is setting Selection.activeObject under the hood</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">AddSelectorButton</span><span class="p">(</span><span class="s">$"Select </span><span class="p">{</span><span class="n">gameObject</span><span class="p">.</span><span class="n">name</span><span class="p">}</span><span class="s">"</span><span class="p">,</span> <span class="n">gameObject</span><span class="p">)</span></code></pre></figure>
+
+<h4 id="action-buttons">Action Buttons</h4>
+<p>Extension that adds button with an action. Really useful for testing!</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">AddActionButton</span><span class="p">(</span><span class="s">"Click me"</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="n">Debug</span><span class="p">.</span><span class="nf">Log</span><span class="p">(</span><span class="s">"Hello World"</span><span class="p">));</span></code></pre></figure>
+
+<h4 id="properties">Properties</h4>
+<p>Add various kind of properties to your UI elements</p>
+
+<h5 id="serializedproperty">SerializedProperty</h5>
+
+<p>Serialized properties can be invoked on UnityEngine.Objects like Components/MonoBehaviours/ScriptableObjects.
+It will be displayed in the same way as in the inspector.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">AddSerializedProperty</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeClass</span><span class="p">)</span> </code></pre></figure>
+
+<h5 id="property">Property</h5>
+
+<p>Normal properties can be added through few handy overloads. Under the hood every property is a field from UI Elements that has been created for certain types like ints, floats, bools, Vector2s, Vector3s</p>
+
+<p>The most generic way:</p>
+
+<p>1) Getter/Setter</p>
+
+<p>It will observe every value changed of a selected property</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">AddProperty</span><span class="p">(</span><span class="s">"PropertyName"</span><span class="p">,</span> <span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">SomeValue</span> <span class="p">=</span> <span class="n">x</span><span class="p">)</span> </code></pre></figure>
+
+<p><code class="language-plaintext highlighter-rouge">.AddProperty(1, 2, 3, 4)</code></p>
+
+<p>1 - display name of the property<br />
+2 - property context, for example class where it is used<br />
+3 - getter from the context<br />
+4 - setter for the property. Is not required, but if you want to have two way binding you have to use it.</p>
+
+<p>2) Observable way</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">AddProperty</span><span class="p">(</span><span class="k">nameof</span><span class="p">(</span><span class="n">ReactiveProperty</span><span class="p">),</span> <span class="n">ReactiveProperty</span><span class="p">);</span></code></pre></figure>
+
+<p><code class="language-plaintext highlighter-rouge">.AddProperty(1, 2)</code></p>
+
+<p>1 - display name of the property<br />
+2 - IReactiveProperty / IObservable</p>
+
+<h3 id="styling">Styling</h3>
+
+<h4 id="uss"><a href="https://docs.unity3d.com/Manual/UIE-USS.html">USS</a></h4>
+<p>There are two ways of styling your watchers. The first one is to use classic stylesheets</p>
+
+<p>RMB on active folder -&gt; Create -&gt; Watchers Stylesheet</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/watchers/watchers_create_stylesheet.png" alt="Project window context menu, Create then Watchers Stylesheet" /></p>
+
+<p>It will create base stylesheet with initial setup that you can work on.</p>
+
+<p>Next create initializer script somewhere in your solution and point it to the Path where you have created your Stylesheet.</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="k">public</span> <span class="k">class</span> <span class="nc">WatcherInitializer</span>
+<span class="p">{</span>
+    <span class="p">[</span><span class="nf">RuntimeInitializeOnLoadMethod</span><span class="p">(</span><span class="n">RuntimeInitializeLoadType</span><span class="p">.</span><span class="n">AfterAssembliesLoaded</span><span class="p">)]</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">Initialize</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Watchers</span><span class="p">.</span><span class="n">EditorStylePath</span> <span class="p">=</span> <span class="s">"Assets/MyStyles.uss"</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<h4 id="inline-styles">Inline styles</h4>
+
+<p>Watcher cards and boards inherits from VisualElements so you can set inline styles like so</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">element</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">green</span><span class="p">;</span></code></pre></figure>
+
+<p>In case you want to use fluent API, watcher elements have their own callbacks</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">Property</span><span class="p">(</span><span class="s">"SomeValue"</span><span class="p">,</span> <span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">SomeValue</span> <span class="p">=</span> <span class="n">x</span><span class="p">).</span><span class="nf">Configure</span><span class="p">(</span><span class="n">field</span> <span class="p">=&gt;</span> <span class="n">field</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">borderWidth</span> <span class="p">=</span> <span class="m">5</span><span class="p">);</span></code></pre></figure>
+
+<p>or shorter version:</p>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="p">.</span><span class="nf">Property</span><span class="p">(</span><span class="s">"SomeValue"</span><span class="p">,</span> <span class="k">this</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">x</span><span class="p">.</span><span class="n">SomeValue</span><span class="p">,</span> <span class="n">x</span> <span class="p">=&gt;</span> <span class="n">SomeValue</span> <span class="p">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">field</span> <span class="p">=&gt;</span> <span class="n">field</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">borderWidth</span> <span class="p">=</span> <span class="m">5</span><span class="p">);</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-csharp" data-lang="csharp"><span class="n">Watchers</span>
+	<span class="p">.</span><span class="nf">Watcher</span><span class="p">()</span>
+	<span class="p">.</span><span class="nf">Board</span><span class="p">()</span>
+	<span class="p">.</span><span class="nf">Card</span><span class="p">(</span><span class="s">"PRO CARD"</span><span class="p">,</span> <span class="n">card</span> <span class="p">=&gt;</span> 
+	<span class="p">{</span>
+		<span class="n">card</span><span class="p">.</span><span class="n">Title</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">color</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">yellow</span><span class="p">;</span>
+		<span class="n">card</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">backgroundColor</span> <span class="p">=</span> <span class="n">Color</span><span class="p">.</span><span class="n">blue</span><span class="p">;</span>
+	<span class="p">})</span></code></pre></figure>
+
+<h2 id="unity-examples">Unity Examples</h2>
+<p>All code samples can be found on our GitHub <a href="https://github.com/GbrosGames/Tools?path=Assets/Watchers">page</a></p>
+
+<h3 id="example-1"><a href="https://github.com/GbrosGames/Tools/blob/main/Assets/Watchers/Examples~/Example%201/SomeComponent.cs">Example 1</a></h3>
+
+<h2 id="where-to-go-from-here">Where To Go From Here</h2>
+<p><a href="https://gbrosgames.github.io/posts/UniRx-PowerObservables/">PowerObservables</a></p>
+
+<h2 id="resources">Resources</h2>
+<ul>
+  <li><a href="https://github.com/neuecc/UniRx">UniRx Library</a></li>
+</ul>
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <a class="card card--link" href="/posts/UniRx-PowerObservables/"><span class="label">Earlier</span><span class="card__title card__title--sm">UniRx — PowerObservables</span></a>
+    <a class="card card--link pager--next" href="/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/"><span class="label">Later</span><span class="card__title card__title--sm">Leveraging SerializeReference for Flexible Commands in Unity Game Development</span></a>
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>

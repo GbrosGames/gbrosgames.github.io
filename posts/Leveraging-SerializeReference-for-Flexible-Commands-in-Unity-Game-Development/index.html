@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="Leveraging SerializeReference for Flexible Commands in Unity Game Development" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Use SerializeReference with a Condition and Command pattern to configure game behaviour in the Unity Inspector." />
+<meta property="og:description" content="Use SerializeReference with a Condition and Command pattern to configure game behaviour in the Unity Inspector." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-08-11T00:00:00+02:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="Leveraging SerializeReference for Flexible Commands in Unity Game Development" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"Leveraging SerializeReference for Flexible Commands in Unity Game Development","dateModified":"2026-12-15T06:23:26+01:00","datePublished":"2023-08-11T00:00:00+02:00","description":"Use SerializeReference with a Condition and Command pattern to configure game behaviour in the Unity Inspector.","url":"https://www.gbrosgames.com/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>Leveraging SerializeReference for Flexible Commands in Unity Game Development · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">Leveraging SerializeReference for Flexible Commands in Unity Game Development</h1>
+    <p class="post__meta">
+      <span class="stamp">11 Aug 2023</span>
+      <span class="stamp">5 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/unirx/">UniRx</a><a class="badge" href="/tags/intermediate/">Intermediate</a><a class="badge" href="/tags/advanced/">Advanced</a>
+    </p>
+  </header>
+  <div class="prose">
+    <h2 id="introduction">Introduction</h2>
+
+<p>In the fast-paced world of game development, time is often a precious commodity. Finding efficient solutions that offer quick testing and flexible configuration becomes paramount. We, too, faced this challenge and discovered a potent approach that not only met these demands but also allowed us to customize our domain’s behavior extensively.</p>
+
+<p>Our secret weapon? The <a href="https://docs.unity3d.com/ScriptReference/SerializeReference.html">SerializeReference</a> attribute coupled with a tailored Condition/Command pattern. While our exploration of this technique is still ongoing, the preliminary results are incredibly promising. We’re excited to share our insights and invite you to join the conversation.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/commands/Unity%20SerializeReference%20Commands.jpg" alt="Inspector with a SerializeReference command list and its type dropdown" /></p>
+
+<p>If you’re curious about the base capabilities of SerializeReference, check out this basic yet powerful example in <a href="https://www.reddit.com/r/Unity3D/comments/14y0c1q/serializereference_is_very_powerfull_why_is_no/">Reddit thread</a>.</p>
+
+<p>Let’s dive into the tools that helped us craft this solution:</p>
+
+<ul>
+  <li><strong>UniTask</strong>: A free library offering efficient allocation-free async/await integration for Unity.</li>
+  <li><strong>OdinInspector</strong>: A library that facilitates instance creation from dropdowns using the <strong>SerializeReference</strong> attribute (You can also create custom editors or explore alternatives like <a href="https://github.com/mackysoft/Unity-SerializeReferenceExtensions">Unity-SerializeReferenceExtensions</a>). These tools emphasize the use of Commands through <strong>SerializeReference</strong>, with a special nod to the added brilliance when employing async/await principles.</li>
+</ul>
+
+<h3 id="unleashing-commands">Unleashing Commands</h3>
+<p>But what exactly are these “commands” we keep referring to? In essence, commands are serializable configurations of actions that can be executed within a given context. They’re like the building blocks of dynamic behavior in your game.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">interface</span> <span class="nc">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Let’s explore some examples:</p>
+
+<h4 id="simple-contextual-commands-for-character-behavior">Simple Contextual Commands for Character Behavior</h4>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">RestoreHPCharacterCommand</span> <span class="p">:</span> <span class="n">ICharacterCommand</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">UniTask</span> <span class="nf">Execute</span><span class="p">(</span><span class="n">Character</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">context</span><span class="p">.</span><span class="nf">RestoreHP</span><span class="p">();</span>
+        <span class="k">return</span> <span class="n">UniTask</span><span class="p">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">ModifyStatisticCharacterCommand</span> <span class="p">:</span> <span class="n">ICharacterCommand</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">Id</span> <span class="n">StatisticId</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">float</span> <span class="n">Value</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="n">UniTask</span> <span class="nf">Execute</span><span class="p">(</span><span class="n">Character</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">context</span><span class="p">.</span><span class="nf">GetStatistic</span><span class="p">(</span><span class="n">StatisticId</span><span class="p">).</span><span class="nf">ModifyBy</span><span class="p">(</span><span class="n">Value</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">UniTask</span><span class="p">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="versatile-commands-for-any-gameobject">Versatile Commands for Any GameObject</h4>
+
+<p>Behold an asynchronous command example:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">MoveGameObjectCommand</span> <span class="p">:</span> <span class="n">IGameObjectCommand</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">Vector3</span> <span class="n">Direction</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">float</span> <span class="n">Duration</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">float</span> <span class="n">Distance</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">async</span> <span class="n">UniTask</span> <span class="nf">Execute</span><span class="p">(</span><span class="n">GameObject</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">startTime</span> <span class="p">=</span> <span class="n">Time</span><span class="p">.</span><span class="n">time</span><span class="p">;</span>
+        <span class="kt">var</span> <span class="n">initialPosition</span> <span class="p">=</span> <span class="n">context</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">;</span>
+        <span class="kt">var</span> <span class="n">targetPosition</span> <span class="p">=</span> <span class="n">initialPosition</span> <span class="p">+</span> <span class="n">Direction</span><span class="p">.</span><span class="n">normalized</span> <span class="p">*</span> <span class="n">Distance</span><span class="p">;</span>
+
+        <span class="k">while</span> <span class="p">(</span><span class="n">Time</span><span class="p">.</span><span class="n">time</span> <span class="p">-</span> <span class="n">startTime</span> <span class="p">&lt;</span> <span class="n">Duration</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="kt">float</span> <span class="n">progress</span> <span class="p">=</span> <span class="p">(</span><span class="n">Time</span><span class="p">.</span><span class="n">time</span> <span class="p">-</span> <span class="n">startTime</span><span class="p">)</span> <span class="p">/</span> <span class="n">Duration</span><span class="p">;</span>
+            <span class="n">context</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span> <span class="p">=</span> <span class="n">Vector3</span><span class="p">.</span><span class="nf">Lerp</span><span class="p">(</span><span class="n">initialPosition</span><span class="p">,</span> <span class="n">targetPosition</span><span class="p">,</span> <span class="n">progress</span><span class="p">);</span>
+
+            <span class="k">await</span> <span class="n">UniTask</span><span class="p">.</span><span class="nf">Yield</span><span class="p">(</span><span class="n">PlayerLoopTiming</span><span class="p">.</span><span class="n">Update</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">:</span> <span class="n">cancellationToken</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="n">context</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span> <span class="p">=</span> <span class="n">targetPosition</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="building-blocks-with-boilerplate-commands">Building Blocks with Boilerplate Commands</h4>
+
+<p>Meet the Command Group—a highly useful construct enabling the execution of multiple commands in parallel or sequentially:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">CommandGroup</span><span class="p">&lt;</span><span class="n">TCommand</span><span class="p">,</span> <span class="n">TContext</span><span class="p">&gt;</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span> <span class="k">where</span> <span class="n">TCommand</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">CommandSetup</span><span class="p">&gt;</span> <span class="n">Commands</span> <span class="p">=</span> <span class="k">new</span><span class="p">();</span>
+    <span class="k">public</span> <span class="kt">bool</span> <span class="n">ExecuteInParallel</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">async</span> <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">ExecuteInParallel</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">await</span> <span class="n">UniTask</span><span class="p">.</span><span class="nf">WhenAll</span><span class="p">(</span><span class="n">Commands</span><span class="p">.</span><span class="nf">Select</span><span class="p">(</span><span class="n">item</span> <span class="p">=&gt;</span> <span class="n">item</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">)));</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">foreach</span> <span class="p">(</span><span class="kt">var</span> <span class="n">item</span> <span class="k">in</span> <span class="n">Commands</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">await</span> <span class="n">item</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+        <span class="p">}</span>
+
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Enter the Delay Command—perfect for orchestrating pauses between command executions:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">DelayCommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">float</span> <span class="n">DelayMs</span><span class="p">;</span>
+    <span class="k">public</span> <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="n">UniTask</span><span class="p">.</span><span class="nf">Delay</span><span class="p">(</span><span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromMilliseconds</span><span class="p">(</span><span class="n">DelayMs</span><span class="p">),</span> <span class="n">cancellationToken</span><span class="p">:</span> <span class="n">cancellationToken</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Bridge the Unity world with the UnityEventCommand, facilitating actions like starting particle systems or toggling game objects:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">UnityEventCommand</span><span class="p">&lt;</span><span class="n">TCommand</span><span class="p">,</span> <span class="n">TContext</span><span class="p">&gt;</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span> <span class="k">where</span> <span class="n">TCommand</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="n">UnityEvent</span> <span class="n">Event</span><span class="p">;</span>
+    <span class="k">public</span> <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Event</span><span class="p">?.</span><span class="nf">Invoke</span><span class="p">();</span>
+        <span class="k">return</span> <span class="n">UniTask</span><span class="p">.</span><span class="n">CompletedTask</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="conditions-expanding-behavior-horizons">Conditions: Expanding Behavior Horizons</h2>
+
+<p>Conditions are an integral piece of the puzzle, perfectly complementing the concept of commands. With conditions, we can create complex behaviors by weaving together simple atomic actions. This enables us to craft dynamic and nuanced gameplay experiences, allowing our games to react intelligently to a variety of scenarios.</p>
+
+<h3 id="what-are-conditions-in-the-context-of-commands">What Are Conditions in the Context of Commands?</h3>
+
+<p>Conditions are logic checks that determine whether a certain command or set of commands should be executed based on the state of the game. This powerful addition allows us to create decision branches that respond dynamically to the gameplay context.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">interface</span> <span class="nc">ICondition</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="n">UniTask</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h4 id="examples-of-condition-driven-behavior">Examples of Condition-Driven Behavior</h4>
+
+<ul>
+  <li>If a character’s HP drops to 0, execute the PlayFeedbacksCommand.</li>
+  <li>Depending on the damage severity from a DamageInfo context, trigger either a Critical Effect or a Default Effect.</li>
+  <li>If the DamageType is Fire, apply fire-related effects.</li>
+  <li>If the MagicShield’s energy level is above 50%, enable the HighEnergy Effect and disable the LowEnergy Effect.</li>
+</ul>
+
+<h3 id="creating-condition-groups-all-or-any">Creating Condition Groups: All or Any</h3>
+
+<p>To harness the full potential of conditions, we can group them together to create more intricate decision-making structures. These groups allow us to determine whether all conditions must be met before executing a command or if just a single condition suffices.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">ConditionGroup</span><span class="p">&lt;</span><span class="n">TCondition</span><span class="p">,</span> <span class="n">TContext</span><span class="p">&gt;</span> <span class="p">:</span> <span class="n">ICondition</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span> <span class="k">where</span> <span class="n">TCondition</span> <span class="p">:</span> <span class="n">ICondition</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">enum</span> <span class="n">GroupType</span>
+    <span class="p">{</span>
+        <span class="n">All</span><span class="p">,</span>
+        <span class="n">Any</span>
+    <span class="p">}</span>
+
+    <span class="p">[</span><span class="n">EnumToggleButtons</span><span class="p">]</span> <span class="k">public</span> <span class="n">GroupType</span> <span class="n">Type</span><span class="p">;</span>
+    <span class="p">[</span><span class="n">SerializeReference</span><span class="p">]</span> <span class="k">public</span> <span class="n">List</span><span class="p">&lt;</span><span class="n">TCondition</span><span class="p">&gt;</span> <span class="n">Conditions</span> <span class="p">=</span> <span class="k">new</span><span class="p">();</span>
+
+    <span class="k">public</span> <span class="k">async</span> <span class="n">UniTask</span><span class="p">&lt;</span><span class="kt">bool</span><span class="p">&gt;</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">Type</span> <span class="p">==</span> <span class="n">GroupType</span><span class="p">.</span><span class="n">All</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="kt">var</span> <span class="n">condition</span> <span class="k">in</span> <span class="n">Conditions</span><span class="p">)</span>
+            <span class="p">{</span>
+                <span class="k">if</span> <span class="p">(!</span><span class="k">await</span> <span class="n">condition</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">Type</span> <span class="p">==</span> <span class="n">GroupType</span><span class="p">.</span><span class="n">Any</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="kt">var</span> <span class="n">condition</span> <span class="k">in</span> <span class="n">Conditions</span><span class="p">)</span>
+            <span class="p">{</span>
+                <span class="k">if</span> <span class="p">(</span><span class="k">await</span> <span class="n">condition</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="condition-driven-command-execution">Condition-Driven Command Execution</h3>
+
+<p>The synergy between conditions and commands allows us to craft more sophisticated behaviors. The <code class="language-plaintext highlighter-rouge">ConditionCommand</code> enables us to execute specific commands based on whether a condition is met or not. This adds a layer of intelligence to our gameplay, making it react dynamically to the context.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">ConditionCommand</span><span class="p">&lt;</span><span class="n">TCondition</span><span class="p">,</span> <span class="n">TCommand</span><span class="p">,</span> <span class="n">TContext</span><span class="p">&gt;</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+        <span class="k">where</span> <span class="n">TCommand</span> <span class="p">:</span> <span class="n">ICommand</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+        <span class="k">where</span> <span class="n">TCondition</span> <span class="p">:</span> <span class="n">ICondition</span><span class="p">&lt;</span><span class="n">TContext</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="p">[</span><span class="n">SerializeReference</span><span class="p">]</span> <span class="k">public</span> <span class="n">TCondition</span> <span class="n">Condition</span><span class="p">;</span>
+    <span class="p">[</span><span class="n">SerializeReference</span><span class="p">]</span> <span class="k">public</span> <span class="n">TCommand</span> <span class="n">Command</span><span class="p">;</span>
+    <span class="p">[</span><span class="n">SerializeReference</span><span class="p">]</span> <span class="k">public</span> <span class="n">TCommand</span> <span class="n">ElseCommand</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">async</span> <span class="n">UniTask</span> <span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">TContext</span> <span class="n">context</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">result</span> <span class="p">=</span> <span class="k">await</span> <span class="n">Condition</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">Command</span> <span class="p">==</span> <span class="k">null</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+            <span class="k">await</span> <span class="n">Command</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">else</span>
+        <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">ElseCommand</span> <span class="p">==</span> <span class="k">null</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+            <span class="k">await</span> <span class="n">ElseCommand</span><span class="p">.</span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="pros-and-cons">Pros and Cons</h2>
+
+<p><strong>Pros:</strong></p>
+<ul>
+  <li>Modularity</li>
+  <li>Reusability</li>
+  <li>Easy configuration of new behaviors</li>
+  <li>Exceptionally flexible solution accommodating various scenarios</li>
+  <li>Leveraging presets for streamlined development</li>
+</ul>
+
+<p><strong>Cons:</strong></p>
+
+<ul>
+  <li>Potential complexity in inspector-side configuration</li>
+  <li>Involvement of boilerplate code</li>
+  <li>Dependency injection challenges</li>
+</ul>
+
+<h2 id="summary">Summary</h2>
+<p>In the dynamic realm of Unity game development, integrating <strong>SerializeReference</strong>, the Command pattern, and Conditions isn’t just a fancy idea; it’s a game-changer. This trifecta offers tangible benefits that can transform your game development process:</p>
+
+<ul>
+  <li>
+    <p><strong>Flexibility Unleashed</strong>: Embrace the power to mold behaviors on the fly. Whether it’s character actions, environmental responses, or narrative twists, this approach adapts to your creative whims.</p>
+  </li>
+  <li>
+    <p><strong>Efficiency Amplified</strong>: Streamline your workflow with a unified toolkit. No need to reinvent the wheel for every system; these tools seamlessly integrate across components and ScriptableObjects.</p>
+  </li>
+  <li>
+    <p><strong>Engagement Elevated</strong>: Craft gameplay that reacts to players choices and actions. From immersive weather shifts to intricate dialogue trees, this approach enhances player immersion and investment.</p>
+  </li>
+  <li>
+    <p><strong>Reusability Simplified</strong>: Create components and behaviors that can be easily reused across your project. Save time and effort while maintaining consistent and polished gameplay elements.</p>
+  </li>
+  <li>
+    <p><strong>Innovation Unlocked</strong>: Experiment with combinations and possibilities that breathe life into your game. The synergy between these techniques sparks innovation and elevates your game above the ordinary.</p>
+  </li>
+</ul>
+
+<p>So, as you embark on your next Unity adventure, remember that the fusion of <strong>SerializeReference</strong>, the Command pattern, and Conditions isn’t just a theory—it’s a practical gateway to a richer, more responsive, and thoroughly enjoyable game development journey. Start integrating these tools, watch your game thrive, and relish in the joy of creating something truly exceptional. Your game awaits its transformation!</p>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://github.com/neuecc/UniRx">UniRx Library</a></li>
+  <li><a href="https://assetstore.unity.com/packages/tools/utilities/odin-inspector-and-serializer-89041">Odin Inspector</a></li>
+</ul>
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <a class="card card--link" href="/posts/Watchers/"><span class="label">Earlier</span><span class="card__title card__title--sm">Watchers</span></a>
+    <a class="card card--link pager--next" href="/posts/Value-Providers-in-Unity/"><span class="label">Later</span><span class="card__title card__title--sm">Value Providers in Unity</span></a>
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>

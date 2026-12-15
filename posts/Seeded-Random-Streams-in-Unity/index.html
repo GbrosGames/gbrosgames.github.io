@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <!-- Begin Jekyll SEO tag v2.7.1 -->
+<meta name="generator" content="Jekyll v4.2.1" />
+<meta property="og:title" content="Seeded, Lockable Random Streams in Unity" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Keep a dungeon layout stable while changing decoration, catch accidental random draws and replay a generation bug from a saved checkpoint." />
+<meta property="og:description" content="Keep a dungeon layout stable while changing decoration, catch accidental random draws and replay a generation bug from a saved checkpoint." />
+<link rel="canonical" href="https://www.gbrosgames.com/posts/Seeded-Random-Streams-in-Unity/" />
+<meta property="og:url" content="https://www.gbrosgames.com/posts/Seeded-Random-Streams-in-Unity/" />
+<meta property="og:site_name" content="Gbros Games" />
+<meta property="og:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-12-17T00:00:00+01:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="https://www.gbrosgames.com/assets/img/brand/og-default.jpg" />
+<meta property="twitter:title" content="Seeded, Lockable Random Streams in Unity" />
+<meta name="twitter:site" content="@GbrosGames" />
+<meta name="google-site-verification" content="google_meta_tag_verification" />
+<script type="application/ld+json">
+{"image":"https://www.gbrosgames.com/assets/img/brand/og-default.jpg","headline":"Seeded, Lockable Random Streams in Unity","dateModified":"2026-12-14T20:47:06+01:00","datePublished":"2025-12-17T00:00:00+01:00","description":"Keep a dungeon layout stable while changing decoration, catch accidental random draws and replay a generation bug from a saved checkpoint.","url":"https://www.gbrosgames.com/posts/Seeded-Random-Streams-in-Unity/","@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.gbrosgames.com/posts/Seeded-Random-Streams-in-Unity/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <title>Seeded, Lockable Random Streams in Unity · Gbros Games</title>
+  <link rel="icon" href="/assets/img/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Gbros Games" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/gbros-tokens.css">
+  <link rel="stylesheet" href="/assets/css/gbros.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="/" aria-label="Gbros Games home">
+      <img class="nav__shield" src="/assets/img/brand/logo-mark.webp" alt="Gbros Games shield" width="27" height="32">
+      <span>Gbros&nbsp;Games</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      
+        
+        
+        
+        
+        <a href="/" class="nav__home">Home</a>
+      
+        
+        
+        
+        
+        <a href="/toolkit/">Toolkit</a>
+      
+        
+        
+        
+        
+        <a href="/game/">The Game</a>
+      
+        
+        
+        
+        
+        <a href="/chronicle/" class="is-active" aria-current="page">Chronicle</a>
+      
+        
+        
+        
+        
+        <a href="/about/">Studio</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+  <main id="main">
+    
+
+<article class="post wrap wrap--prose">
+  <header class="post__head">
+    <a class="link-back" href="/chronicle/">← The Chronicle</a>
+    <p class="eyebrow">Unity</p>
+    <h1 class="post__title">Seeded, Lockable Random Streams in Unity</h1>
+    <p class="post__meta">
+      <span class="stamp">17 Dec 2025</span>
+      <span class="stamp">8 min read</span>
+      <a class="badge" href="/tags/unity/">Unity</a><a class="badge" href="/tags/intermediate/">Intermediate</a>
+    </p>
+  </header>
+  <div class="prose">
+    <p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/seeded-streams/map.webp" alt="Three maps with seed 12345. Adding two flowers moves the exit from cell 42 to 22 on a shared stream. Separate streams keep it at 42." /></p>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>We added two flowers to a dungeon and moved the exit.</p>
+
+<p>The seed was still 12345. The entrance was still in cell 25. We could hit Generate all afternoon and get the same wrong exit, every single time.</p>
+
+<p>That’s the awkward part of debugging procedural generation. A result can be perfectly reproducible and still depend on something as silly as the number of flowers in a room. Let’s walk through the three maps above, lock down the source of the problem and save enough state to replay a single roll.</p>
+
+<h2 id="why-split-a-random-stream">Why Split a Random Stream</h2>
+
+<p>Imagine an 8 × 8 grid. Number the cells from 0 to 63, starting at the top left and reading across each row. For now we’ll accept any cell we roll, even if it’s occupied. That keeps collision checks and retries out of the experiment.</p>
+
+<p>With our seed and setup, the first four calls to <code class="language-plaintext highlighter-rouge">layout.NextInt(0, 64)</code> give us this sequence.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>25    42    48    22
+</code></pre></div></div>
+
+<p>We use the first number for the entrance and the next one for the exit. Now insert two flower placements between those calls. The first flower gets 42, the second gets 48 and the exit gets 22. You can actually see a flower sitting on the old exit in the middle map.</p>
+
+<p>A seed gives us a starting point. <strong>The order of the calls decides who gets each number.</strong> We split streams when we want to change one part of a generator without disturbing another.</p>
+
+<ul>
+  <li>Try a denser forest while keeping the route through it.</li>
+  <li>Reroll the contents of a chest without changing the next room.</li>
+  <li>Play a random footstep sound without spending the next gameplay roll.</li>
+  <li>Reproduce a placement bug without having to recreate every cosmetic choice.</li>
+</ul>
+
+<h2 id="getting-started">Getting Started</h2>
+
+<p>We ran these examples in Unity 6 with Unity Mathematics 1.4.0 and <code class="language-plaintext highlighter-rouge">Gbros.Core.Rng</code> from the <a href="/toolkit/">Gbros Toolkit</a>. Our <code class="language-plaintext highlighter-rouge">RngStream</code> wraps <code class="language-plaintext highlighter-rouge">Unity.Mathematics.Random</code>. If you’re using <a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/random/initstate">UnityEngine.Random.InitState</a>, you’re seeding a different generator. You can try the same experiment there, but the cell numbers will differ.</p>
+
+<p>The first sample uses the Toolkit’s shared registry. Run it in an isolated test. Each call to <code class="language-plaintext highlighter-rouge">Initialize</code> replaces the registered streams, and the example leaves the master lock enabled.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Gbros.Core.Rng</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">MapRolls</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="p">(</span><span class="kt">int</span> <span class="n">entrance</span><span class="p">,</span> <span class="kt">int</span> <span class="n">exit</span><span class="p">)</span> <span class="nf">Generate</span><span class="p">(</span><span class="kt">int</span> <span class="n">flowerCount</span><span class="p">,</span> <span class="kt">bool</span> <span class="n">separate</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">RngManager</span><span class="p">.</span><span class="n">LockMasterStream</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+        <span class="n">RngManager</span><span class="p">.</span><span class="nf">Initialize</span><span class="p">(</span><span class="m">12345u</span><span class="p">);</span>
+
+        <span class="kt">var</span> <span class="n">layout</span> <span class="p">=</span> <span class="n">RngManager</span><span class="p">.</span><span class="nf">GetOrCreateStream</span><span class="p">(</span><span class="s">"layout"</span><span class="p">);</span>
+        <span class="kt">var</span> <span class="n">flowers</span> <span class="p">=</span> <span class="n">separate</span>
+            <span class="p">?</span> <span class="n">RngManager</span><span class="p">.</span><span class="nf">GetOrCreateStream</span><span class="p">(</span><span class="s">"flowers"</span><span class="p">)</span>
+            <span class="p">:</span> <span class="n">layout</span><span class="p">;</span>
+
+        <span class="kt">var</span> <span class="n">entrance</span> <span class="p">=</span> <span class="n">layout</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">);</span>
+        <span class="k">for</span> <span class="p">(</span><span class="kt">var</span> <span class="n">index</span> <span class="p">=</span> <span class="m">0</span><span class="p">;</span> <span class="n">index</span> <span class="p">&lt;</span> <span class="n">flowerCount</span><span class="p">;</span> <span class="n">index</span><span class="p">++)</span>
+        <span class="p">{</span>
+            <span class="n">flowers</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="p">(</span><span class="n">entrance</span><span class="p">,</span> <span class="n">layout</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">));</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>We deliberately throw away the flower positions here. Spending those rolls is enough to reproduce the bug. Try <code class="language-plaintext highlighter-rouge">MapRolls.Generate(2, false)</code> and then change the second argument to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Flowers</th>
+      <th>One stream, entrance and exit</th>
+      <th>Separate streams, entrance and exit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>25, 42</td>
+      <td>25, 42</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>25, 48</td>
+      <td>25, 42</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>25, 22</td>
+      <td>25, 42</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>With two streams, the flowers land in cells 41 and 28. We can keep drawing from <code class="language-plaintext highlighter-rouge">flowers</code> and the next number waiting for the exit on <code class="language-plaintext highlighter-rouge">layout</code> is still 42.</p>
+
+<p>There’s a limit to what this buys us. If we let flowers reserve cells and reject an exit that overlaps one, decoration can still affect the layout through the occupancy grid. For that rule we’d place the exit first, reserve it and let the flowers find somewhere else.</p>
+
+<h2 id="locking-the-master-stream">Locking the Master Stream</h2>
+
+<p>So far we’ve been careful about which stream we use. How do we catch the next piece of code that grabs the master directly?</p>
+
+<p>In our project we create an <code class="language-plaintext highlighter-rouge">RngController</code> asset from <strong>Create → GGen → RngController</strong>. To reproduce this run, turn off <strong>Use Random Seed</strong>, enter <strong>12345</strong> for <strong>Default Master Seed</strong>, enable <strong>Lock Master Stream</strong> and press <strong>Reset System</strong>.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/seeded-streams/controller.webp" alt="RngController Inspector with seed 12345, Use Random Seed off, Lock Master Stream on, three active streams and the Debug clipboard controls" /></p>
+
+<p class="caption">Immediately after reset there’s one stream. Once we’ve registered layout and flowers, the count is three, including Master.</p>
+
+<p>Changing the default seed field alone doesn’t rewind a running generator. <strong>Reset System</strong> applies the configuration and initializes the registry. If you leave <strong>Use Random Seed</strong> on, the controller picks a fresh seed on reset. Record <strong>Current Master Seed</strong> when you find a map worth keeping.</p>
+
+<p>The lock has a specific job. A direct call to <code class="language-plaintext highlighter-rouge">RngManager.MasterStream.NextUInt()</code> logs an error and throws <code class="language-plaintext highlighter-rouge">InvalidOperationException</code> before advancing the stream. The manager can still take a value from Master to derive a new child. Both children keep advancing normally.</p>
+
+<p>One easy way to trip the lock in our Inspector is to select <code class="language-plaintext highlighter-rouge">RngStreamByIdProvider</code> and leave <strong>Stream Id</strong> empty. An empty ID resolves to Master. Give the provider the intended ID, such as <code class="language-plaintext highlighter-rouge">flowers</code>. <strong>Stream Id</strong> is itself a <a href="/posts/Value-Providers-in-Unity/">value provider</a>, so the ID can be a constant or come from a component. Each successful request for a random source consumes state from that stream, so an extra preview request can still change later flower placements.</p>
+
+<h2 id="why-registration-order-matters">Why Registration Order Matters</h2>
+
+<p>Try one more change. Leave the master locked, keep seed 12345 and swap the two calls to <code class="language-plaintext highlighter-rouge">GetOrCreateStream</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Registration order</th>
+      <th>First two layout cells</th>
+      <th>First two flower cells</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>layout, flowers</td>
+      <td>25, 42</td>
+      <td>41, 28</td>
+    </tr>
+    <tr>
+      <td>flowers, layout</td>
+      <td>41, 28</td>
+      <td>25, 42</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The names stayed the same. The sequences traded places.</p>
+
+<p>In <code class="language-plaintext highlighter-rouge">RngManager.GetOrCreateStream</code>, the ID is a lookup key. When the ID is new, the manager takes the next unsigned integer from its parent as the child’s seed. Looking up an existing ID returns that same stream without spending another parent roll. Even supplying a different parent on the second lookup won’t move an existing stream.</p>
+
+<p>For a fixed set of systems we register the streams in one place, in a known order, before any optional work begins. If we add weather later, we append it after layout and flowers. Letting whichever component wakes up first register its own stream makes that wake-up order part of our map generator.</p>
+
+<h3 id="when-rooms-load-in-any-order">When Rooms Load in Any Order</h3>
+
+<p>A streaming world gives us a different problem. A player can visit the orchard before the quarry, or enter from the other side. We’d like the same flowers in the orchard either way.</p>
+
+<p>Here we can derive a local seed from stable inputs. In our Toolkit, <code class="language-plaintext highlighter-rouge">RandomSource.Salt</code> combines the source seed with a supplied value without consuming a draw from the parent.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Gbros.Core.Rng</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">RoomRolls</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="kt">int</span> <span class="nf">PickCell</span><span class="p">(</span><span class="kt">ulong</span> <span class="n">worldSeed</span><span class="p">,</span> <span class="kt">string</span> <span class="n">roomId</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">world</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">RandomSource</span><span class="p">(</span><span class="n">worldSeed</span><span class="p">);</span>
+        <span class="kt">var</span> <span class="n">room</span> <span class="p">=</span> <span class="n">world</span><span class="p">.</span><span class="nf">Salt</span><span class="p">(</span><span class="n">roomId</span><span class="p">);</span>
+        <span class="kt">var</span> <span class="n">random</span> <span class="p">=</span> <span class="n">room</span><span class="p">.</span><span class="nf">Salt</span><span class="p">(</span><span class="s">"flowers"</span><span class="p">).</span><span class="nf">CreateRandom</span><span class="p">();</span>
+        <span class="k">return</span> <span class="n">random</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>We called this with world seed 12345 and the IDs <code class="language-plaintext highlighter-rouge">orchard</code>, <code class="language-plaintext highlighter-rouge">quarry</code>, <code class="language-plaintext highlighter-rouge">orchard</code>. We got <strong>0, 21, 0</strong>. The second visit to the orchard starts at the same cell.</p>
+
+<p>That last detail matters if you’re planting twenty flowers. Calling <code class="language-plaintext highlighter-rouge">PickCell</code> twenty times with identical arguments gives you twenty attempts at cell 0. Create the room’s generator once outside the loop and call <code class="language-plaintext highlighter-rouge">NextInt</code> on that local variable for each placement.</p>
+
+<p>Use an ID that survives a reload. If a level designer can rename the room in the Hierarchy, keep its generation ID in a separate field. And check the API you’re calling. Our mutable <code class="language-plaintext highlighter-rouge">RngStream.Fork</code> consumes a parent draw, so fork order still matters there.</p>
+
+<h2 id="replaying-a-bug-halfway-through-generation">Replaying a Bug Halfway Through Generation</h2>
+
+<p>Suppose QA tells us the exit sometimes lands behind a locked door. Rebuilding the whole dungeon from a seed is a good first test. Once we’ve narrowed it down to one placement, we’d like to try that roll again without repeating all the earlier work.</p>
+
+<p>Here’s a small check you can run in the same isolated test. It saves the registry just after we place the entrance.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">Gbros.Core.Rng</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <span class="nc">ReplayCheck</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="kt">bool</span> <span class="nf">ReplaysNextDraw</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">RngManager</span><span class="p">.</span><span class="nf">Initialize</span><span class="p">(</span><span class="m">12345u</span><span class="p">);</span>
+        <span class="kt">var</span> <span class="n">layout</span> <span class="p">=</span> <span class="n">RngManager</span><span class="p">.</span><span class="nf">GetOrCreateStream</span><span class="p">(</span><span class="s">"layout"</span><span class="p">);</span>
+        <span class="n">layout</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">);</span>
+
+        <span class="kt">var</span> <span class="n">checkpoint</span> <span class="p">=</span> <span class="n">RngManager</span><span class="p">.</span><span class="nf">SaveState</span><span class="p">();</span>
+        <span class="kt">var</span> <span class="n">expected</span> <span class="p">=</span> <span class="n">layout</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">);</span>
+
+        <span class="n">RngManager</span><span class="p">.</span><span class="nf">LoadState</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">);</span>
+        <span class="kt">var</span> <span class="n">restored</span> <span class="p">=</span> <span class="n">RngManager</span><span class="p">.</span><span class="nf">GetStream</span><span class="p">(</span><span class="s">"layout"</span><span class="p">);</span>
+        <span class="k">return</span> <span class="n">restored</span><span class="p">.</span><span class="nf">NextInt</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">64</span><span class="p">)</span> <span class="p">==</span> <span class="n">expected</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Both reads give us 42. The important line is the second lookup. <code class="language-plaintext highlighter-rouge">LoadState</code> rebuilds the registry with new stream objects. The old <code class="language-plaintext highlighter-rouge">layout</code> variable still points to the object we advanced after saving. Keep using it and you’ll get the next number from the old run.</p>
+
+<p>For a manual repro, open <strong>Debug</strong> on the controller. Use <strong>Copy State to Clipboard</strong> just before the suspect step. Run the step, restore the scene inputs, use <strong>Paste State from Clipboard</strong> and run the step again. <strong>Log All Stream IDs</strong> helps spot an unexpected registration.</p>
+
+<p>The snapshot contains the master seed and the ID, parent ID and current state of each registered stream. It doesn’t contain your grid, spawned objects, the lock setting or a separate local generator you created with <code class="language-plaintext highlighter-rouge">CreateRandom()</code>. If the first attempt marked a cell as occupied, restore that cell too.</p>
+
+<h2 id="what-we-put-in-a-bug-report">What We Put in a Bug Report</h2>
+
+<p>A useful report for our little map fits in a few lines.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Seed 12345, master locked
+Register layout first, then flowers
+8 × 8 grid, row-major, cells 0 through 63
+Entrance, two flower rolls, exit
+Expected entrance 25 and exit 42
+Observed exit 22 when flowers used layout
+</code></pre></div></div>
+
+<p>For a real map we’d also attach the generator revision, package versions, settings and the checkpoint if we have one. Changing the algorithm or adding a retry can change which draws we consume. A saved seed alone can’t preserve a map across those changes.</p>
+
+<h2 id="summary">Summary</h2>
+
+<p>If flowers move the exit, check which stream supplied their positions. If two named streams swap their results, check registration order. If a replay skips a value, check whether you’re holding a stream from before the restore.</p>
+
+<p><img loading="lazy" data-proofer-ignore src="/assets/img/posts/seeded-streams/stable-map.webp" alt="With separate streams, the entrance stays at 25 and the exit at 42 as flowers appear first in cell 41 and then in cell 28." /></p>
+
+<p class="caption">With a separate stream for flowers, we can plant one right next to the exit and still walk out through cell 42.</p>
+
+<h2 id="where-to-go-from-here">Where To Go From Here</h2>
+
+<ul>
+  <li><a href="/posts/Value-Providers-in-Unity/">Value Providers in Unity</a></li>
+  <li><a href="/posts/Leveraging-SerializeReference-for-Flexible-Commands-in-Unity-Game-Development/">Leveraging SerializeReference for Flexible Commands in Unity Game Development</a></li>
+  <li><a href="/toolkit/">Gbros Toolkit</a></li>
+</ul>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+  <li><a href="https://docs.unity3d.com/Packages/com.unity.mathematics@1.3/api/Unity.Mathematics.Random.html">Unity Mathematics Random API</a></li>
+  <li><a href="https://github.com/Unity-Technologies/Unity.Mathematics/blob/master/src/Unity.Mathematics/random.cs">Unity Mathematics Random Source Code</a></li>
+  <li><a href="https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/random/initstate">UnityEngine.Random.InitState</a></li>
+</ul>
+
+
+  </div>
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <nav class="post__pager" aria-label="More from the chronicle">
+    <a class="card card--link" href="/posts/Value-Providers-in-Unity/"><span class="label">Earlier</span><span class="card__title card__title--sm">Value Providers in Unity</span></a>
+    <a class="card card--link pager--next" href="/posts/Composing-Async-Commands-in-Unity/"><span class="label">Later</span><span class="card__title card__title--sm">Composing Async Commands in Unity</span></a>
+  </nav>
+</article>
+
+  </main>
+  <footer class="footer">
+  
+<div class="divider" aria-hidden="true"><span></span><svg class="divider__mark" viewBox="0 0 44 12" width="44" height="12" focusable="false"><path d="M22 0.5 27.5 6 22 11.5 16.5 6Z"/><path d="M22 3.5 24.5 6 22 8.5 19.5 6Z" class="divider__core"/><path d="M9 4.5 10.5 6 9 7.5 7.5 6Z"/><path d="M35 4.5 36.5 6 35 7.5 33.5 6Z"/></svg><span></span></div>
+
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Gbros Games home">
+      <img src="/assets/img/brand/logo-horizontal.webp" alt="Gbros Games Studio" width="340" height="158">
+    </a>
+    <div class="footer__cols">
+      <div>
+        <p class="label">The Workshop</p>
+        <ul>
+          <li><a href="/">Home</a></li><li><a href="/toolkit/">Toolkit</a></li><li><a href="/game/">The Game</a></li><li><a href="/chronicle/">Chronicle</a></li><li><a href="/about/">Studio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Elsewhere</p>
+        <ul>
+          <li><a class="footer__social" href="https://www.youtube.com/@gbrosgamesstudio" rel="noopener"><img data-proofer-ignore src="/assets/img/social/youtube.webp" alt="" width="22" height="22" loading="lazy">YouTube</a></li><li><a class="footer__social" href="https://x.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/x.webp" alt="" width="22" height="22" loading="lazy">X</a></li><li><a class="footer__social" href="https://github.com/GbrosGames" rel="noopener"><img data-proofer-ignore src="/assets/img/social/github.webp" alt="" width="22" height="22" loading="lazy">GitHub</a></li><li><a class="footer__social" href="/feed.xml"><img data-proofer-ignore src="/assets/img/social/rss.webp" alt="" width="22" height="22" loading="lazy">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="footer__meta"><span class="stamp">EST. 2018</span> © 2026 Gbros Games. Forged in C# and candlelight.</p>
+</footer>
+
+  <script>
+    /* The old Chirpy theme installed a cache-first service worker. Retire it so returning visitors get fresh pages. */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('chirpy') === 0) caches.delete(k); }); }); }
+    }
+  </script>
+</body>
+</html>
