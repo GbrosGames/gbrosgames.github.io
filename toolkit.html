@@ -23,6 +23,7 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
       {% else %}
         <span class="btn btn--disabled" aria-disabled="true">Asset Store — Soon</span>
       {% endif %}
+      {% if site.data.toolkit_docs.releases.size > 0 %}<a class="btn btn--secondary" href="{{ '/toolkit/docs/' | relative_url }}">Documentation</a>{% endif %}
     </div>
     <p class="specs">{% for s in t.specs %}<span class="stamp">{{ s }}</span>{% endfor %}</p>
   </div>
