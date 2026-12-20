@@ -1,0 +1,47 @@
+---
+layout: gb
+title: Gbros Toolkit Documentation
+permalink: /toolkit/docs/
+image: /assets/img/toolkit/og-toolkit.jpg
+description: The manual and C# API reference for Gbros Toolkit, the procedural splines, meshes, foliage and surfaces toolkit for Unity 6.
+---
+{% comment %} Versions come from _data/toolkit_docs.yml (newest first), the same list as /toolkit/docs/versions.json. {% endcomment %}
+{% assign releases = site.data.toolkit_docs.releases %}
+{% assign latest = releases | first %}
+
+<section class="hero hero--product">
+  <div class="hero__light" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="badge" href="{{ '/toolkit/' | relative_url }}">← Gbros Toolkit</a>
+    <h1 class="display-2 hero__title">Documentation</h1>
+    {% if latest %}
+      <p class="body-lg hero__lede">The manual, sample guides and C# API reference for every Gbros Toolkit module, built from the shipped package.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ latest.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">Open {{ latest.label | default: latest.version }} &nbsp;→</a>
+        <a class="btn btn--secondary" href="{{ latest.version | prepend: '/toolkit/docs/' | append: '/installation.html' | relative_url }}">Installation guide</a>
+      </div>
+      <p class="specs"><span class="stamp">Latest · {{ latest.version }}</span>{% if latest.date %}<span class="stamp">{{ latest.date }}</span>{% endif %}</p>
+    {% else %}
+      <p class="body-lg hero__lede">The manual and C# API reference are published with the first Gbros Toolkit release. Until then, the toolkit page has the full tour.</p>
+      <div class="actions">
+        <a class="btn btn--secondary" href="{{ '/toolkit/' | relative_url }}">Back to Gbros Toolkit</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if releases.size > 1 %}
+<section class="section wrap">
+  <p class="eyebrow">Every release</p>
+  <h2 class="display-3">Versions</h2>
+  <ol class="docs-versions">
+    {% for r in releases %}
+      <li>
+        <a href="{{ r.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">{{ r.label | default: r.version }}</a>
+        {% if forloop.first %}<span class="badge badge--gold"><span class="dot"></span>Latest</span>{% endif %}
+        {% if r.date %}<span class="stamp">{{ r.date }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}

@@ -1,0 +1,155 @@
+---
+# Liquid page: the tag below copies the font import and :root tokens from assets/css/gbros-tokens.css.
+---
+/* =============================================================
+   Gbros Toolkit docs — brand layer for the DocFX "modern" template.
+   Served at /toolkit/docs/brand.css; every docs version loads it from
+   its header script (release.json: site.brandStylesheetUrl = ../brand.css).
+   Colours and type come from the site tokens. Only colours, fonts and the
+   logo change here: no layout, so search, the sidebar and API pages keep
+   DocFX's own structure.
+   ============================================================= */
+
+{% gbros_tokens_root %}
+
+/* ---------- Dark (the brand look) ---------- */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: var(--bg-canvas);
+  --bs-body-color: var(--fg-1);
+  --bs-emphasis-color: var(--fg-1);
+  --bs-secondary-color: var(--fg-2);
+  --bs-tertiary-color: var(--fg-3);
+  --bs-secondary-bg: var(--bg-raised);
+  --bs-tertiary-bg: var(--bg-surface);
+  --bs-border-color: var(--border-1);
+  --bs-border-color-translucent: var(--border-1);
+  --bs-heading-color: var(--fg-1);
+  --bs-link-color: var(--gold-torch);
+  --bs-link-color-rgb: 200, 147, 43;
+  --bs-link-hover-color: var(--gold-flare);
+  --bs-link-hover-color-rgb: 230, 180, 85;
+  --bs-code-color: var(--gold-spark);
+  --bs-highlight-bg: var(--gold-ember);
+  --bs-primary: var(--gold-torch);
+  --bs-primary-rgb: 200, 147, 43;
+  --bs-primary-text-emphasis: var(--gold-flare);
+  --bs-primary-bg-subtle: var(--gold-ember);
+  --bs-primary-border-subtle: var(--gold-flame);
+  --bs-warning-text-emphasis: var(--gold-flare);
+  --bs-warning-bg-subtle: var(--gold-ember);
+  --bs-warning-border-subtle: var(--gold-flame);
+  --bs-focus-ring-color: rgba(230, 180, 85, .35);
+}
+
+/* ---------- Light (parchment) ---------- */
+[data-bs-theme="light"] {
+  --bs-body-bg: var(--parchment-bone);
+  --bs-body-color: var(--fg-on-light-1);
+  --bs-secondary-color: var(--fg-on-light-2);
+  --bs-tertiary-color: var(--fg-on-light-3);
+  --bs-secondary-bg: var(--parchment-fog);
+  --bs-tertiary-bg: var(--parchment-cream);
+  --bs-link-color: var(--gold-flame);
+  --bs-link-color-rgb: 138, 90, 20;
+  --bs-link-hover-color: var(--gold-ember);
+  --bs-link-hover-color-rgb: 42, 26, 5;
+  --bs-primary: var(--gold-flame);
+  --bs-primary-rgb: 138, 90, 20;
+  --bs-focus-ring-color: rgba(138, 90, 20, .3);
+  --bs-code-color: var(--wine-deep);
+}
+
+/* ---------- Type ---------- */
+body {
+  font-family: var(--font-body);
+}
+
+/* Cinzel is all capitals, so it is kept to the wordmark and the top two heading levels of
+   manual pages. Smaller headings and every API reference heading (type and member names,
+   where letter case carries meaning) stay in Spectral. */
+.navbar-brand,
+article h1,
+article h2 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+}
+
+article h1 { font-weight: var(--fw-semibold); }
+
+h3, h4, h5, h6,
+body[data-yaml-mime="ManagedReference"] article h1,
+body[data-yaml-mime="ManagedReference"] article h2 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+code, kbd, pre, samp,
+.hljs {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Header: the shield, the wordmark, the torch line ---------- */
+[data-bs-theme="dark"] header.bg-body {
+  background-color: rgba(7, 7, 10, .92) !important;
+  border-bottom-color: var(--border-1) !important;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--fw-bold);
+  font-size: 13px;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--bs-body-color);
+}
+
+.navbar-brand:hover { color: var(--bs-link-hover-color); }
+
+/* The snapshot ships a flat black shield (inverted in dark mode). Swap it for the site's
+   lit shield with a pseudo-element, which every browser supports, and hide the original. */
+#logo { display: none; }
+
+.navbar-brand::before {
+  content: "";
+  flex: none;
+  width: 27px;
+  height: 32px;
+  margin-right: .6rem;
+  background: url("../../assets/img/brand/logo-mark.webp") center / contain no-repeat;
+}
+
+[data-bs-theme="dark"] .navbar-brand::before {
+  filter: drop-shadow(0 0 6px rgba(230, 150, 50, .45));
+}
+
+/* Release label and version dropdown from the snapshot's header script */
+.gbros-release-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.gbros-version-select {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  border-color: var(--bs-border-color);
+}
+
+/* ---------- Links and accents ---------- */
+article a:not(.btn) {
+  text-underline-offset: .2em;
+  text-decoration-color: rgba(var(--bs-link-color-rgb), .35);
+}
+
+article a:not(.btn):hover { text-decoration-color: currentColor; }
+
+.toc .nav > li > a.active,
+.toc a.active,
+.affix a.active {
+  color: var(--bs-link-color);
+}
+
+::selection { background: var(--gold-flame); color: var(--ink-void); }

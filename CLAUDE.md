@@ -44,6 +44,15 @@ There are no unit tests. html-proofer over the built `_site` is the only check, 
 - **Site data** (`_data/`): `contact.yml` (sidebar social icons), `share.yml` (post share targets), `locales/en.yml` (UI strings, the source of truth). Identity, social links and Google Analytics are in `_config.yml`.
 - Comments: posts default to `comments: true`, but `comments.active` in `_config.yml` is empty, so no comment provider is rendered.
 
+## Toolkit documentation (/toolkit/docs/)
+
+The Gbros Toolkit manual and API reference are static DocFX snapshots built in the Toolkit repo and copied here, one folder per Toolkit release: `toolkit/docs/<toolkit-release>/`. Jekyll copies them as-is (no front matter) and html-proofer checks them with the rest of the site.
+
+- `_data/toolkit_docs.yml` is the only version list (newest first, labelled by Toolkit release, never by Unity or module versions). It drives the `/toolkit/docs/` landing page, the Documentation button on `/toolkit/` (shown once the list has an entry) and `/toolkit/docs/versions.json`, the catalog the DocFX header dropdown reads (shown with two or more releases).
+- Register a snapshot only with `ruby tools/toolkit-docs-import.rb <snapshot-folder> --expect <release> --verification <verification.json>`. It refuses preview builds, a missing or mismatched release version, uncommitted docs tooling and failed checks, and never replaces an existing version with different content. Use `--check` to see the verdict without copying.
+- `toolkit/docs/brand.css` restyles every docs version (colours, fonts, logo only). `_plugins/gbros-tokens-root.rb` pulls the font import and `:root` tokens from `assets/css/gbros-tokens.css` into it, because the token file's element rules would break DocFX.
+- Never edit files inside a version folder: they are the verified snapshot.
+
 ## In-flight redesign (not on `main` yet)
 
 Draft PR #1 (branch `claude/project-thread-byo5mj`) replaces the Chirpy look with the Gbros Games brand while keeping all posts and their `/posts/:title/` URLs. Check that branch before restyling anything, or you will redo or conflict with it. Its shape:

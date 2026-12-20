@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /toolkit/docs/versions.json
+---
+{% comment %} Catalog read by the DocFX header (public/main.js). Generated from _data/toolkit_docs.yml; edit that, not this. {% endcomment %}{
+  "releases": [{% for r in site.data.toolkit_docs.releases %}
+    {"slot": {{ r.version | jsonify }}, "version": {{ r.version | jsonify }}, "label": {{ r.label | default: r.version | jsonify }}, "path": {{ r.version | prepend: '/toolkit/docs/' | append: '/' | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}

@@ -1,0 +1,15 @@
+# Published Gbros Toolkit documentation, newest first. The first entry is "latest".
+#
+# This list is the single source for both the docs landing page (/toolkit/docs/) and the
+# catalog the DocFX header reads (/toolkit/docs/versions.json). The Documentation button on
+# /toolkit/ appears once the list has an entry; the version dropdown appears with two or more.
+#
+# Add entries with tools/toolkit-docs-import.rb, which copies a verified snapshot to
+# toolkit/docs/<version>/ and refuses preview builds or changed content for an existing version.
+# Label by Toolkit release only, never by Unity or module versions.
+#
+# Fields:
+#   version   Toolkit release, also the folder under /toolkit/docs/ (e.g. 1.0.0)
+#   label     what readers see (e.g. "Gbros Toolkit 1.0.0")
+#   date      release date, YYYY-MM-DD
+releases: []
