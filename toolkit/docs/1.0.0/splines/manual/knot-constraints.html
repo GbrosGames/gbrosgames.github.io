@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Connecting spline knots | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Connecting spline knots | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.knot-constraints">
+<h1 id="connecting-spline-knots">Connecting spline knots</h1>
+
+<p><code>SplineKnotConstraintComponent</code> connects a driving knot to a writable follower knot, including knots in different <code>SplineContainer</code> objects. Use it for joined path segments, branch attachment points and ordered chains. The connection is directional: executing it changes the target, never the source.</p>
+<p>Start with the <a class="xref" href="../Samples/08_KnotConnections/Guides/joined-segments.html">Joined Segments guide</a>, then inspect the <a class="xref" href="../../api/Gbros.Splines.SplineKnotConstraintComponent.html">generated API reference</a>.</p>
+<h2 id="execution-flow">Execution flow</h2>
+<ol>
+<li>A change detection listener observes the authored driver.</li>
+<li>Its Changed event executes the workflow root.</li>
+<li>During the Edit layer, each constraint resolves Source, Target and offsets through value providers.</li>
+<li>The utility converts the source position into world coordinates, applies the offset and converts the result into the target container's local coordinates.</li>
+<li>Later components display or generate geometry from the updated splines.</li>
+</ol>
+<p>Observe only authored inputs. Observing generated followers can feed output changes back into execution. Order chained connections from driver to follower with Execution Order; the component does not detect cycles or arbitrate multiple writers.</p>
+<h2 id="inputs-and-coordinate-spaces">Inputs and coordinate spaces</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Provider resolving a valid driving knot reference.</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Provider resolving a different writable knot reference.</td>
+</tr>
+<tr>
+<td>Position Offset</td>
+<td>World-unit distances expressed in the driving knot's rotation frame. Container scale does not multiply the offset.</td>
+</tr>
+<tr>
+<td>Constrain Rotation</td>
+<td>Copies source world rotation plus Rotation Offset into the target container's rotation space.</td>
+</tr>
+<tr>
+<td>Rotation Offset</td>
+<td>Euler angles in degrees relative to the driving knot; evaluated only when rotation is constrained.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SplineKnotValueProvider.KnotFilter</code> is an <code>IPredicate&lt;KnotContext&gt;</code>. It must select exactly one knot. <code>FirstKnotPredicate</code> and <code>LastKnotPredicate</code> follow the current endpoints when knots are inserted or removed. <code>KnotIndexPredicate</code> selects a current numeric slot. Closed splines still have first and last list entries; these are not necessarily meaningful open endpoints.</p>
+<h2 id="tangents-and-continuity">Tangents and continuity</h2>
+<p>Position-only constraints preserve the target knot's rotation. Rotation constraints require Broken, Continuous or Mirrored target tangents; AutoSmooth and Linear targets cause an exception before the knot is changed.</p>
+<p>The utility changes knot position and optionally rotation. It does not copy source tangent lengths or solve curve continuity. Matching rotations alone does not guarantee a smooth join with arbitrary Broken tangents or non-uniform container scaling. For a junction, position-only constraints allow each branch to keep its own direction. A connected knot does not create a road intersection mesh, weld spline containers or merge topology.</p>
+<h2 id="failure-behaviour">Failure behaviour</h2>
+<p>Unresolved providers, invalid references, a source targeting itself, non-finite offsets and a non-invertible target transform do not update the target. Invalid target tangent modes with rotation enabled throw an InvalidOperationException. Missing prerequisites are not retried outside the normal execution workflow.</p>
+<h2 id="performance-and-ownership">Performance and ownership</h2>
+<p>The coordinate calculation is constant work per connection and performs one Unity spline mutation when necessary. This small Unity API operation runs on the main thread; it is not a Burst job. Provider selection may scan knots, and provider implementations can add their own cost. Use the normal Executable Diagnostics window to measure a complete reactive workflow.</p>
+<p>The component does not own either container or dispose their data. Disabling the constraint does not
+restore the follower's previous pose; restore it explicitly when the workflow requires that behavior.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

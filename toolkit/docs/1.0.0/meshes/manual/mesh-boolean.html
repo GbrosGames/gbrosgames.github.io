@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Mesh Boolean | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Mesh Boolean | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.manual.mesh-boolean">
+<h1 id="mesh-boolean">Mesh Boolean</h1>
+
+<p><code>MeshBooleanComponent</code> supports two boolean methods:</p>
+<ul>
+<li><code>Manifold</code></li>
+<li><code>Binary Space Partition</code></li>
+</ul>
+<p>The component never silently falls back from one method to the other. If <code>Method</code> is <code>Manifold</code> and the native plugin is missing, the platform is unsupported, or an input mesh is invalid for Manifold, execution fails with an explicit error.</p>
+<h2 id="runtime-platform-support">Runtime platform support</h2>
+<p>Manifold runtime execution is supported for:</p>
+<ul>
+<li>Windows x64</li>
+<li>macOS universal</li>
+<li>Linux x64</li>
+<li>Android ARM64</li>
+</ul>
+<p>iOS and WebGL are bake-only for Manifold in v1. Use <code>Binary Space Partition</code> at runtime on those platforms, or bake the generated mesh in a supported desktop editor before shipping.</p>
+<p>The Windows native library is required for Manifold execution in Windows Editor. It is not included in Android, macOS, or Linux builds because <code>ManifoldPluginImporter</code> restricts each native plugin to its own platform.</p>
+<p>Use <code>Tools/Gbros/Meshes/Validate Manifold Plugins</code> before release builds. The validator reports which native plugins are installed and whether the active build target has Manifold runtime support.</p>
+<h2 id="choosing-a-method">Choosing a method</h2>
+<p>Use <code>Manifold</code> when:</p>
+<ul>
+<li>the source and cutter meshes are closed, watertight, manifold solids</li>
+<li>boolean correctness is more important than accepting loose generated surfaces</li>
+<li>you need union, difference, intersection, or xor on solid meshes</li>
+<li>you can ship the native plugin for the target platform or bake the result in editor</li>
+</ul>
+<p>Use <code>Binary Space Partition</code> when:</p>
+<ul>
+<li>the target platform does not support Manifold runtime</li>
+<li>the source mesh is an open shell, wall strip, or non-watertight generated mesh</li>
+<li>you need predictable behavior on procedural surfaces that are not true solids</li>
+<li>the existing BSP result is visually acceptable and faster for that shape</li>
+</ul>
+<h2 id="manifold-input-requirements">Manifold input requirements</h2>
+<p>Manifold expects a valid solid mesh. Inputs should be:</p>
+<ul>
+<li>closed</li>
+<li>watertight</li>
+<li>consistently wound</li>
+<li>free of dangling faces</li>
+<li>free of duplicated open surfaces</li>
+<li>free of non-manifold edges where more than two faces share an edge</li>
+<li>free of boundary edges used by only one face</li>
+</ul>
+<p>Generated wall strips and spline sweeps often look solid from the camera but are not valid solids. In that case Manifold correctly reports <code>NotManifold</code>.</p>
+<h2 id="diagnosing-notmanifold">Diagnosing NotManifold</h2>
+<p>If execution logs <code>Source mesh is not a valid Manifold mesh: NotManifold</code> or <code>Cutter mesh is not a valid Manifold mesh: NotManifold</code>:</p>
+<ol>
+<li>Check whether the source or cutter has open borders.</li>
+<li>Check whether caps are actually generated for the mesh, not only visually covered by another object.</li>
+<li>Check whether faces overlap without being welded into one surface.</li>
+<li>Check whether the mesh has duplicated triangles or inverted winding.</li>
+<li>Try the same shape with a closed cube cutter to isolate whether the source or cutter is invalid.</li>
+<li>Use <code>Binary Space Partition</code> for open wall-like meshes when the shape is intentionally not a solid.</li>
+</ol>
+<h2 id="materials-and-normals">Materials and normals</h2>
+<p>Manifold preserves material slot mapping through native face metadata and writes normals back to the Unity mesh. Switching between <code>Binary Space Partition</code> and <code>Manifold</code> should not move the output object, remove renderer materials, or invert the output mesh.</p>
+<p>If the output appears inside-out, verify that the source mesh winding is consistent before treating it as a Manifold issue.</p>
+<h2 id="release-checklist">Release checklist</h2>
+<p>Before shipping a project that uses Manifold runtime:</p>
+<ol>
+<li>Run <code>Tools/Gbros/Meshes/Validate Manifold Plugins</code>.</li>
+<li>Confirm the active build target reports <code>ready</code>.</li>
+<li>Run the scene that uses <code>MeshBooleanComponent</code> with <code>Method</code> set to <code>Manifold</code>.</li>
+<li>Build or compile the target player.</li>
+<li>Keep <code>Binary Space Partition</code> available for unsupported runtime targets or non-solid meshes.</li>
+<li>Include <code>Third Party Notices.md</code> and the local <code>Third Party Notices</code> license files in released packages.</li>
+</ol>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SplineObstacleAvoidanceSettingsValueProvider | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SplineObstacleAvoidanceSettingsValueProvider | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider">
+
+
+
+  <h1 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider" class="text-break">
+Class SplineObstacleAvoidanceSettingsValueProvider  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Splines.html">Splines</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Splines.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class SplineObstacleAvoidanceSettingsValueProvider : IValueProvider&lt;Transform, SplineObstacleAvoidanceSettings&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SplineObstacleAvoidanceSettingsValueProvider</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Splines.SplineObstacleAvoidanceSettings.html">SplineObstacleAvoidanceSettings</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider__ctor_" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.#ctor*"></a>
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider__ctor" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.#ctor">
+  SplineObstacleAvoidanceSettingsValueProvider()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SplineObstacleAvoidanceSettingsValueProvider()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_HorizontalObstacleLayerMask" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.HorizontalObstacleLayerMask">
+  HorizontalObstacleLayerMask
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, LayerMask&gt; HorizontalObstacleLayerMask</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">LayerMask</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_HorizontalOffset" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.HorizontalOffset">
+  HorizontalOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; HorizontalOffset</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_OverrideTangentMode" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.OverrideTangentMode">
+  OverrideTangentMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, bool&gt; OverrideTangentMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_Precision" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.Precision">
+  Precision
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; Precision</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_SmoothCorners" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.SmoothCorners">
+  SmoothCorners
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, bool&gt; SmoothCorners</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_TangentMode" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.TangentMode">
+  TangentMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TangentMode TangentMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TangentMode</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_VerticalObstacleLayerMask" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.VerticalObstacleLayerMask">
+  VerticalObstacleLayerMask
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, LayerMask&gt; VerticalObstacleLayerMask</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">LayerMask</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_VerticalOffset" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.VerticalOffset">
+  VerticalOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; VerticalOffset</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_Create_" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.Create*"></a>
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_Create_Gbros_Splines_SplineObstacleAvoidanceSettings__" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.Create(Gbros.Splines.SplineObstacleAvoidanceSettings@)">
+  Create(in SplineObstacleAvoidanceSettings)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SplineObstacleAvoidanceSettingsValueProvider Create(in SplineObstacleAvoidanceSettings value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Gbros.Splines.SplineObstacleAvoidanceSettings.html">SplineObstacleAvoidanceSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.html">SplineObstacleAvoidanceSettingsValueProvider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_TryGetValue_" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.TryGetValue*"></a>
+
+  <h3 id="Gbros_Splines_SplineObstacleAvoidanceSettingsValueProvider_TryGetValue_UnityEngine_Transform_Gbros_Splines_SplineObstacleAvoidanceSettings__" data-uid="Gbros.Splines.SplineObstacleAvoidanceSettingsValueProvider.TryGetValue(UnityEngine.Transform,Gbros.Splines.SplineObstacleAvoidanceSettings@)">
+  TryGetValue(Transform, out SplineObstacleAvoidanceSettings)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetValue(Transform key, out SplineObstacleAvoidanceSettings value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="Gbros.Splines.SplineObstacleAvoidanceSettings.html">SplineObstacleAvoidanceSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

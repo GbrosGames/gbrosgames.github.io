@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TextureMaskPainterComponent | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TextureMaskPainterComponent | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Textures.TextureMaskPainterComponent">
+
+
+
+  <h1 id="Gbros_Textures_TextureMaskPainterComponent" data-uid="Gbros.Textures.TextureMaskPainterComponent" class="text-break">
+Class TextureMaskPainterComponent  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Textures.html">Textures</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Textures.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class TextureMaskPainterComponent : ExecutableComponent</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html">ExecutableComponent</a></div>
+      <div><span class="xref">TextureMaskPainterComponent</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabName">ExecutableComponent.SettingsTabName</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabOrder">ExecutableComponent.SettingsTabOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsSuppressExecutionLogs">ExecutableComponent.DiagnosticsSuppressExecutionLogs</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionOrder">ExecutableComponent.ExecutionOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionMode">ExecutableComponent.ExecutionMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteOnStart">ExecutableComponent.ExecuteOnStart</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_BeforeExecuted">ExecutableComponent.BeforeExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_AfterExecuted">ExecutableComponent.AfterExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreview">ExecutableComponent.realtimePreview</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreviewExecutionScope">ExecutableComponent.realtimePreviewExecutionScope</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Execute">ExecutableComponent.Execute()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfButton">ExecutableComponent.ExecuteSelfButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildrenButton">ExecutableComponent.ExecuteChildrenButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRootButton">ExecutableComponent.ExecuteRootButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_PrintButton">ExecutableComponent.PrintButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnValidate">ExecutableComponent.OnValidate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelf_System_Boolean_">ExecutableComponent.ExecuteSelf(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildren_System_Boolean_">ExecutableComponent.ExecuteChildren(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfAndChildren">ExecutableComponent.ExecuteSelfAndChildren()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRoot">ExecutableComponent.ExecuteRoot()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Print">ExecutableComponent.Print()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Initialize">ExecutableComponent.Initialize()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnExecuted">ExecutableComponent.OnExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnLastChildExecuted">ExecutableComponent.OnLastChildExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutingComponents">ExecutableComponent.ExecutingComponents</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionStarted">ExecutableComponent.DiagnosticsExecutionStarted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionFinished">ExecutableComponent.DiagnosticsExecutionFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchStarting">ExecutableComponent.ExecutionBatchStarting</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchFinished">ExecutableComponent.ExecutionBatchFinished</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent__ctor_" data-uid="Gbros.Textures.TextureMaskPainterComponent.#ctor*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent__ctor" data-uid="Gbros.Textures.TextureMaskPainterComponent.#ctor">
+  TextureMaskPainterComponent()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TextureMaskPainterComponent()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_backend" data-uid="Gbros.Textures.TextureMaskPainterComponent.backend">
+  backend
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Quality&quot;, true)]
+[EnumToggleButtons]
+public TextureMaskPainterBackend backend</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Textures.TextureMaskPainterBackend.html">TextureMaskPainterBackend</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_baseLayerIndex" data-uid="Gbros.Textures.TextureMaskPainterComponent.baseLayerIndex">
+  baseLayerIndex
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;UsesMaterialSet&quot;)]
+[InlineProperty]
+[LabelText(&quot;Base Layer Index&quot;)]
+public IValueProvider&lt;Transform, int&gt; baseLayerIndex</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_baseSurface" data-uid="Gbros.Textures.TextureMaskPainterComponent.baseSurface">
+  baseSurface
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Title(&quot;Paint Zones&quot;, false)]
+[HideIf(&quot;UsesMaterialSet&quot;)]
+[InlineProperty]
+public SurfaceLayerSlot baseSurface</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerSlot.html">SurfaceLayerSlot</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_boundaryQuality" data-uid="Gbros.Textures.TextureMaskPainterComponent.boundaryQuality">
+  boundaryQuality
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Quality&quot;, true)]
+[HideIf(&quot;UsesMaterialSet&quot;)]
+[InlineProperty]
+public SurfaceTransitionQualitySettings boundaryQuality</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceTransitionQualitySettings.html">SurfaceTransitionQualitySettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_generation" data-uid="Gbros.Textures.TextureMaskPainterComponent.generation">
+  generation
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int generation</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_layerArraySettings" data-uid="Gbros.Textures.TextureMaskPainterComponent.layerArraySettings">
+  layerArraySettings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Layer Arrays&quot;, false)]
+[HideIf(&quot;UsesMaterialSet&quot;)]
+[InlineProperty]
+public TexturePaintLayerArraySettings layerArraySettings</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Textures.TexturePaintLayerArraySettings.html">TexturePaintLayerArraySettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_layerMapHeightStrengthsTexture" data-uid="Gbros.Textures.TextureMaskPainterComponent.layerMapHeightStrengthsTexture">
+  layerMapHeightStrengthsTexture
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Texture2D layerMapHeightStrengthsTexture</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2D</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_layerMapIndicesTexture" data-uid="Gbros.Textures.TextureMaskPainterComponent.layerMapIndicesTexture">
+  layerMapIndicesTexture
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Texture2D layerMapIndicesTexture</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2D</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_layerMapWeightsTexture" data-uid="Gbros.Textures.TextureMaskPainterComponent.layerMapWeightsTexture">
+  layerMapWeightsTexture
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Texture2D layerMapWeightsTexture</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2D</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_localOverrides" data-uid="Gbros.Textures.TextureMaskPainterComponent.localOverrides">
+  localOverrides
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;UsesMaterialSet&quot;)]
+[LabelText(&quot;Local Overrides&quot;)]
+public List&lt;SurfaceLayerSetOverride&gt; localOverrides</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerSetOverride.html">SurfaceLayerSetOverride</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_maskResolution" data-uid="Gbros.Textures.TextureMaskPainterComponent.maskResolution">
+  maskResolution
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Quality&quot;, false)]
+public int maskResolution</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_materialInstance" data-uid="Gbros.Textures.TextureMaskPainterComponent.materialInstance">
+  materialInstance
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Material materialInstance</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Material</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_materialSource" data-uid="Gbros.Textures.TextureMaskPainterComponent.materialSource">
+  materialSource
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Title(&quot;Surface Material&quot;, false)]
+public IValueProvider&lt;Transform, SurfaceLayerMaterialSetSource&gt; materialSource</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerMaterialSetSource.html">SurfaceLayerMaterialSetSource</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_mesh" data-uid="Gbros.Textures.TextureMaskPainterComponent.mesh">
+  mesh
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Title(&quot;Target&quot;, false)]
+public IValueProvider&lt;Transform, MeshFilter&gt; mesh</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">MeshFilter</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_originalMaterial" data-uid="Gbros.Textures.TextureMaskPainterComponent.originalMaterial">
+  originalMaterial
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Material originalMaterial</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Material</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_transition" data-uid="Gbros.Textures.TextureMaskPainterComponent.transition">
+  transition
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Transitions&quot;, true)]
+[HideIf(&quot;UsesMaterialSet&quot;)]
+[InlineProperty]
+public SurfaceTransitionSettings transition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceTransitionSettings.html">SurfaceTransitionSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_zoneDataTexture" data-uid="Gbros.Textures.TextureMaskPainterComponent.zoneDataTexture">
+  zoneDataTexture
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Texture2D zoneDataTexture</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2D</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_zoneMaskArray" data-uid="Gbros.Textures.TextureMaskPainterComponent.zoneMaskArray">
+  zoneMaskArray
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Texture2DArray zoneMaskArray</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2DArray</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_zones" data-uid="Gbros.Textures.TextureMaskPainterComponent.zones">
+  zones
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ListDrawerSettings(DraggableItems = true, ShowIndexLabels = false, ShowItemCount = true, ShowFoldout = true, CustomAddFunction = &quot;AddZone&quot;)]
+public List&lt;TexturePaintZone&gt; zones</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Gbros.Textures.TexturePaintZone.html">TexturePaintZone</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_ActiveBackend_" data-uid="Gbros.Textures.TextureMaskPainterComponent.ActiveBackend*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_ActiveBackend" data-uid="Gbros.Textures.TextureMaskPainterComponent.ActiveBackend">
+  ActiveBackend
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TextureMaskPainterBackend ActiveBackend { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Textures.TextureMaskPainterBackend.html">TextureMaskPainterBackend</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_CompiledSurfaceLayerCount_" data-uid="Gbros.Textures.TextureMaskPainterComponent.CompiledSurfaceLayerCount*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_CompiledSurfaceLayerCount" data-uid="Gbros.Textures.TextureMaskPainterComponent.CompiledSurfaceLayerCount">
+  CompiledSurfaceLayerCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int CompiledSurfaceLayerCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_ExecutionLayer_" data-uid="Gbros.Textures.TextureMaskPainterComponent.ExecutionLayer*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_ExecutionLayer" data-uid="Gbros.Textures.TextureMaskPainterComponent.ExecutionLayer">
+  ExecutionLayer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override ExecutionLayer ExecutionLayer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Execution.ExecutionLayer.html">ExecutionLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_UsesMaterialSet_" data-uid="Gbros.Textures.TextureMaskPainterComponent.UsesMaterialSet*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_UsesMaterialSet" data-uid="Gbros.Textures.TextureMaskPainterComponent.UsesMaterialSet">
+  UsesMaterialSet
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UsesMaterialSet { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_AcquireSlot_" data-uid="Gbros.Textures.TextureMaskPainterComponent.AcquireSlot*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_AcquireSlot_UnityEngine_EntityId_" data-uid="Gbros.Textures.TextureMaskPainterComponent.AcquireSlot(UnityEngine.EntityId)">
+  AcquireSlot(EntityId)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public (int slot, int gen) AcquireSlot(EntityId ownerId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownerId</code> <span class="xref">EntityId</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.slot">slot</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int32,system.int32-.gen">gen</a>)</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_OnExecute_" data-uid="Gbros.Textures.TextureMaskPainterComponent.OnExecute*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_OnExecute" data-uid="Gbros.Textures.TextureMaskPainterComponent.OnExecute">
+  OnExecute()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void OnExecute()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_ReleaseSlot_" data-uid="Gbros.Textures.TextureMaskPainterComponent.ReleaseSlot*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_ReleaseSlot_UnityEngine_EntityId_" data-uid="Gbros.Textures.TextureMaskPainterComponent.ReleaseSlot(UnityEngine.EntityId)">
+  ReleaseSlot(EntityId)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReleaseSlot(EntityId ownerId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownerId</code> <span class="xref">EntityId</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Textures_TextureMaskPainterComponent_UpdateDynamicSlot_" data-uid="Gbros.Textures.TextureMaskPainterComponent.UpdateDynamicSlot*"></a>
+
+  <h3 id="Gbros_Textures_TextureMaskPainterComponent_UpdateDynamicSlot_System_Int32_Gbros_Textures_TextureMaskBuilder_Result_System_Int32_System_Single_Gbros_SurfaceLayers_SurfaceLayerTransitionRuntimeSettings_Gbros_Textures_TextureMaskDetailSettings_" data-uid="Gbros.Textures.TextureMaskPainterComponent.UpdateDynamicSlot(System.Int32,Gbros.Textures.TextureMaskBuilder.Result,System.Int32,System.Single,Gbros.SurfaceLayers.SurfaceLayerTransitionRuntimeSettings,Gbros.Textures.TextureMaskDetailSettings)">
+  UpdateDynamicSlot(int, Result, int, float, SurfaceLayerTransitionRuntimeSettings, TextureMaskDetailSettings)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UpdateDynamicSlot(int slot, TextureMaskBuilder.Result result, int surfaceLayerIndex, float weightHardness = 1, SurfaceLayerTransitionRuntimeSettings transitionSettings = default, TextureMaskDetailSettings detailMask = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Textures.TextureMaskBuilder.html">TextureMaskBuilder</a>.<a class="xref" href="Gbros.Textures.TextureMaskBuilder.Result.html">Result</a></dt>
+    <dd></dd>
+    <dt><code>surfaceLayerIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>weightHardness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>transitionSettings</code> <a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerTransitionRuntimeSettings.html">SurfaceLayerTransitionRuntimeSettings</a></dt>
+    <dd></dd>
+    <dt><code>detailMask</code> <a class="xref" href="Gbros.Textures.TextureMaskDetailSettings.html">TextureMaskDetailSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

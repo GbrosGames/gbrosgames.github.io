@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Spline-Driven Foliage | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Spline-Driven Foliage | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.foliage.samples.spline-driven-foliage">
+<h1 id="spline-driven-foliage">Spline-Driven Foliage</h1>
+
+<p>This sample demonstrates six foliage setups driven by authored spline point sources:
+clover ground cover, tall meadow grass, a two-part wildflower verge, a layered wildflower
+meadow, a dense closed region with masked wind-responsive trampling, and a runtime star mask
+generated from <code>StarPointsProvider</code> and stamped into the shared trample map.</p>
+<h2 id="open-the-sample">Open the sample</h2>
+<p>Import <strong>Spline-Driven Foliage</strong> from the Gbros Foliage package samples and open
+<code>Scenes/Spline-Driven Foliage.unity</code>. Use the presentation panel to switch between demos. Each
+demo keeps its source spline under <code>Authoring</code> and generated foliage under <code>Generated</code>.</p>
+<h2 id="what-to-inspect">What to inspect</h2>
+<ul>
+<li>Compare mesh providers, scale ranges, spacing, scatter radius, and wind influence between
+the open-path demos.</li>
+<li>Inspect the separate grass and flower render parts in <strong>Wildflower Verge</strong>.</li>
+<li>Reshape <strong>Wildflower Meadow</strong> and compare its independently seeded foliage layers.</li>
+<li>In <strong>Trampling &amp; Wind</strong>, inspect the directional tread mask, move <code>Foliage Trampler</code>
+through the dense closed region, and change the global wind and recovery settings.</li>
+<li>In <strong>Star Trample Mask</strong>, use <code>Edit Star Spline</code> to reshape the authored spline or <code>Open Star Points</code>
+to change its radii and vertex count. Regenerate to update the mask and the trampler's world-space
+size and center before stamping the grass.</li>
+<li>Inspect <strong>Shared Content/Foliage Global</strong> to tune the one scene-wide map used by all trampling demos.</li>
+</ul>
+<p>Each demo uses <code>FoliageComponent</code>; the reactive root rebuilds it after authored spline
+transform or knot changes. <code>Star Trample Mask</code> keeps the <code>ComponentMaskProvider</code> and trampler in its
+prefab but uses the shared <code>FoliageTrampleMapComponent</code> under <code>Shared Content/Foliage Global</code>. The
+map is configured at 1024 pixels over 14 metres. The sample-owned materials and textures are
+self-contained.</p>
+<h2 id="expected-result">Expected result</h2>
+<p>The six demos show distinct foliage strips or regions. The meadow contains three visible
+layers, the directional trampler leaves a movable tread, and the generated star mask bends
+the same shape into dense grass before the shared map fades back toward its rest state.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

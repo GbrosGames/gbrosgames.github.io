@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Meshes spline adapters | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Meshes spline adapters | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.manual.spline-adapters">
+<h1 id="meshes-spline-adapters">Meshes spline adapters</h1>
+
+<p>The <code>Gbros.Meshes.SplineAdapters</code> assembly supplies mesh-side components that consume
+Splines without making the base Meshes assembly depend on authored path workflows.
+The complementary <code>Gbros.Splines.MeshAdapters</code> assembly contains spline-side mesh
+generators; choose the side that owns the output you need.</p>
+<h2 id="ribbon-and-deformation-workflow">Ribbon and deformation workflow</h2>
+<p><code>MeshComponent</code> with <code>RibbonMeshProvider</code> creates a ribbon from a source spline. A common terrain
+workflow is:</p>
+<ol>
+<li><code>MeshComponent</code> with <code>PolygonMeshProvider</code> creates a closed surface from a polygon source.</li>
+<li><code>MeshComponent</code> with a <code>MeshPipelineProvider</code> and <code>SubdivideMeshModifier</code> increases topology.</li>
+<li><code>ElevationComponent</code> raises the surface using a spline-derived height provider and spatial influence.</li>
+<li><code>NoiseMeshComponent</code> applies seeded noise using its configured spatial influence.</li>
+<li><code>VertexPaintComponent</code> writes gradient/curve-driven colour using a spline-derived influence.</li>
+</ol>
+<p>The order is functional: displacement before subdivision can show coarse steps, and
+painting before deformation can target vertices that later move. Keep the <code>Generated</code>
+subtree outside change detector source providers.</p>
+<p>The noise modifier accepts any <code>ISpatialInfluenceProvider</code>; its default <code>AllSpatialInfluenceProvider</code>
+affects the full mesh. Configure a spline-derived source or a sphere, box, polygon, path,
+mesh or composite influence when only part of the surface should move. The noise settings,
+axis weights, force and optional facing filter are resolved for the current mesh.
+Deformation output is not cached, so changing a seed, mesh or influence source evaluates
+the current inputs.</p>
+<h2 id="spline-cliffs">Spline cliffs</h2>
+<p><code>SplineMeshComponent</code> can repeat <code>CliffMeshProvider</code> output along open or closed paths.
+The provider mesh length and <code>spacing</code> determine segment placement; <code>StretchAll</code> can fit
+the path while retaining a consistent sample workflow. Mesh rotation, scale, pivot,
+roll, ignored knot rotation, UV policy and end-cap settings are independent controls.
+An open path can expose left/right segment ends, while a closed loop has no generated
+path ends to cap.</p>
+<h2 id="projection-and-ownership">Projection and ownership</h2>
+<p>Mesh-side components convert sampled spline positions and frames into the generated
+mesh output transform. Non-uniform scale and a rotated spline container affect the
+conversion; keep source and output transforms explicit. A source spline provider is
+read-only from the mesh component's point of view. Generated meshes, renderers and
+colliders are owned by the selected <code>GeneratedMeshOutput</code>, and are released by the
+component on disable/destroy according to that output's policy.</p>
+<h2 id="performance-and-failures">Performance and failures</h2>
+<p>Spline sampling, mesh readback, subdivision, deformation and collider cooking are
+separate costs. Use a coarser preview or collider resolution while authoring and
+profile the complete workflow. Missing spline/mesh providers, empty splines and invalid
+output targets normally cause an early return. Invalid influence settings or non-finite
+inputs must be corrected at the source; the adapter should not silently fabricate an
+unbounded mesh.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

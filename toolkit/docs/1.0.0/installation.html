@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Install this Unity package | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Install this Unity package | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="public/gbros-logo.png">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="install-this-unity-package">Install this Unity package</h1>
+
+<p>Use Unity 6000.7.0f1. Back up the project before upgrading.</p>
+<p>Install these prerequisites in Package Manager before importing the .unitypackage:</p>
+<ul>
+<li><code>com.andywiecko.burst.triangulator</code> 3.9.0: <code>https://github.com/andywiecko/BurstTriangulator.git#v3.9.0</code> (git).
+Resolved commit: <code>12061bc7b238d92e1c589148198ac2a85179a448</code>. Git must be installed on the Editor PATH. Use Package Manager &gt; Add package from Git URL before import.</li>
+<li><code>com.cysharp.unitask</code> 2.5.11: <code>https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11</code> (git).
+Resolved commit: <code>2e993ff18f28c931602a07292df0b0804eebef99</code>. Git must be installed on the Editor PATH. Use Package Manager &gt; Add package from Git URL before import.</li>
+<li><code>com.unity.burst</code> 2.0.0: <code>2.0.0</code> (builtin).</li>
+<li><code>com.unity.cinemachine</code> 6.7.0: <code>6.7.0</code> (builtin).</li>
+<li><code>com.unity.collections</code> 6.7.0: <code>6.7.0</code> (builtin).</li>
+<li><code>com.unity.mathematics</code> 1.4.0: <code>1.4.0</code> (builtin).</li>
+<li><code>com.unity.modules.ai</code> 1.0.0: <code>1.0.0</code> (builtin).</li>
+<li><code>com.unity.modules.physics</code> 1.0.0: <code>1.0.0</code> (builtin).</li>
+<li><code>com.unity.modules.uielements</code> 1.0.0: <code>1.0.0</code> (builtin).</li>
+<li><code>com.unity.render-pipelines.core</code> 17.7.0: <code>17.7.0</code> (builtin).</li>
+<li><code>com.unity.render-pipelines.universal</code> 17.7.0: <code>17.7.0</code> (builtin).</li>
+<li><code>com.unity.shadergraph</code> 17.7.0: <code>17.7.0</code> (builtin).</li>
+<li><code>com.unity.splines</code> 2.9.2: <code>2.9.2</code> (registry).</li>
+<li><code>com.unity.timeline</code> 6.7.0: <code>6.7.0</code> (builtin).</li>
+</ul>
+<p>Wait for package resolution and compilation, then import the .unitypackage with all assets selected.
+Product.json records version and dependency information; it does not install packages.
+The module README installation steps describe the UPM distribution. Use this page for this distribution.</p>
+<p>Open Tools &gt; Gbros &gt; Intro Hub &gt; Open Intro Hub, select explicit build targets, review and apply the Gbros Inspector define plan.
+The shipped Hub permits inspection and first-party define setup; it cannot add, update or remove packages or write registries.
+If missing prerequisites prevent compilation, follow this guide through Unity Package Manager; newly imported Hub code cannot provide recovery.
+Open the included Samples folders directly; no Package Manager sample import is needed.
+Each product's Documentation folder contains its authored manual.</p>
+<p>Do not install UPM and Assets copies together. Run the release preflight before import.
+For UPM migration, back up user assets, remove the old first-party packages through Package Manager,
+then import this file with preserved GUIDs. Keep user scenes, prefabs and settings outside Assets/Gbros.
+For removed or moved files, preflight lists paths requiring manual review. No automatic deletion is performed.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

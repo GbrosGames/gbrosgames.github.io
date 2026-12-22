@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Change detection and diagnostics | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Change detection and diagnostics | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.core.manual.change-detection-and-diagnostics">
+<h1 id="change-detection-and-diagnostics">Change detection and diagnostics</h1>
+
+<p><code>ChangeDetectionListenerComponent</code> turns source changes into one debounced <code>Changed</code>
+UnityEvent. It owns the detector lifecycle; the detector only reports that an input
+changed. The listener then calls the event, normally connected to an executable root.</p>
+<h2 id="configure-a-listener">Configure a listener</h2>
+<p>The default detector is <code>TransformChangeDetector</code> with a child <code>TransformsProviders</code>
+source. It tracks the resolved transform set and compares their tracked state during
+<code>LateUpdate</code> in Play Mode. Add a spline, mesh-source or other detector when the input
+has domain-specific serialized changes that a transform comparison cannot see.</p>
+<p><code>RefreshOnHierarchyChanged</code> re-evaluates refreshable detector sources every 0.25 seconds
+in Edit Mode and at runtime, including sources added or removed while the application
+is running. Editor hierarchy events also request a refresh. Disable this option when
+source membership is managed explicitly; <code>Refresh Sources</code> performs a manual refresh.
+<code>DebounceDuration</code> is measured in seconds and starts again after every report. A zero
+duration coalesces reports until the next processing pass. The listener invokes
+<code>Changed</code> only after the quiet period expires, so one drag or serialized edit can cause
+one workflow rebuild rather than one rebuild per notification.</p>
+<p>Keep generated outputs out of the detector source provider. If a listener observes both
+an authored input and the generated object it controls, the output can retrigger the
+same workflow or create a feedback loop. Use separate <code>Authoring</code> and <code>Generated</code>
+subtrees and select only the former.</p>
+<h2 id="lifetime-and-failure-behaviour">Lifetime and failure behaviour</h2>
+<p>Detectors activate on enable, deactivate on disable, and are rebuilt when the detector
+configuration changes. A null detector entry is skipped. If detector activation throws,
+the listener deactivates the detectors already activated and rethrows the failure.
+An inactive or disabled listener does not schedule or invoke <code>Changed</code>.</p>
+<p>Transform polling runs in Play Mode <code>LateUpdate</code>. Editor changes are refreshed through
+the editor integration and pending invocation events; do not assume that a runtime
+polling detector executes in edit mode at the same cadence.</p>
+<h2 id="executable-diagnostics">Executable diagnostics</h2>
+<p>The Core diagnostic API is Editor-facing instrumentation around ordinary code. Use
+<code>Diagnostic.Scope</code> for a named step, <code>Diagnostic.Begin</code> for a sample and
+<code>Diagnostic.BeginProvider</code> for provider evaluation. Use <code>ScheduleDiagnostic</code> and
+<code>CompleteDiagnostic</code> for Burst job handles so scheduling and completion waits appear in
+the Executable Diagnostics window. Diagnostics are compiled as no-op boundaries outside
+the Editor collection path; they do not make a player-side profiler.</p>
+<p>Diagnostic samples can record elapsed time, managed bytes, GC bytes, call count and
+item count. The labels form a scope path, which makes source compilation, mesh work,
+collider work and job waits distinguishable. Instrumentation itself can allocate in the
+Editor, so do not treat diagnostic overhead as player generation cost.</p>
+<h2 id="inspector-metadata">Inspector metadata</h2>
+<p>The <code>Gbros.Core.Inspector</code> assembly provides passive metadata such as <code>Title</code>, <code>TabGroup</code>,
+<code>Required</code>, <code>ShowIf</code>, <code>Button</code> and read-only presentation attributes. The active
+<code>GBROS_INSPECTOR</code> UI Toolkit renderer consumes that metadata; Odin remains an optional
+bridge. Inspector metadata is an authoring concern and should not leak into runtime
+hot loops.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros.Core.Inspector | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros.Core.Inspector | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="gbroscoreinspector">Gbros.Core.Inspector</h1>
+
+<p><code>Gbros.Core.Inspector</code> provides passive inspector metadata attributes, an opt-in UI Toolkit renderer, and a <code>GBROS_TYPEPICKER</code> bridge to the bundled TypePicker assemblies.</p>
+<h2 id="renderer-selection">Renderer Selection</h2>
+<p>Choose one Inspector renderer in <strong>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Scripting Define Symbols</strong> for the active build target, then let Unity recompile.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Add in Player Settings</th>
+<th>Supplied by integration</th>
+<th>Keep absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core with Gbros Inspector</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Odin Inspector</td>
+<td><code>GBROS_TYPEPICKER</code></td>
+<td>Odin supplies <code>ODIN_INSPECTOR</code></td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Splines</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Installing Core does not select a renderer. Odin must provide <code>ODIN_INSPECTOR</code>; do not add that symbol manually. <code>GBROS_ODIN_BRIDGE</code> enables the optional Odin bridge described below; the setups in this table keep it disabled.</p>
+<h2 id="enable-the-ui-toolkit-renderer">Enable the UI Toolkit renderer</h2>
+<p>Add <code>GBROS_INSPECTOR</code> and <code>GBROS_TYPEPICKER</code> in Player Settings for the active build target, then let Unity recompile scripts.</p>
+<p>When enabled, Inspector registers global fallback inspectors for <code>MonoBehaviour</code> and <code>ScriptableObject</code>.</p>
+<p>When the symbol is not defined, Inspector does not register global inspector editors. Your project keeps using Unity, Odin, or any other Inspector stack already in control.</p>
+<h2 id="enable-the-typepicker-bridge">Enable the TypePicker bridge</h2>
+<p>Requires <code>GBROS_TYPEPICKER</code>.</p>
+<p>The bridge lives in <code>Adapters/TypePicker/Editor</code> as its own assembly (<code>Gbros.Core.Inspector.TypePicker.Editor</code>) and connects Gbros Inspector rendering to the TypePicker for <code>[SerializeReference]</code> fields and collections. Runtime code stays free of TypePicker editor references.</p>
+<h2 id="hand-rendering-to-odin">Hand rendering to Odin</h2>
+<p>Requires Odin Inspector and <code>GBROS_ODIN_BRIDGE</code>, without <code>GBROS_INSPECTOR</code>.</p>
+<p>The <code>Gbros.Core.Inspector.Odin.Editor</code> assembly compiles only when <code>GBROS_ODIN_BRIDGE</code> is defined. While Odin draws the Inspector, it adds the matching Odin attribute for each supported Gbros metadata attribute on a member, such as <code>Title</code>, <code>ShowIf</code> or <code>ListDrawerSettings</code>. If <code>GBROS_INSPECTOR</code> is also defined, the Gbros renderer keeps drawing and the bridge logs a warning asking you to remove one of the two symbols.</p>
+<h2 id="metadata-attributes">Metadata Attributes</h2>
+<p>Runtime code can use compact metadata attributes without referencing <code>UnityEditor</code>, Sirenix, or UI Toolkit rendering logic.</p>
+<p>Available attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Effect when <code>GBROS_INSPECTOR</code> is enabled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssetsOnly</code></td>
+<td>Restricts object assignment to project assets.</td>
+</tr>
+<tr>
+<td><code>BoxGroup</code></td>
+<td>Places an item inside a boxed group.</td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td>Draws a parameterless method as a button.</td>
+</tr>
+<tr>
+<td><code>ComponentProperty</code></td>
+<td>Selects a compatible writable serialized property from a target Component graph.</td>
+</tr>
+<tr>
+<td><code>EnumOptions</code></td>
+<td>Filters enum choices from a named value source and applies an optional fallback.</td>
+</tr>
+<tr>
+<td><code>EnumToggleButtons</code></td>
+<td>Draws enum values as buttons.</td>
+</tr>
+<tr>
+<td><code>FoldoutGroup</code></td>
+<td>Places an item inside a foldout.</td>
+</tr>
+<tr>
+<td><code>GUIColor</code></td>
+<td>Applies a renderer-specific UI tint.</td>
+</tr>
+<tr>
+<td><code>HideIf</code></td>
+<td>Hides an item when a bool member is true.</td>
+</tr>
+<tr>
+<td><code>HideLabel</code></td>
+<td>Hides the generated label.</td>
+</tr>
+<tr>
+<td><code>HierarchyTarget</code></td>
+<td>Selects a compatible target from a context-relative Transform hierarchy.</td>
+</tr>
+<tr>
+<td><code>HorizontalGroup</code></td>
+<td>Places an item inside a horizontal group.</td>
+</tr>
+<tr>
+<td><code>InfoBox</code></td>
+<td>Adds an info box above an item.</td>
+</tr>
+<tr>
+<td><code>InlineProperty</code></td>
+<td>Draws nested object members inline.</td>
+</tr>
+<tr>
+<td><code>LabelText</code></td>
+<td>Overrides the displayed label.</td>
+</tr>
+<tr>
+<td><code>LabelWidth</code></td>
+<td>Sets label width in supported renderers.</td>
+</tr>
+<tr>
+<td><code>ListDrawerSettings</code></td>
+<td>Configures list presentation.</td>
+</tr>
+<tr>
+<td><code>MaxValue</code></td>
+<td>Sets an upper numeric constraint.</td>
+</tr>
+<tr>
+<td><code>MinValue</code></td>
+<td>Sets a lower numeric constraint.</td>
+</tr>
+<tr>
+<td><code>OnValueChanged</code></td>
+<td>Invokes a named callback when a value changes.</td>
+</tr>
+<tr>
+<td><code>PropertyOrder</code></td>
+<td>Sorts fields, properties, and buttons.</td>
+</tr>
+<tr>
+<td><code>PropertyRange</code></td>
+<td>Draws a numeric range control.</td>
+</tr>
+<tr>
+<td><code>PropertySpace</code></td>
+<td>Adds vertical spacing around an item.</td>
+</tr>
+<tr>
+<td><code>ReadOnly</code></td>
+<td>Draws an item disabled.</td>
+</tr>
+<tr>
+<td><code>Required</code></td>
+<td>Marks an item as required.</td>
+</tr>
+<tr>
+<td><code>ShowIf</code></td>
+<td>Shows an item when a bool member is true.</td>
+</tr>
+<tr>
+<td><code>ShowInInspector</code></td>
+<td>Draws nonserialized fields or properties.</td>
+</tr>
+<tr>
+<td><code>TabGroup</code></td>
+<td>Places an item inside a tab.</td>
+</tr>
+<tr>
+<td><code>TableList</code></td>
+<td>Draws list rows in a table-style layout.</td>
+</tr>
+<tr>
+<td><code>Title</code></td>
+<td>Adds a section title above an item.</td>
+</tr>
+<tr>
+<td><code>ToggleLeft</code></td>
+<td>Draws a bool toggle before its label.</td>
+</tr>
+<tr>
+<td><code>UseCustomPropertyDrawer</code></td>
+<td>Delegates a nested class or struct to its registered Unity property drawer.</td>
+</tr>
+<tr>
+<td><code>ValueDropdown</code></td>
+<td>Gets dropdown choices from a named member.</td>
+</tr>
+<tr>
+<td><code>VerticalGroup</code></td>
+<td>Places an item inside a vertical group.</td>
+</tr>
+</tbody>
+</table>
+<p>Reference <code>Gbros.Core.Inspector</code> only when your code uses these metadata attributes.</p>
+<h2 id="hierarchy-targets">Hierarchy Targets</h2>
+<p>Use <code>HierarchyTarget</code> with <code>HierarchyTransformReference</code> when a serializable
+configuration needs to address a Transform below its runtime context without
+exposing a raw string path:</p>
+<pre><code class="lang-csharp">[HierarchyTarget(typeof(Renderer))]
+public HierarchyTransformReference Target = new();
+</code></pre>
+<p>The dropdown includes only Transforms with the requested component. The context
+root is available as <code>&lt;Context&gt;</code>. Descendants use relative paths. Duplicate
+sibling names are rejected because they cannot form an unambiguous reusable
+address.</p>
+<p>The inspected Component or GameObject is the root by default. For ScriptableObject
+authoring and other hosts, provide a root source with <code>nameof</code>:</p>
+<pre><code class="lang-csharp">[HierarchyTarget(typeof(RectTransform), nameof(Root))]
+public HierarchyTransformReference Target = new();
+</code></pre>
+<p>The authoring value retains a direct Transform reference for rename and prefab
+remapping support plus a hidden relative path for evaluating the same PROCEDURAL
+definition under another compatible root. The renderer supports nested
+<code>SerializeReference</code> values, Undo, prefab overrides, and common-path multi-object
+editing. Runtime resolution happens during setup, so prepared playback performs
+no hierarchy traversal.</p>
+<h2 id="component-properties">Component Properties</h2>
+<p>Use <code>ComponentProperty</code> with <code>ComponentPropertyReference</code> when a serializable
+configuration needs to address a compatible writable property without exposing
+a raw string path:</p>
+<pre><code class="lang-csharp">[ComponentProperty(
+    nameof(Target),
+    typeof(ExecutableComponent),
+    typeof(float),
+    typeof(IValueProvider&lt;Transform, float&gt;))]
+public ComponentPropertyReference Property = new();
+</code></pre>
+<p>The target source names a sibling <code>HierarchyTransformReference</code>. The dropdown
+inspects compatible Components on that Transform and recursively discovers all
+writable serialized leaf fields whose type matches the requested value type or
+one of the compatible member types. Adding another compatible field to an
+existing settings or provider class makes it available automatically. No
+target-specific binding, enum, registration table, or manually authored path is
+required.</p>
+<p>The authoring value stores the selected Component together with its assembly,
+type, component ordinal, and property path as hidden serialization data. The
+direct reference supports normal Unity authoring, Undo, and prefab remapping.
+The type, ordinal, and path allow the same PROCEDURAL definition to resolve
+against another compatible hierarchy at runtime.</p>
+<p>Reflection is restricted to Editor discovery. Runtime adapters resolve the path
+once during preparation and retain typed Unity Properties accessors generated at
+compile time. Repeated evaluation performs no reflection, hierarchy traversal,
+or property-path parsing.</p>
+<p>Runtime assemblies that expose component graphs to allocation-free property
+adapters enable Unity Properties generation at assembly scope:</p>
+<pre><code class="lang-csharp">[assembly: Unity.Properties.GeneratePropertyBagsForAssembly]
+</code></pre>
+<p>Each class that directly owns an animated leaf also uses Unity's
+<code>[GeneratePropertyBag]</code> compile-time attribute. Intermediate classes may use the
+default reflected property bag because they are traversed only during
+preparation. Individual fields require no motion-specific attribute,
+registration, enum, or binding class.</p>
+<h2 id="editor-window-shell">Editor Window Shell</h2>
+<p><code>Gbros.Core.Inspector.Editor</code> also provides reusable <code>GbWindow*</code> UI Toolkit primitives for
+editor-window chrome: shell composition, top bar sections, resizable side and inspector panels,
+content hosting, bottom/status bars, layout toggling, and panel resize wiring. These primitives
+are layout-only and must not reference consumer domain types.</p>
+<p><code>GbWindowShell</code> is renderable immediately after construction. It applies the saved horizontal or
+vertical layout without rewriting the preference, so consumers can set content and add the shell
+without a separate restore call. Layout preferences are written only when the user clicks a layout
+toggle. <code>SetTopBar(topBar, showLayoutToggle: false)</code> supports chrome-only consumers that do not
+have shell-managed side or inspector panels.</p>
+<p>Current shared-shell consumers are Graph Editor, Executable Diagnostics, and Attribute Domain
+Viewer. The Grid Visualizer and Points Visualizer are native UI Toolkit contribution tabs hosted
+inside Attribute Domain Viewer and consume shared <code>gb-window__*</code> control classes. Attribute Domain
+Viewer keeps its dynamic data table and settings styling in <code>Gbros.Core.Attributes.Editor</code>.</p>
+<h2 id="reusable-pattern-inventory">Reusable Pattern Inventory</h2>
+<p>These patterns exist in editor tooling and are candidates for future extraction. They are
+documented here to preserve the inventory; they are not all shared primitives yet.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Current owner</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabs</td>
+<td>Shared <code>GbWindowTabs</code>, <code>GbWindowTabButton</code>, <code>gb-window__tab*</code></td>
+<td>Button-based tabs in the shell palette.</td>
+</tr>
+<tr>
+<td>Folding sections</td>
+<td>Shared <code>gb-window__foldout</code></td>
+<td>Graph inspector foldouts now use the shared window foldout skin.</td>
+</tr>
+<tr>
+<td>Action buttons</td>
+<td>Shared <code>gb-window__button--primary/secondary/danger/icon/small</code></td>
+<td>Used by Graph generation, library, analyzer, inspector actions, and Diagnostics actions.</td>
+</tr>
+<tr>
+<td>Editor forms</td>
+<td>Shared <code>GbWindowControls.FormRow</code>, <code>gb-window__form-*</code>, <code>gb-window__field</code></td>
+<td>Replaces duplicated Graph field-row helpers.</td>
+</tr>
+<tr>
+<td>Empty state</td>
+<td>Shared <code>gb-window__empty</code>; shell keeps <code>gb-window__panel-empty</code></td>
+<td><code>gb-window__empty</code> is for inline list empty states.</td>
+</tr>
+<tr>
+<td>Search / filter row</td>
+<td>Shared <code>GbWindowSearchField</code>, <code>gb-window__search-field</code></td>
+<td>Lightweight text field wrapper with placeholder and value-change callback.</td>
+</tr>
+<tr>
+<td>Cards</td>
+<td>Shared <code>gb-window__card*</code></td>
+<td>Graph library cards now use the shared card shell while keeping domain builders.</td>
+</tr>
+<tr>
+<td>Info box</td>
+<td>Shared <code>gb-window__infobox</code>, <code>gb-window__infobox-label</code></td>
+<td>Analyzer explanatory boxes use the shared skin.</td>
+</tr>
+<tr>
+<td>Section header label</td>
+<td>Shared <code>GbWindowControls.SectionHeader</code>, <code>gb-window__section-label</code></td>
+<td>Replaces duplicated Graph section-header helpers.</td>
+</tr>
+<tr>
+<td>Collapsible sections</td>
+<td>Shared <code>GbWindowCollapsibleSection</code>, <code>gb-window__collapsible*</code></td>
+<td>Analyzer pills use the card variant; Diagnostics-window foldouts remain a candidate consumer.</td>
+</tr>
+<tr>
+<td>Resizable split / panels</td>
+<td>Shared <code>GbWindow*</code> shell primitives</td>
+<td>Shell composition, top bar, side/inspector panels, content host, bottom/status bars, and resize wiring. Diagnostics uses the shell content host while keeping its domain split view.</td>
+</tr>
+<tr>
+<td>Status / footer bar</td>
+<td>Mixed: <code>GbWindowBottomBar</code>; Graph canvas status overlay and Diagnostics inline status remain consumer-owned</td>
+<td>Canvas overlays and Diagnostics toolbar status still belong to their consumers.</td>
+</tr>
+<tr>
+<td>Tag / chip display</td>
+<td>Graph-specific <code>BuildTagChip</code>, <code>gg-tag-chip*</code></td>
+<td>Tag interactions are graph/domain-coupled.</td>
+</tr>
+<tr>
+<td>Tag palette bar</td>
+<td>Graph-specific <code>gg-tag-palette-*</code></td>
+<td>Canvas placement and tag palette behavior are Graph-owned.</td>
+</tr>
+<tr>
+<td>Canvas and inspector-field chrome</td>
+<td>Graph-specific <code>gg-canvas*</code>, <code>gg-inspector__*</code>, <code>gg-meta-row*</code></td>
+<td>Node, edge, coordinate, guid, and attribute presentation remain Graph-owned.</td>
+</tr>
+<tr>
+<td>Diagnostics metrics, tables, detail panels, warning rows</td>
+<td>Diagnostics-specific <code>ed-*</code></td>
+<td>Diagnostics reuses shared shell chrome and button classes; metric cards, results tables, details, object/timing breakdowns, warning colour, and summary text remain domain-owned.</td>
+</tr>
+<tr>
+<td>Attribute Viewer summary, dynamic table, filters, and settings</td>
+<td>Attributes-specific <code>ad-viewer__*</code></td>
+<td>Attribute Viewer reuses shared shell, tabs, buttons, forms, cards, info boxes, search fields, and empty states while keeping domain-driven table styling local.</td>
+</tr>
+<tr>
+<td>Design tokens / skin</td>
+<td>Shared <code>--gbw-*</code>; Graph aliases overlapping <code>--gg-*</code> inside <code>.gb-window</code>; Diagnostics aliases shell tokens to <code>--ed-*</code></td>
+<td>Canvas sizing tokens remain literal Graph tokens. Diagnostics keeps its dark palette in both editor skins for this migration.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deferred-design-system-work">Deferred Design-System Work</h2>
+<p>Future design-system work may unify <code>gb-window__*</code> editor-window infrastructure with the separate
+<code>gb-inspector__*</code> property-control system, decide whether Diagnostics should keep aliasing
+<code>--ed-*</code> tokens or move fully onto the shell palette, extract shared table/list primitives when
+multiple consumers justify them, and decide whether secondary-button and info-box colours need
+first-class tokens beyond the current value-for-value extraction.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

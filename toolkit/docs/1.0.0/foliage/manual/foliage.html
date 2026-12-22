@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Generate foliage, wind, and trampling | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Generate foliage, wind, and trampling | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.foliage.manual.foliage">
+<h1 id="generate-foliage-wind-and-trampling">Generate foliage, wind, and trampling</h1>
+
+<h2 id="generate-blades-from-points">Generate blades from points</h2>
+<p>Add <code>FoliageComponent</code> to the object that owns the generated patch. Its <code>Points</code> provider
+must resolve to a Core <code>IPointsProvider</code>. The provider is scheduled with
+<code>PointProviderRequest.All</code>; the result is completed before the foliage jobs run. Each point's
+position and rotation are copied into a GPU blade record. Positions are consumed as world
+positions, and the point rotation supplies the initial blade orientation. An identity point
+rotation receives a random Y twist; a non-identity rotation is multiplied by that twist.</p>
+<p><code>MinScale</code> and <code>MaxScale</code> are component-local scale ranges. The component samples each axis
+between those bounds using the configured <code>RandomProvider</code>. The values are scale factors,
+not metres. Keep the range positive; values are clamped to a small positive minimum before
+the packing job.</p>
+<p>The component runs in the <code>Decorate</code> execution layer. A missing point provider, missing
+culling compute shader, empty point result, or render part with no valid mesh/material
+invalidates the generated buffers and leaves the patch empty. Provider failures are handled
+as an empty generation result rather than as a partially populated buffer. Exceptions raised
+while completing or packing the point result release the temporary point result and propagate
+after the generated content has been invalidated.</p>
+<h2 id="render-parts">Render parts</h2>
+<p>Each enabled <code>FoliageRenderPart</code> needs a mesh provider and a material. <code>MeshLOD1</code> is optional;
+when it does not resolve, the main mesh is reused. A render part can select:</p>
+<ul>
+<li><code>Mesh</code>, <code>MeshTwoSidedWrapped</code>, or <code>Procedural</code> shading;</li>
+<li><code>Off</code>, <code>CylindricalY</code>, <code>Spherical</code>, or custom-axis <code>AxialCustom</code> billboarding;</li>
+<li>no coverage expansion, crossed cards, top fill, or crossed cards plus top fill.</li>
+</ul>
+<p><code>WindInfluence</code> and <code>TrampleStrength</code> are per-part multipliers. Appearance overrides are
+optional and include alpha clipping, top/bottom/tip colors, procedural color noise, trample
+tint, specular, smoothness, translucency, and ambient boost. A custom billboard axis is a
+normalized vector. Cross yaw and top-fill pitch are degrees. <code>TopFillScale</code> is a mesh-space
+scale multiplier, not a world-space size.</p>
+<h2 id="culling-and-bounds">Culling and bounds</h2>
+<p><code>EnableCulling</code> switches on the compute-shader culling path. <code>Target</code> is the LOD/cull origin;
+when it is null, the implementation falls back to <code>Camera.main</code>. <code>CullDistance</code> and
+<code>LodDistance</code> are world-space distances. Bounds are derived from all active render-part mesh
+bounds and the scale range. Spherical billboards and top-fill coverage use spherical content
+bounds; other parts use a lateral/vertical box. <code>FoliageContentBoundsValueProvider</code> combines
+valid active patches without taking ownership of them and returns false when no source has a
+usable generated bounds.</p>
+<p>The component owns its runtime <code>GraphicsBuffer</code> instances and releases them when disabled or
+destroyed. Temporary point and job data uses <code>Allocator.TempJob</code>. Materials, meshes, and
+point-provider assets remain caller-owned.</p>
+<h2 id="wind-and-trampling">Wind and trampling</h2>
+<p><code>FoliageAmbientWindComponent</code> writes scene-wide shader globals every frame. <code>WindStrength</code> is
+an amplitude, <code>WindSpeed</code> is cycles per second, <code>WindFrequency</code> is spatial frequency,
+<code>WindDirection</code> is a world-space XZ direction, <code>BendFactor</code> is a global multiplier, and
+<code>MaxWindBendDegrees</code> caps wind bend in degrees. Disabling the component resets the globals.</p>
+<p><code>FoliageTrampleMapComponent</code> maintains two square world-space render-texture pairs: bend
+strength and tint. <code>TrampleMapSize</code> is the world-space side length, <code>TrampleMapResolution</code> is
+the texture width and height, and the map follows <code>FollowTarget</code> in world XZ (or its own
+transform when unset). The center is snapped to one texel to make map scrolling stable.
+<code>TrampleFadePerSecond</code> controls recovery; <code>TrampleStrength</code>, <code>MaxBendDegrees</code>, and
+<code>ResponseCurve</code> shape the shader response. The required stamp and fade shaders must be
+assigned; otherwise the update path does not stamp.</p>
+<p>Add <code>FoliageTramplerComponent</code> to each moving stamp. <code>Scale</code> is the world-space X/Z stamp
+size in metres. <code>Strength</code> is the stamp multiplier, <code>TintColor</code> and <code>TintStrength</code> affect the
+parallel tint map, and <code>RotateWithTransform</code> uses the object's world Y rotation for
+directional masks. A missing <code>Mask</code> uses the radial soft-disc path. Tramplers register in a
+shared registry while enabled and unregister on disable; the registry does not own the
+transform or texture assets.</p>
+<h2 id="performance-and-limits">Performance and limits</h2>
+<p>Point gathering and blade packing are scheduled as Burst-compatible jobs. The runtime path
+uses native temporary buffers for generated records and persistent GPU buffers for the live
+patch; avoid rebuilding a patch every frame unless its point source changed. The culling
+compute shader uses append buffers for visible LOD lists. Multiple active patches and large
+point counts increase GPU buffer memory linearly with blade count.</p>
+<p>The trample map is a square, global shader resource. It is not isolated per foliage component:
+all enabled tramplers contribute to the active map, so use one map per world region or manage
+map ownership explicitly. Raising resolution improves stamp detail but increases render
+texture memory and update cost; raising map size increases coverage while reducing texel
+density at the same resolution.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

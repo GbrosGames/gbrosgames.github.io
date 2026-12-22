@@ -3,14 +3,17 @@
 #
 # Register a verified Gbros Toolkit docs snapshot as a published version.
 #
-#   ruby tools/toolkit-docs-import.rb <snapshot-folder> --expect <toolkit-release> [--verification <verification.json>] [--check]
+#   ruby tools/toolkit-docs-import.rb <snapshot-folder> --expect <toolkit-release> [--verification <verification.json>]
+#        [--tool-fix-commit <sha>] [--check]
 #
 # <snapshot-folder> is the static DocFX output that holds release.json (the folder the docs
 # handoff calls "Static folder"). The script refuses to register unless:
 #   - release.json says status "release", names a toolkitRelease and lists no missingInputs
 #   - toolkitRelease matches --expect (the release you meant to publish)
 #   - slot and path agree with toolkitRelease (/toolkit/docs/<toolkitRelease>/)
-#   - the build tooling was committed and the snapshot's own checks passed
+#   - the build tooling was committed and the snapshot's own checks passed. If release.json records
+#     uncommitted tooling, --tool-fix-commit names the docs-tooling commit that has since recorded those
+#     changes; the script cannot check that commit, so it prints it for the website commit message
 #   - verification.json (if given) passed
 # It copies the snapshot to toolkit/docs/<toolkitRelease>/ and adds the version to the top of
 # _data/toolkit_docs.yml. If that folder already exists it must hold byte-identical files:
@@ -44,6 +47,7 @@ args = ARGV.dup
 check_only = !args.delete("--check").nil?
 expect = (i = args.index("--expect")) ? args.slice!(i, 2)[1] : nil
 verification = (i = args.index("--verification")) ? args.slice!(i, 2)[1] : nil
+tool_fix_commit = (i = args.index("--tool-fix-commit")) ? args.slice!(i, 2)[1] : nil
 source = args.shift
 fail!("usage: toolkit-docs-import.rb <snapshot-folder> --expect <toolkit-release> [--verification <file>] [--check]") if source.nil? || !args.empty?
 
@@ -65,7 +69,12 @@ if version
 end
 problems << "--expect <toolkit-release> is required" if expect.nil?
 problems << "toolkitRelease #{version.inspect} does not match the expected release #{expect.inspect}" if expect && version && expect != version
-problems << "docs tooling had uncommitted changes when this was built" if release.dig("build", "toolCommit", "uncommittedChanges") != false
+uncommitted_tool = release.dig("build", "toolCommit", "uncommittedChanges") != false
+if uncommitted_tool && tool_fix_commit.nil?
+  problems << "docs tooling had uncommitted changes when this was built (pass --tool-fix-commit <sha> once they are committed)"
+elsif uncommitted_tool && tool_fix_commit !~ /\A\h{7,40}\z/
+  problems << "--tool-fix-commit #{tool_fix_commit.inspect} is not a commit id"
+end
 problems << "release.json checks did not pass" unless release.dig("checks", "passed") == true
 problems << "site.mount is #{release.dig('site', 'mount').inspect}, expected /toolkit/docs/" unless release.dig("site", "mount") == "/toolkit/docs/"
 if verification
@@ -78,6 +87,10 @@ unless problems.empty?
   warn "REFUSED: #{release_file}"
   problems.each { |p| warn "  - #{p}" }
   exit 1
+end
+
+if uncommitted_tool
+  puts "NOTE: built from #{release.dig('build', 'toolCommit', 'commit')} plus uncommitted tooling, since committed as #{tool_fix_commit}."
 end
 
 target = File.join(DOCS_DIR, version)
@@ -107,8 +120,8 @@ elsif check_only
 else
   built = release.dig("build", "builtAt")
   date = (DateTime.parse(built).strftime("%Y-%m-%d") rescue Date.today.to_s)
-  entry = "  - version: \"#{version}\"\n    label: \"Gbros Toolkit #{version}\"\n    date: #{date}\n"
-  if data.sub!(/^releases:\s*\[\]\s*$/, "releases:\n#{entry.chomp}") || data.sub!(/^releases:\s*\n/) { "releases:\n#{entry}" }
+  entry = "  - version: \"#{version}\"\n    label: \"#{version}\"\n    date: \"#{date}\"\n"
+  if data.sub!(/^releases:[ \t]*\[\][ \t]*\n?/, "releases:\n#{entry}") || data.sub!(/^releases:\s*\n/) { "releases:\n#{entry}" }
     File.write(DATA_FILE, data)
     puts "Added #{version} as latest in _data/toolkit_docs.yml"
   else
