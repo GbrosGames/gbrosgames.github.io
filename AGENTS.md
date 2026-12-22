@@ -15,6 +15,7 @@ The essentials:
 Repository skills live in `.agents/skills/`.
 
 - `gbros-chronicle-article`: write a new Chronicle (blog) article in the house voice and post format. Use it for any new post.
+- `gbros-toolkit-docs-import`: publish a Gbros Toolkit documentation build from a Toolkit docs handoff at `/toolkit/docs/<release>/`.
 
 ## Keeping instructions in sync
 

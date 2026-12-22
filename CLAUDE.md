@@ -52,6 +52,7 @@ The Gbros Toolkit manual and API reference are static DocFX snapshots built in t
 - Register a snapshot only with `ruby tools/toolkit-docs-import.rb <snapshot-folder> --expect <release> --verification <verification.json>`. It refuses preview builds, a missing or mismatched release version and failed checks, and never replaces an existing version with different content. If release.json records uncommitted docs tooling, it also needs `--tool-fix-commit <sha>`, the Generators commit that has since recorded those changes. Use `--check` to see the verdict without copying. `.gitattributes` keeps version folders byte-for-byte (`-text`).
 - `toolkit/docs/brand.css` restyles every docs version (colours, fonts, logo only). `_plugins/gbros-tokens-root.rb` pulls the font import and `:root` tokens from `assets/css/gbros-tokens.css` into it, because the token file's element rules would break DocFX.
 - Never edit files inside a version folder: they are the verified snapshot.
+- When a Toolkit docs handoff arrives, use the `gbros-toolkit-docs-import` skill (`.agents/skills/gbros-toolkit-docs-import/`, with a pointer in `.claude/skills/`). It holds the handoff checks, the import, the verification list and the PR steps.
 
 ## In-flight redesign (not on `main` yet)
 
