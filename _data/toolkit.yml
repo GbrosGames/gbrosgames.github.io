@@ -21,8 +21,8 @@ social: >-
   grass with Burst-fast components you tune in the Inspector.
 
 specs:
-  - Unity 6000.6+
-  - URP 17.6
+  - Unity 6000.7+
+  - URP 17.7
   - Burst + native collections
   - GPU-instanced foliage
   - Full C# source
@@ -202,8 +202,8 @@ roadmap:
       badge: default
 
 requirements:
-  - Unity 6000.6 or newer
-  - Universal Render Pipeline (URP) 17.6
+  - Unity 6000.7 or newer
+  - Universal Render Pipeline (URP) 17.7
   - Tested on Windows Editor and Windows x64 standalone
   - Mesh booleans with Manifold run on Windows x64, macOS, Linux x64 and Android ARM64; on iOS and WebGL, bake in the Editor or use the BSP mode
   - Two free Git packages installed before import (UniTask and Burst Triangulator); the installation guide walks you through it
