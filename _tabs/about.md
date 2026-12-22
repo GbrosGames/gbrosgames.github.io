@@ -2,7 +2,7 @@
 title: Studio
 icon: fas fa-info-circle
 order: 4
-eyebrow: Est. MMXVIII
+eyebrow: Est. 2018
 permalink: /about/
 description: Gbros Games is a passion-driven indie studio of two brothers, senior developers building games and Unity tools since 2018.
 ---
