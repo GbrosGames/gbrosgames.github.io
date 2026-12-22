@@ -43,7 +43,7 @@ description: A dark medieval fantasy roguelike where civilization survives on th
   <div class="concept">
     {% for c in g.concept %}
       <figure class="concept__item">
-        <a href="{{ c.src | relative_url }}"><img src="{{ c.src | relative_url }}" alt="{{ c.caption }}" width="960" height="540" loading="lazy"></a>
+        <div class="gallery__frame"><img src="{{ c.src | relative_url }}" alt="{{ c.caption }}" width="960" height="540" loading="lazy"></div>
         <figcaption class="caption">{{ c.caption }}</figcaption>
       </figure>
     {% endfor %}
