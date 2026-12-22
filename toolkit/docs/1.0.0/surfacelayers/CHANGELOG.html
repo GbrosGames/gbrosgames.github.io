@@ -97,10 +97,12 @@
 <ul>
 <li>Require Unity <code>6000.7</code> with <code>com.unity.render-pipelines.universal</code> <code>17.7.0</code> and <code>com.unity.collections</code> <code>6.7.0</code>.</li>
 <li>Move every type into the <code>Gbros.SurfaceLayers</code> and <code>Gbros.SurfaceLayers.Editor</code> namespaces that match their assemblies. Code that referenced Surface Layers types from the global namespace needs the matching <code>using</code> directive.</li>
+<li>Require <code>com.gbros.core</code> <code>0.5.0</code>.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
 <li>Stop metaball volumes from shadowing their own lit surfaces. Their ray-traced shadow caster now applies the slope-scaled depth bias and the normal bias that URP gives mesh shadow casters, which also covers the Slope-Scale Depth Bias mode that new Unity 6.7 projects use.</li>
+<li>Follow URP 17.7 pre-exposure and reflection probe rotation, which new Unity 6.7 projects enable. Lit surfaces kept their unexposed brightness and sampled rotated reflection probes as if they were not rotated.</li>
 </ul>
 <h2 id="014">0.1.4</h2>
 <h3 id="added-1">Added</h3>

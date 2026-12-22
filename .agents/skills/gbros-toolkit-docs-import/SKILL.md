@@ -59,7 +59,7 @@ ruby tools/toolkit-docs-import.rb "<static folder>" --expect <release> --verific
 ruby tools/toolkit-docs-import.rb "<static folder>" --expect <release> --verification "<build folder>/verification.json" [--tool-fix-commit <sha>]
 ```
 
-The script copies the folder to `toolkit/docs/<release>/`, re-hashes it and adds the release at the top of `_data/toolkit_docs.yml` (label = the bare version, date = docs build date). If it says the folder already exists with different content, stop: a published version is never replaced. A rebuild of the same release needs a new release number.
+The script copies the folder to `toolkit/docs/<release>/`, re-hashes it and adds the release at the top of `_data/toolkit_docs.yml` (label = the bare version, date = docs build date). If it says the folder already exists with different content, stop and ask Bart: a published version is never replaced silently. Show him the old and new source commit, archive SHA-256 and module versions, the number of changed files and the biggest content change (usually a changelog). The two ways forward are a new release number from the Toolkit side, or, if he agrees the release has not shipped yet, a replacement with `--replace-archive <sha256 of the published archive>` (from the published folder's release.json). The script checks that hash, prints what changes, and replaces the folder whole, so pages removed from the new build disappear too. Name both builds in the PR.
 
 `.gitattributes` marks `toolkit/docs/*/**` as `-text`, so the snapshot is committed byte-for-byte. Check with `git ls-files --eol toolkit/docs/<release>/index.html` after staging (expect `attr/-text`).
 

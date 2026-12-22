@@ -88,9 +88,9 @@
 <h1 id="gbros-splines">Gbros Splines</h1>
 
 <p>Gbros Splines contains runtime components and supporting logic for procedural spline creation, processing, selection, distribution, and shape operations.</p>
-<p>The package is <code>com.gbros.splines</code> <code>0.5.0</code> for Unity <code>6000.7</code> / <code>0f1</code> and depends
-on <code>com.gbros.core</code> <code>0.4.0</code>. Its base runtime is independent of
-Grid and Mesh adapter packages.</p>
+<p>The package is <code>com.gbros.splines</code>. Its version, supported Unity version, and dependency requirements
+are declared in <code>package.json</code>, which the Asset Store version ships as <code>Product.json</code>. It depends on
+<code>com.gbros.core</code>, and its base runtime is independent of Grid and Mesh adapter packages.</p>
 <p>For an existing project, follow the <a href="CHANGELOG.html#upgrade-guide">0.5.0 upgrade guide</a> and every earlier
 upgrade guide in the same changelog after your installed version, together with the Core <code>0.4.0</code> upgrade
 guide and every earlier Core guide after your installed Core version. These versions rename or replace serialized
@@ -125,8 +125,9 @@ prereleases do not establish compatibility with assets saved before the provider
 </table>
 <h2 id="getting-started">Getting started</h2>
 <p>Begin with <a href="manual/workflows.html">Spline workflows</a> for creation, offset, boolean, distribution,
-selection, and modifier operations. Import a workflow from the <a href="Samples/index.html">curated sample set</a>
-in Package Manager. <strong>Offset Closed Shape</strong> is the recommended first sample; the set also includes
+selection, and modifier operations. Open a workflow from the
+<a href="Samples/index.html">curated sample set</a>, which also explains where to find the samples. <strong>Offset
+Closed Shape</strong> is the recommended first sample; the set also includes
 point-based construction, boolean operations, area distribution and authoring, path modifiers,
 workflow tools, and knot connections.</p>
 <h2 id="editing-and-regeneration">Editing and Regeneration</h2>

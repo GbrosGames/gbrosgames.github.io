@@ -102,8 +102,9 @@ must be resolved through Unity's tools and the pre-import guide.</p>
 <p>Ready requires complete identity metadata, matching versions, prerequisites and compiled assemblies,
 a valid define profile, settled import and successful compilation. Remove overlapping UPM products
 before importing; preserve a backup of customer content until the migration is verified.</p>
-<p>The package is <code>com.gbros.introhub</code> <code>0.1.0</code> for Unity <code>6000.7</code> / <code>0f1</code>. It is Editor-only and
-depends only on the built-in UI Toolkit module.</p>
+<p>The package is <code>com.gbros.introhub</code>. Its version and supported Unity version are declared in
+<code>package.json</code>, which the Asset Store version ships as <code>Product.json</code>. It is Editor-only and depends
+only on the built-in UI Toolkit module.</p>
 <h2 id="internal-upm-workflow">Internal UPM workflow</h2>
 <p>Every change follows the same path:</p>
 <ol>

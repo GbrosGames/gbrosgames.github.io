@@ -98,7 +98,9 @@
 <h2 id="expected-result">Expected result</h2>
 <p>The teal endpoint follows the orange endpoint. Rotation alignment keeps the target tangent lengths; it does not merge the containers or generate a junction mesh.</p>
 <h2 id="open-the-sample">Open the sample</h2>
-<p>Import <strong>Spline Knot Connections</strong> from the Gbros Splines package. Open <code>Spline Knot Connections.unity</code> and select <strong>Joined Segments</strong>. Use <strong>Edit Spline</strong> and <strong>Open Settings</strong> in the scene controls. In Play Mode, use <strong>Animate driver</strong> to pause or resume motion.</p>
+<p>The Asset Store package already includes this sample. With the UPM package, first import <strong>Spline
+Knot Connections</strong> from the <strong>Samples</strong> tab of Gbros Splines in Package Manager.</p>
+<p>Open <code>Spline Knot Connections.unity</code> and select <strong>Joined Segments</strong>. Use <strong>Edit Spline</strong> and <strong>Open Settings</strong> in the scene controls. In Play Mode, use <strong>Animate driver</strong> to pause or resume motion.</p>
 <h2 id="understand-the-setup">Understand the setup</h2>
 <p>The workflow root executes its children in layer order. Its listener observes <code>Authoring/Driver</code>; the follower is output and must not be added to the listener's source set. The source selector follows the last driver knot and the target selector identifies the follower endpoint.</p>
 <p>Read <a class="xref" href="../../../manual/knot-constraints.html">Connecting spline knots</a> in the documentation site for coordinate spaces, selection, tangent requirements, ownership and limitations. See the <a class="xref" href="../../../../api/Gbros.Splines.SplineKnotConstraintComponent.html">API reference</a> for the current public fields and signatures.</p>

@@ -4,7 +4,7 @@
 # Register a verified Gbros Toolkit docs snapshot as a published version.
 #
 #   ruby tools/toolkit-docs-import.rb <snapshot-folder> --expect <toolkit-release> [--verification <verification.json>]
-#        [--tool-fix-commit <sha>] [--check]
+#        [--tool-fix-commit <sha>] [--replace-archive <sha256>] [--check]
 #
 # <snapshot-folder> is the static DocFX output that holds release.json (the folder the docs
 # handoff calls "Static folder"). The script refuses to register unless:
@@ -17,7 +17,9 @@
 #   - verification.json (if given) passed
 # It copies the snapshot to toolkit/docs/<toolkitRelease>/ and adds the version to the top of
 # _data/toolkit_docs.yml. If that folder already exists it must hold byte-identical files:
-# an existing version is never replaced with different content.
+# an existing version is never replaced with different content, unless --replace-archive names
+# the SHA-256 of the archive the published folder was built from (its release.json). That is the
+# deliberate path for a rebuilt release that has not shipped yet; get the owner's yes first.
 #
 # --check runs every check and reports, but copies and edits nothing.
 
@@ -48,6 +50,7 @@ check_only = !args.delete("--check").nil?
 expect = (i = args.index("--expect")) ? args.slice!(i, 2)[1] : nil
 verification = (i = args.index("--verification")) ? args.slice!(i, 2)[1] : nil
 tool_fix_commit = (i = args.index("--tool-fix-commit")) ? args.slice!(i, 2)[1] : nil
+replace_archive = (i = args.index("--replace-archive")) ? args.slice!(i, 2)[1] : nil
 source = args.shift
 fail!("usage: toolkit-docs-import.rb <snapshot-folder> --expect <toolkit-release> [--verification <file>] [--check]") if source.nil? || !args.empty?
 
@@ -101,7 +104,23 @@ if File.exist?(target)
     puts "toolkit/docs/#{version}/ already holds this snapshot (#{incoming.size} files, identical)."
   else
     changed = (existing.keys | incoming.keys).reject { |k| existing[k] == incoming[k] }
-    fail!("toolkit/docs/#{version}/ already exists with different content (#{changed.size} files differ, e.g. #{changed.first(3).join(', ')}). Publish a new Toolkit release instead of replacing #{version}.")
+    unless replace_archive
+      fail!("toolkit/docs/#{version}/ already exists with different content (#{changed.size} files differ, e.g. #{changed.first(3).join(', ')}). Publish a new Toolkit release instead of replacing #{version}, or pass --replace-archive <sha256 of the published archive> once the owner agrees.")
+    end
+    old_release = JSON.parse(File.read(File.join(target, "release.json")))
+    old_sha = old_release.dig("archive", "sha256").to_s
+    fail!("published #{version} is release #{old_release['toolkitRelease'].inspect}, not #{version}") unless old_release["toolkitRelease"] == version
+    fail!("--replace-archive #{replace_archive} does not match the published #{version} archive #{old_sha}") unless replace_archive.casecmp?(old_sha)
+    gone = existing.keys - incoming.keys
+    added = incoming.keys - existing.keys
+    puts "REPLACING #{version}: archive #{old_sha} (#{old_release['sourceCommit']}) -> #{release.dig('archive', 'sha256')} (#{release['sourceCommit']})"
+    puts "  #{changed.size} files differ: #{changed.size - gone.size - added.size} changed, #{added.size} added, #{gone.size} removed"
+    unless check_only
+      FileUtils.rm_rf(target)
+      FileUtils.cp_r(source, target)
+      fail!("copy of #{version} does not match its source") unless tree_digest(target) == incoming
+      puts "Replaced toolkit/docs/#{version}/ with #{incoming.size} files"
+    end
   end
 elsif check_only
   puts "OK: would copy #{incoming.size} files to toolkit/docs/#{version}/"

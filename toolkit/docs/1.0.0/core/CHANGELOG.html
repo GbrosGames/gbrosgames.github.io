@@ -87,6 +87,16 @@
         <article data-uid="">
 <h1 id="changelog">Changelog</h1>
 
+<h2 id="050">[0.5.0]</h2>
+<h3 id="breaking-changes">Breaking Changes</h3>
+<ul>
+<li>Remove the private <code>BoxedValueContainer&lt;T&gt;</code> helper from <code>TypePickerAssignmentUtility</code> in <code>Gbros.TypePicker.Editor</code>.
+It only held values in memory while the TypePicker copied them and was never written to assets.</li>
+</ul>
+<h3 id="upgrade-guide">Upgrade Guide</h3>
+<ul>
+<li>No action is needed. No asset, prefab or project setting refers to the removed helper.</li>
+</ul>
 <h2 id="043">[0.4.3]</h2>
 <h3 id="added">Added</h3>
 <ul>
@@ -121,9 +131,15 @@ updated styles.</li>
 <ul>
 <li><code>RngManager</code> returns to its default master seed and stream registry when Play Mode starts, so RNG stream
 providers repeat the same sequences across play sessions with Domain Reload disabled, as they do with it enabled.</li>
-<li>Inspector lists no longer crash the Unity 6.7 Editor when an element that holds nested <code>[SerializeReference]</code>
-values is added, duplicated, pasted or created through the size field. Fields of one element that shared a
-reference keep sharing one copy.</li>
+<li>Inspector and TypePicker lists no longer crash the Unity 6.7 Editor when an element that holds nested
+<code>[SerializeReference]</code> values is added, duplicated, pasted or created through the size field. Fields of one
+element that shared a reference keep sharing one copy.</li>
+<li>The TypePicker no longer crashes the Unity 6.7 Editor when it pastes a value that holds nested
+<code>[SerializeReference]</code> values, or when it draws a list whose elements share them.</li>
+<li>The shared sample surface shader follows URP 17.7 pre-exposure, so sample surfaces match other lit objects when
+exposure is enabled.</li>
+<li>Sample surfaces keep their lit look when the Unity Editor runs on Vulkan. URP projects drew them in magenta there,
+and players built from such an Editor left them out.</li>
 </ul>
 <h2 id="042">0.4.2</h2>
 <h3 id="added-1">Added</h3>
@@ -136,7 +152,7 @@ reference keep sharing one copy.</li>
 <li>Add a Burst-compatible polygon contact test for points and circles, including contours with holes and contact at the boundary.</li>
 </ul>
 <h2 id="040">0.4.0</h2>
-<h3 id="breaking-changes">Breaking Changes</h3>
+<h3 id="breaking-changes-1">Breaking Changes</h3>
 <ul>
 <li>Replace scene-mutating <code>InstantiateComponentProvider&lt;T&gt;</code> with explicit component
 instantiation commands. Provider evaluation no longer creates objects or deletes children.</li>
@@ -158,7 +174,7 @@ uses an <code>IValueProvider&lt;Derived&gt;</code> as an <code>IValueProvider&lt
 <li>Mark <code>InstanceIDValueProvider</code> <code>[Serializable]</code>. An unresolved object now makes its <code>TryGetValue</code> report false
 instead of <code>Value</code> returning <code>-1</code> or <code>null</code>.</li>
 </ul>
-<h3 id="upgrade-guide">Upgrade Guide</h3>
+<h3 id="upgrade-guide-1">Upgrade Guide</h3>
 <ul>
 <li>Invoke <code>InstantiateComponentCommand&lt;TContext, TComponent&gt;</code> through a command entry point.
 Supply a component prefab and parent target, and use its initialization command to configure
@@ -199,7 +215,7 @@ and <code>CreateSettingsElement</code>, with <code>TypePickerManagedReferenceEle
 optional Odin Inspector bridge, which compiles only when the project defines <code>GBROS_ODIN_BRIDGE</code>.</li>
 </ul>
 <h2 id="030">0.3.0</h2>
-<h3 id="breaking-changes-1">Breaking Changes</h3>
+<h3 id="breaking-changes-2">Breaking Changes</h3>
 <ul>
 <li>Rename serialized provider inputs after the value or role they supply, dropping the <code>Provider</code> and
 <code>Providers</code> suffixes. The Upgrade Guide lists every renamed field.</li>
@@ -208,7 +224,7 @@ optional Odin Inspector bridge, which compiles only when the project defines <co
 Existing calls remain valid when rebuilt; previously compiled callers need rebuilding.</li>
 <li>Store <code>DiagnosticsNode.gcAllocatedBefore</code> as a <code>ManagedAllocationSnapshot</code> instead of a byte count.</li>
 </ul>
-<h3 id="upgrade-guide-1">Upgrade Guide</h3>
+<h3 id="upgrade-guide-2">Upgrade Guide</h3>
 <ul>
 <li>Retain a backup of authored assets before upgrading. Values saved under a previous field name are not
 loaded: the renamed field starts from its default, so assign it again in scenes, prefabs and assets.</li>
@@ -288,14 +304,14 @@ that both Clipper2 DLLs include.</li>
 its presentation.</li>
 </ul>
 <h2 id="020">0.2.0</h2>
-<h3 id="breaking-changes-2">Breaking Changes</h3>
+<h3 id="breaking-changes-3">Breaking Changes</h3>
 <ul>
 <li>Move <code>CurveValueProvider</code> authoring inputs and evaluation into its generic base,
 allowing curve evaluation with different key types.</li>
 <li>Add the optional <code>retainStaticsOnly</code> parameter to <code>ScatterOutput.ReleaseUnusedMeshes</code>.
 Existing one-argument calls remain valid when rebuilt; previously compiled callers need rebuilding.</li>
 </ul>
-<h3 id="upgrade-guide-2">Upgrade Guide</h3>
+<h3 id="upgrade-guide-3">Upgrade Guide</h3>
 <ul>
 <li>Rebuild code that references the changed callable signatures and use the inherited curve authoring inputs.</li>
 <li>Retain a backup of authored assets before upgrading. The retained <code>0.1.0</code> candidate already contains the
