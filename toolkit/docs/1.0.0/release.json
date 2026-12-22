@@ -7,25 +7,25 @@
   "slot": "1.0.0",
   "label": "Toolkit 1.0.0",
   "path": "/toolkit/docs/1.0.0/",
-  "sourceCommit": "c0bd7829af2345c8150f20122df3ce968fa40b8b",
+  "sourceCommit": "a12ed2c1b7e72d001fad298f1bd614aab46c559a",
   "archive": {
-    "file": "GbrosToolkit-2026-22-12--06-39-40.unitypackage",
-    "sha256": "1ACF5CC401ECAA3896B472BC6A85A6587646DE4F00CE1989C2D5959B3ACC8E9F",
-    "exportedAt": "2026-12-22T05:43:45.652695+00:00",
+    "file": "GbrosToolkit-2026-22-12--16-38-15.unitypackage",
+    "sha256": "EC77B5CB4BC8432234B871FFCB2DA1B8EB111B5F70F4634B3505508FEAD86CE0",
+    "exportedAt": "2026-12-22T15:42:46.337740+00:00",
     "unityVersion": "6000.7.0f1",
     "exporter": "Asset Store Publishing Tools UI Export",
     "exporterTool": "com.unity.upm-publishing-tools",
     "exporterToolVersion": "0.3.3"
   },
   "candidate": {
-    "candidateId": "F999015992BDE9B56389D55B3FB072342BC5CA30899D1BF9A6118F07BE52EA25",
-    "payloadSha256": "B09FDE9242E14BD7FC82CFB71D96A70009E6822177F2D79E6EBF77EEE7AA7160"
+    "candidateId": "149F455789D79A35B467CC977DEEFD972D1B9AD8504B30348ACBD74D0CA72067",
+    "payloadSha256": "110EE7A62D510F4647648526C77D1ADD6D04886A818B8C2D62C5B8755FAA485A"
   },
   "products": [
     {
       "name": "com.gbros.core",
       "displayName": "Gbros Core",
-      "version": "0.4.3",
+      "version": "0.5.0",
       "role": "dependency",
       "overview": "core/index.html",
       "changelog": "core/CHANGELOG.html"
@@ -172,8 +172,8 @@
   "build": {
     "tool": "Tools/PublicDocs/public_docs.py",
     "toolCommit": {
-      "commit": "442274866bdec8a23451e497ad91c02559aac7ae",
-      "uncommittedChanges": true
+      "commit": "a12ed2c1b7e72d001fad298f1bd614aab46c559a",
+      "uncommittedChanges": false
     },
     "docfx": {
       "version": "2.78.5",
@@ -181,7 +181,7 @@
       "warnings": 0,
       "errors": 0
     },
-    "builtAt": "2026-12-22T06:32:14+00:00"
+    "builtAt": "2026-12-22T20:24:39+00:00"
   },
   "checks": {
     "passed": true,

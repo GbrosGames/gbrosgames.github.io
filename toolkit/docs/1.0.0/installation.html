@@ -101,10 +101,10 @@ The shipped Hub permits inspection and first-party define setup; it cannot add, 
 If missing prerequisites prevent compilation, follow this guide through Unity Package Manager; newly imported Hub code cannot provide recovery.
 Open the included Samples folders directly; no Package Manager sample import is needed.
 Each product's Documentation folder contains its authored manual.</p>
-<p>Do not install UPM and Assets copies together. Run the release preflight before import.
+<p>Do not install UPM and Assets copies together. Before import, check that Package Manager lists no Gbros packages.
 For UPM migration, back up user assets, remove the old first-party packages through Package Manager,
 then import this file with preserved GUIDs. Keep user scenes, prefabs and settings outside Assets/Gbros.
-For removed or moved files, preflight lists paths requiring manual review. No automatic deletion is performed.</p>
+Importing an update never deletes files. After an upgrade, review Assets/Gbros for files that the new version removed or moved, and delete them yourself.</p>
 
 </article>
 

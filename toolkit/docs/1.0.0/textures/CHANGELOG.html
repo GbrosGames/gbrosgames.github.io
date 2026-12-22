@@ -91,16 +91,22 @@
 <h3 id="changed">Changed</h3>
 <ul>
 <li>Require Unity <code>6000.7</code> with <code>com.unity.render-pipelines.universal</code> <code>17.7.0</code>, <code>com.unity.shadergraph</code> <code>17.7.0</code>, <code>com.unity.collections</code> <code>6.7.0</code> and <code>com.unity.splines</code> <code>2.9.2</code>.</li>
+<li>Require <code>com.gbros.core</code> <code>0.5.0</code>.</li>
 </ul>
 <h3 id="added">Added</h3>
 <ul>
 <li>Add procedural texture-mask painting with ordered paint zones, blend modes and GPU accumulation
 batches for any authored zone count.</li>
 <li>Add spline-zone rasterization for authored spline areas and edges.</li>
-<li>Resolve painted PBR surfaces through Gbros Surface Layers, sharing directional transitions and
+<li>Resolve Texture Painter PBR surfaces through Gbros Surface Layers, sharing directional transitions and
 edge noise with mesh generators.</li>
 <li>Add the Texture Painter Shader Graph adapter for the shared Surface Layers sampler.</li>
 <li>Add the Spline Texture Painting sample with standalone paint zones and a combined foliage workflow.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Compile Texture Painter for GPU Resident Drawer on Vulkan. Its shader now uses the DXC compiler only on DirectX 12,
+because DXC crashes on the instanced Vulkan variants.</li>
 </ul>
 
 </article>
