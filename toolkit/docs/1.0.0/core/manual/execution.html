@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Execution and realtime preview | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Execution and realtime preview | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.core.manual.execution">
+<h1 id="execution-and-realtime-preview">Execution and realtime preview</h1>
+
+<p><code>ExecutableComponent</code> is the common Unity entry point for generator workflows. A
+component exposes Inspector configuration, while <code>OnExecute</code> performs one execution
+against the current scene state. The component can execute itself, its descendants,
+or the root workflow that owns the current hierarchy branch.</p>
+<h2 id="execution-order">Execution order</h2>
+<p>Every executable reports one <code>ExecutionLayer</code>:</p>
+<ol>
+<li><code>Start</code></li>
+<li><code>Create</code></li>
+<li><code>Edit</code></li>
+<li><code>BeforeDecorate</code></li>
+<li><code>Decorate</code></li>
+<li><code>AfterDecorate</code></li>
+</ol>
+<p>Within a layer, lower <code>ExecutionOrder</code> values run first. Components with the same
+layer and order use hierarchy traversal order. The order is evaluated when the
+descendant list is collected, so changing hierarchy or order can change which writer
+feeds a later component.</p>
+<p><code>ExecuteSelfAndChildren</code> runs the current component first and then the ordered
+descendants. <code>ExecuteChildren</code> skips the current component. <code>ExecuteRoot</code> finds the
+topmost executable ancestor and starts that workflow. A component that must only be
+called as a leaf should use <code>ExecutionMode.Self</code>; a workflow root normally uses
+<code>SelfAndChildren</code>.</p>
+<h2 id="component-settings">Component settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExecutionOrder</code></td>
+<td>Non-negative order inside the selected layer.</td>
+</tr>
+<tr>
+<td><code>ExecutionMode</code></td>
+<td><code>None</code>, <code>Self</code>, <code>Children</code>, <code>SelfAndChildren</code> or <code>Root</code>.</td>
+</tr>
+<tr>
+<td><code>ExecuteOnStart</code></td>
+<td>Calls <code>Execute</code> from <code>Start</code> when the component is enabled.</td>
+</tr>
+<tr>
+<td><code>BeforeExecuted</code> / <code>AfterExecuted</code></td>
+<td>UnityEvents around the selected execution mode when <code>Execute</code> is called.</td>
+</tr>
+<tr>
+<td><code>realtimePreview</code></td>
+<td>Runs a preview when Inspector values change.</td>
+</tr>
+<tr>
+<td><code>realtimePreviewExecutionScope</code></td>
+<td>Limits preview to the current executable or promotes it to the topmost ancestor.</td>
+</tr>
+</tbody>
+</table>
+<p>The Inspector buttons <code>Execute Self</code>, <code>Execute Children</code> and <code>Execute Root</code> call the
+corresponding modes directly. <code>OnValidate</code> does not preview disabled components. In
+the Editor it requests the preview through the editor bridge; in Play Mode the
+configured preview scope executes immediately.</p>
+<h2 id="failure-and-diagnostics-behaviour">Failure and diagnostics behaviour</h2>
+<p><code>OnExecute</code> exceptions propagate to the caller. <code>ExecuteSelf</code> still records the last
+execution time and sends the diagnostic-finished event in its <code>finally</code> path; the
+normal execution log is written only after a successful <code>OnExecute</code>/<code>OnExecuted</code> pair.
+Missing provider input is therefore normally a component-level early return, while a
+programming or validation exception remains visible to the caller. Do not interpret a
+successful component invocation as proof that it produced geometry: inspect the
+component's output contract and diagnostics.</p>
+<p><code>ExecutableComponent</code> keeps managed lists for hierarchy orchestration. Heavy work
+belongs in the owning module's Burst-compatible utilities and jobs. Realtime preview
+can execute a complete ancestor tree, so disable it while changing many expensive
+settings or use a narrower preview scope.</p>
+<h2 id="common-workflow-shape">Common workflow shape</h2>
+<p>Use one executable root, keep authored inputs in a separate subtree, and keep generated
+objects out of the detector source set. Put operations that create primary data in
+<code>Create</code>, edits and constraints in <code>Edit</code>, obstacle or surface preparation in
+<code>BeforeDecorate</code>, decoration in <code>Decorate</code>, and presentation or post-processing in
+<code>AfterDecorate</code>. Assign explicit <code>ExecutionOrder</code> values when one generated result is
+the input to another component.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

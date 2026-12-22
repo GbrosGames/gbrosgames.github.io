@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Intro Hub catalog | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Intro Hub catalog | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.introhub.catalog">
+<h1 id="intro-hub-catalog">Intro Hub catalog</h1>
+
+<p>Assets releases generate this catalog from the prepared candidate's manifests and dependency lock.
+Versions, pinned Git revisions and local <code>Assets/Gbros</code> documentation/sample links therefore belong
+to that release. Changing a catalog cannot enable package or registry writes in the shipped Hub;
+distribution capabilities are compiled into its backend. Metadata/catalog changes invalidate plans.</p>
+<p>The catalog is a JSON document with schema <code>gbros.introhub.catalog/1</code>. It holds data only: module
+definitions, shared prerequisites, sources, scoped registries, define rules and links. It never
+contains scripts, commands or callbacks.</p>
+<p>The built-in catalog is <code>Editor/Resources/GbIntroHubCatalog.json</code>. A local override is a complete
+catalog file selected in the About tab or passed as <code>catalogPath</code> in a command request; it replaces
+the built-in catalog and is validated in the same way. Relative local paths inside a catalog resolve
+against the catalog file's folder.</p>
+<h2 id="document">Document</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema</code></td>
+<td><code>gbros.introhub.catalog/1</code></td>
+</tr>
+<tr>
+<td><code>id</code>, <code>revision</code>, <code>displayName</code></td>
+<td>Catalog identity; <code>revision</code> is an integer of 1 or more</td>
+</tr>
+<tr>
+<td><code>unity</code></td>
+<td>Minimum Editor version, such as <code>6000.7</code></td>
+</tr>
+<tr>
+<td><code>about.links</code></td>
+<td>About tab links: <code>id</code>, <code>label</code>, <code>url</code> (an https URL or <code>null</code> for Not Configured)</td>
+</tr>
+<tr>
+<td><code>registries</code></td>
+<td>Scoped registries: <code>id</code>, <code>name</code>, <code>url</code></td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td>Gbros modules shown in the list</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>Shared prerequisites referenced by id from modules</td>
+</tr>
+<tr>
+<td><code>defines.symbols</code>, <code>defines.profiles</code></td>
+<td>Define symbol ownership and profiles</td>
+</tr>
+</tbody>
+</table>
+<p>Every field name is checked: an unknown or misspelled field rejects the catalog with its JSON path.</p>
+<h2 id="modules">Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>displayName</code>, <code>summary</code>, <code>description</code></td>
+<td>Identity and text shown in the window</td>
+</tr>
+<tr>
+<td><code>package</code>, <code>version</code>, <code>unity</code></td>
+<td>Unity package name, version and optional minimum Editor version</td>
+</tr>
+<tr>
+<td><code>distribution</code></td>
+<td><code>source</code> (installable), <code>unconfigured</code> (no installable source yet) or <code>planned</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Required when <code>distribution</code> is <code>source</code>, otherwise <code>null</code></td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td>Short capability descriptions</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td><code>{ &quot;ref&quot;, &quot;reason&quot; }</code> to modules, <code>unity</code>, <code>builtin</code> or <code>external</code> packages</td>
+</tr>
+<tr>
+<td><code>includes</code></td>
+<td><code>{ &quot;ref&quot;, &quot;reason&quot; }</code> to <code>bundled</code> libraries, shown as Included</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td><code>{ &quot;ref&quot;, &quot;reason&quot; }</code> to <code>commercial</code>, <code>external</code> or <code>unity</code> integrations</td>
+</tr>
+<tr>
+<td><code>readiness.defineProfiles</code></td>
+<td>Profiles that make the module Ready when one is active</td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td>Module links, same shape as <code>about.links</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="packages">Packages</h2>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Meaning</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unity</code></td>
+<td>Unity registry package resolved by Package Manager from the module manifest</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>builtin</code></td>
+<td>Built-in <code>com.unity.modules.*</code> package</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>external</code></td>
+<td>Package that needs an explicit source</td>
+<td>required</td>
+</tr>
+<tr>
+<td><code>bundled</code></td>
+<td>Library shipped inside a module; never installed separately</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>commercial</code></td>
+<td>Customer-owned product; detected through <code>detect.symbols</code> or <code>detect.assemblies</code>, never installed</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Each package appears once; modules refer to it by <code>id</code>. A package name may not appear in two records.</p>
+<h2 id="sources">Sources</h2>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Fields</th>
+<th>Installed as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git</code></td>
+<td><code>url</code> (https, ssh or scp form), <code>revision</code> (required), optional <code>path</code></td>
+<td><code>url?path=&lt;path&gt;#&lt;revision&gt;</code></td>
+</tr>
+<tr>
+<td><code>registry</code></td>
+<td>none</td>
+<td><code>name@version</code> from the Unity registry</td>
+</tr>
+<tr>
+<td><code>scopedRegistry</code></td>
+<td><code>registry</code> (registry id), <code>scope</code> (must cover the package name)</td>
+<td><code>name@version</code>, after the scope is added</td>
+</tr>
+<tr>
+<td><code>localTarball</code></td>
+<td><code>path</code> to a <code>.tgz</code></td>
+<td><code>file:../&lt;path from the project folder&gt;</code> inside the project, otherwise <code>file:&lt;absolute path&gt;</code></td>
+</tr>
+<tr>
+<td><code>localFolder</code></td>
+<td><code>path</code> to a package folder</td>
+<td><code>file:../&lt;path from the project folder&gt;</code> inside the project, otherwise <code>file:&lt;absolute path&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Package Manager reads <code>file:</code> references relative to the <code>Packages</code> folder, so archives kept inside the
+project stay portable when the project moves or is shared.</p>
+<p>URLs must not contain user names, passwords or tokens. One source is used per package; Intro Hub
+never falls back to another source. To use OpenUPM instead of Git, provide a catalog whose package
+record names the <code>scopedRegistry</code> source.</p>
+<h2 id="define-rules">Define rules</h2>
+<p><code>defines.symbols</code> entries have <code>name</code>, <code>owner</code> (<code>gbros</code> or <code>vendor</code>), optional exclusive <code>group</code>,
+<code>description</code> and <code>requires</code> prerequisites, each one of <code>{ &quot;module&quot;: &quot;&lt;id&gt;&quot; }</code>,
+<code>{ &quot;assembly&quot;: &quot;&lt;name&gt;&quot; }</code> or <code>{ &quot;symbol&quot;: &quot;&lt;name&gt;&quot; }</code>. Vendor symbols declare no prerequisites.</p>
+<p><code>defines.profiles</code> entries have <code>id</code>, <code>displayName</code>, <code>description</code>, optional <code>default</code>, <code>set</code>
+(Gbros symbols to add), <code>requireExternal</code> (vendor symbols that must already be present) and <code>forbid</code>
+(Gbros symbols to remove). A profile may not set two symbols from the same group, and at most one
+profile is the default.</p>
+<h2 id="example">Example</h2>
+<pre><code class="lang-json">{
+  &quot;schema&quot;: &quot;gbros.introhub.catalog/1&quot;,
+  &quot;id&quot;: &quot;internal-test&quot;,
+  &quot;revision&quot;: 1,
+  &quot;displayName&quot;: &quot;Internal Test Catalog&quot;,
+  &quot;unity&quot;: &quot;6000.7&quot;,
+  &quot;registries&quot;: [ { &quot;id&quot;: &quot;openupm&quot;, &quot;name&quot;: &quot;package.openupm.com&quot;, &quot;url&quot;: &quot;https://package.openupm.com&quot; } ],
+  &quot;modules&quot;: [
+    {
+      &quot;id&quot;: &quot;core&quot;, &quot;displayName&quot;: &quot;Gbros Core&quot;, &quot;summary&quot;: &quot;Shared foundations.&quot;,
+      &quot;package&quot;: &quot;com.gbros.core&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;distribution&quot;: &quot;source&quot;,
+      &quot;source&quot;: { &quot;kind&quot;: &quot;localTarball&quot;, &quot;path&quot;: &quot;packages/com.gbros.core-0.1.0.tgz&quot; },
+      &quot;requires&quot;: [ { &quot;ref&quot;: &quot;unitask&quot;, &quot;reason&quot;: &quot;Asynchronous command contracts.&quot; } ]
+    }
+  ],
+  &quot;packages&quot;: [
+    {
+      &quot;id&quot;: &quot;unitask&quot;, &quot;kind&quot;: &quot;external&quot;, &quot;displayName&quot;: &quot;UniTask&quot;, &quot;package&quot;: &quot;com.cysharp.unitask&quot;,
+      &quot;version&quot;: &quot;2.5.11&quot;, &quot;source&quot;: { &quot;kind&quot;: &quot;scopedRegistry&quot;, &quot;registry&quot;: &quot;openupm&quot;, &quot;scope&quot;: &quot;com.cysharp.unitask&quot; }
+    }
+  ]
+}
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

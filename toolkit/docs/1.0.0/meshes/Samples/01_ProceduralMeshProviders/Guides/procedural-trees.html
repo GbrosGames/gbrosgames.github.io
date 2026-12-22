@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Procedural trees | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Procedural trees | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="procedural-trees">Procedural trees</h1>
+
+<p>Open <strong>Procedural Trees</strong> and choose <strong>Tree Broadleaf</strong>, <strong>Tree Conifer</strong>, <strong>Tree Stylized Pine</strong> or <strong>Tree Bush</strong>. All use one Tree Mesh Provider and a Mesh Renderer with two materials: wood in slot 0 and leaves in slot 1. Meshes are generated at startup and remain transient.</p>
+<p><strong>Tree Foliage Wind</strong> renders the Broadleaf tree through Foliage Component. Its two Render Parts select wood region 0 and leaf region 1 from the same tree settings. Both use the Foliage shader with the painted source textures; wood has a small Wind Influence and leaves a stronger one. Choose <strong>Inspect Tree and Foliage</strong> to edit each part's material, wind influence or source pipeline, or <strong>Inspect Wind</strong> to control ambient wind strength, direction and speed. Setting Wind Influence to zero freezes that part. The example creates one tree instance and keeps all generated meshes in memory.</p>
+<p><strong>Tree Bush</strong> uses a short, spreading hierarchy. <strong>Tree Stylized Pine</strong> uses tapered evergreen limbs and painted cutout needle cards with brighter, softer shading. Its silhouette and lighting are authored through the same value providers and material settings as Broadleaf.</p>
+<p>Choose <strong>Inspect Settings</strong>, edit a value provider and use <strong>Regenerate</strong>. Height, Radius and Radius Profile control the trunk. Each Branch Levels entry controls one generation of child branches: Children, Length, Radius Ratio, Start, Angle and Curvature. Leaf Count and Leaf Size control the terminal leaf cards. Leaf Angle Range controls their angle relative to their parent branch; equal endpoints give a fixed angle. Evergreen tapers the length of trunk branches toward the treetop. Leaf Normal Blend rounds the lighting without changing geometry.</p>
+<p>Sections controls terminal branch detail; parents retain the structural sections needed for continuous fork attachments. Radial Segments changes the tube resolution. Leaf Stride removes a stable subset of cards, so retained leaf pivots remain in place when detail changes.</p>
+<p>Roots are part of the wood geometry and material slot 0, including when selected for Foliage. Count zero disables them. Length Range and Radius Ratio Range vary their spread and thickness; Attachment Height sets where they emerge inside the trunk base. Depth lowers their nominal tips below the local base plane. Vertical Scale flattens the cross section, and Radius Profile shapes the taper. Growth uses the same Noise and directional controls as branches. These roots follow a local ground plane; they do not sample terrain. Root tubes overlap the trunk to hide their attachment inside its base; a single generated Mesh does not imply welded solid topology. Adding roots does not move existing branches or leaf cards.</p>
+<p>Trunk Growth and each branch level's Growth settings deform the skeleton before wood and leaves are emitted. Gnarliness controls angular variation using the existing Core Noise algorithms and value-provider settings. Thin sections bend more strongly. Twist rotates around the growing axis. Direction and Strength steer growth toward a direction, or toward its opposite when Strength is negative; thinner sections respond more strongly. Curvature remains an independent smooth bend, and Taper controls how much branch radius decreases toward its tip. The same deformed section frames anchor child branches and leaf cards, including when detail changes. The controls and radius-dependent growth follow the approach demonstrated by <a href="https://github.com/dgreenheck/ez-tree/blob/main/src/lib/tree.js">EZ Tree</a>, adapted to the project's native jobs and Noise providers.</p>
+<p>The provider has no materials or surface layers. Wood triangles carry region 0, leaves region 1. For independent parts, use a Mesh Pipeline Provider with Select Mesh Region: select 0 for wood or 1 for leaves. Selection compacts the geometry to submesh 0 and preserves the local positions and requested channels. Apply surface layers after selection. A source without triangle regions fails explicitly; a region with no matches produces empty geometry.</p>
+<p>Use the wood and leaf material colors to change their appearance. Tree Mesh Provider emits neutral wood RGB and preserves RGB from Leaf Source; it has no tint settings. The existing Region attribute identifies wood as 0 and leaves as 1. Select those regions in separate pipelines to assign independent materials or apply generic modifiers. For procedural vertex coloring, add Vertex Paint after selection and set Channels to RGB to preserve wind alpha. Standard URP Lit ignores vertex RGB; a compatible shader, including the Foliage shader, can read it. Wind Profile supplies wood alpha and Leaf Wind supplies leaf alpha, independently of material color and leaf-source alpha. Wind masks require a compatible shader; ordinary Lit materials do not animate them.</p>
+<p><strong>Preserve Source</strong> keeps ordinary texture UV0 for standard materials. <strong>Texture Atlas And Billboard</strong> prepares the existing Foliage channel contract: UV0 holds bend data, UV1 texture coordinates, UV2 leaf pivots and color alpha wind strength. Leaf Wind changes leaf strength independently of the wood Wind Profile. Use two selected pipelines as separate Foliage render parts to assign distinct materials and wind influences. Each pipeline currently generates its own tree; sharing the same seed and settings keeps them aligned, but does not share generation work. Leaf Source must have one submesh; merge a source's slots in its pipeline first if necessary.</p>
+<p>Tree Wood, Tree Foliage and Tree Crown remain available as independent providers. Tree Mesh Provider adds a connected branch hierarchy; it does not replace those workflows. Branch tubes overlap at forks and are not a welded solid suitable for closed-solid boolean operations.</p>
+<p>Dark or grey leaf patches in a Lit material can come from card lighting and shadows. Leaf Normal Blend changes canopy normals. The leaf material's Emission Color adds a texture-colored lighting floor, and Receive Shadows controls self-shadowing. Alpha Cutoff changes the cutout boundary, not the lighting of opaque leaves. Foliage render parts also expose Shading Mode, Ambient Boost and Translucency Strength. The conifer preset uses stronger rounded normals and a modest lighting floor; the stylized pine retains more local card lighting and contrast.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

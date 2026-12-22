@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PolygonGeometryUtility | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PolygonGeometryUtility | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Core.PolygonGeometryUtility">
+
+
+
+  <h1 id="Gbros_Core_PolygonGeometryUtility" data-uid="Gbros.Core.PolygonGeometryUtility" class="text-break">
+Class PolygonGeometryUtility  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Core.html">Core</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class PolygonGeometryUtility</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PolygonGeometryUtility</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_CopyFromWorkspace_" data-uid="Gbros.Core.PolygonGeometryUtility.CopyFromWorkspace*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_CopyFromWorkspace_Gbros_Core_PolygonWorkspace_Unity_Collections_Allocator_" data-uid="Gbros.Core.PolygonGeometryUtility.CopyFromWorkspace(Gbros.Core.PolygonWorkspace,Unity.Collections.Allocator)">
+  CopyFromWorkspace(PolygonWorkspace, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PolygonGeometryData CopyFromWorkspace(PolygonWorkspace workspace, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>workspace</code> <a class="xref" href="Gbros.Core.PolygonWorkspace.html">PolygonWorkspace</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_GetAverageHeight_" data-uid="Gbros.Core.PolygonGeometryUtility.GetAverageHeight*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_GetAverageHeight_Gbros_Core_PolygonGeometryData__System_Single_" data-uid="Gbros.Core.PolygonGeometryUtility.GetAverageHeight(Gbros.Core.PolygonGeometryData@,System.Single)">
+  GetAverageHeight(in PolygonGeometryData, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float GetAverageHeight(in PolygonGeometryData data, float fallback)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>fallback</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_IsValid_" data-uid="Gbros.Core.PolygonGeometryUtility.IsValid*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_IsValid_Gbros_Core_PolygonGeometryData__" data-uid="Gbros.Core.PolygonGeometryUtility.IsValid(Gbros.Core.PolygonGeometryData@)">
+  IsValid(in PolygonGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsValid(in PolygonGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_ScheduleCopyWithBuildSettings_" data-uid="Gbros.Core.PolygonGeometryUtility.ScheduleCopyWithBuildSettings*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_ScheduleCopyWithBuildSettings_Gbros_Core_GeometryResult_Gbros_Core_PolygonGeometryData__Gbros_Core_PolygonBuildSettings__Unity_Collections_Allocator_" data-uid="Gbros.Core.PolygonGeometryUtility.ScheduleCopyWithBuildSettings(Gbros.Core.GeometryResult{Gbros.Core.PolygonGeometryData},Gbros.Core.PolygonBuildSettings@,Unity.Collections.Allocator)">
+  ScheduleCopyWithBuildSettings(GeometryResult&lt;PolygonGeometryData&gt;, in PolygonBuildSettings, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static GeometryResult&lt;PolygonGeometryData&gt; ScheduleCopyWithBuildSettings(GeometryResult&lt;PolygonGeometryData&gt; source, in PolygonBuildSettings settings, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="Gbros.Core.PolygonBuildSettings.html">PolygonBuildSettings</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_TryAppendWorkspace_" data-uid="Gbros.Core.PolygonGeometryUtility.TryAppendWorkspace*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_TryAppendWorkspace_Gbros_Core_PolygonGeometryData__Gbros_Core_PolygonWorkspace_" data-uid="Gbros.Core.PolygonGeometryUtility.TryAppendWorkspace(Gbros.Core.PolygonGeometryData@,Gbros.Core.PolygonWorkspace)">
+  TryAppendWorkspace(in PolygonGeometryData, PolygonWorkspace)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryAppendWorkspace(in PolygonGeometryData data, PolygonWorkspace workspace)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>workspace</code> <a class="xref" href="Gbros.Core.PolygonWorkspace.html">PolygonWorkspace</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_TryCreateResolvedGeometry_" data-uid="Gbros.Core.PolygonGeometryUtility.TryCreateResolvedGeometry*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_TryCreateResolvedGeometry_Gbros_Core_PolygonGeometryData__Unity_Collections_Allocator_Gbros_Core_PolygonGeometryData__" data-uid="Gbros.Core.PolygonGeometryUtility.TryCreateResolvedGeometry(Gbros.Core.PolygonGeometryData@,Unity.Collections.Allocator,Gbros.Core.PolygonGeometryData@)">
+  TryCreateResolvedGeometry(in PolygonGeometryData, Allocator, out PolygonGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryCreateResolvedGeometry(in PolygonGeometryData source, Allocator allocator, out PolygonGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_TryFillWorkspace_" data-uid="Gbros.Core.PolygonGeometryUtility.TryFillWorkspace*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_TryFillWorkspace_Gbros_Core_PolygonGeometryData__Gbros_Core_PolygonWorkspace_" data-uid="Gbros.Core.PolygonGeometryUtility.TryFillWorkspace(Gbros.Core.PolygonGeometryData@,Gbros.Core.PolygonWorkspace)">
+  TryFillWorkspace(in PolygonGeometryData, PolygonWorkspace)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryFillWorkspace(in PolygonGeometryData data, PolygonWorkspace workspace)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>workspace</code> <a class="xref" href="Gbros.Core.PolygonWorkspace.html">PolygonWorkspace</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_PolygonGeometryUtility_TryResolveContours_" data-uid="Gbros.Core.PolygonGeometryUtility.TryResolveContours*"></a>
+
+  <h3 id="Gbros_Core_PolygonGeometryUtility_TryResolveContours_Gbros_Core_PolygonGeometryData__Gbros_Core_PolygonResolveResult__" data-uid="Gbros.Core.PolygonGeometryUtility.TryResolveContours(Gbros.Core.PolygonGeometryData@,Gbros.Core.PolygonResolveResult@)">
+  TryResolveContours(in PolygonGeometryData, out PolygonResolveResult)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryResolveContours(in PolygonGeometryData data, out PolygonResolveResult result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Core.PolygonGeometryData.html">PolygonGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.PolygonResolveResult.html">PolygonResolveResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

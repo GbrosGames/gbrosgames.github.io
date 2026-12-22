@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Authoring and shader integration | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Authoring and shader integration | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.surfacelayers.manual.surface-layers">
+<h1 id="authoring-and-shader-integration">Authoring and shader integration</h1>
+
+<p>Producers that supply <code>SurfaceLayerSelectionContext</code> can resolve logical layer names through
+<code>SurfaceLayerByNameValueProvider</code>. Selection uses slot names rather than material asset
+filenames. The metaball producer supplies this context automatically. Other producers must integrate
+the same <code>IValueProvider&lt;SurfaceLayerSelectionContext, int&gt;</code> key before offering name selection.
+The key carries the consumer's palette, source transform and element data through ordinary provider compositions.
+For alternatives and expected absence, use the shared <a class="xref" href="../../core/manual/providers.html">provider composition contract</a>.</p>
+<p><code>SurfaceLayerIndexValueProvider</code> selects a positional index with the Surface Layer picker.
+The picker is available within composed providers, including both inputs of <code>FallbackValueProvider</code>.
+It follows the consuming generator's palette. An out-of-range index fails resolution when a palette
+is available; without layered materials, nonnegative indices remain valid. A plain integer Flat
+provider always uses the normal numeric field. Use name selection when a prefab must retain its
+logical layer across differently ordered palettes.</p>
+<p>Surface Layers separates material transitions from mesh shading. Faceted, smooth, and bevel-weighted modes control geometry normals; they do not repair a material boundary that assigns one material to an entire triangle. Surface Layers carries continuous per-vertex weights and, when required, partitions geometry at the exact transition.</p>
+<h2 id="layers">Layers</h2>
+<p>One Surface Layer is one Unity Material containing Base, optional Top and Bottom, PBR maps and directional transitions. A Surface Layers Set is a <code>.mat</code> containing ordered layer references, shared Rendering settings and Surface Boundary settings, including Rim. Owned layer materials appear beneath the set when expanded in the Project window. Layers may also reference external <code>.mat</code> files or materials owned by another set; editing a shared layer updates its consumers.</p>
+<p>Create <code>Assets &gt; Create &gt; Gbros &gt; Surface Layers Set Material</code>. The <code>+</code> button creates and appends a material inside the set without a file dialog. Drag existing materials into Layers to share them. Material fields remain visible when cards are collapsed. The embedded configuration object is hidden in the Project hierarchy.</p>
+<p>The <code>⋮</code> menu beside Layers contains two conversion actions:</p>
+<ul>
+<li><code>Make Referenced Materials Local</code> copies shared materials into this set and switches its layers to those copies. For example, a layer using an external <code>Stone.mat</code> gets its own embedded copy, so editing the copy does not affect the original. Local overrides and Material Variant inheritance are preserved.</li>
+<li><code>Convert Inline Layers to Materials</code> creates embedded materials for layers that store their settings directly without a source material. Layers already using materials stay unchanged. Advanced providers and Normalized directional definitions remain inline.</li>
+</ul>
+<p>An action is disabled when there is nothing it can convert or copy. Hover over the disabled action to see the reason. Availability is checked each time the menu opens.</p>
+<p>Assign the set once to Surface Material in the producer. Its inline list is hidden while the set is active; layer indices retain the authored order. Source Provider exposes advanced provider composition. A complete set cannot be assigned as an individual layer.</p>
+<p>Local Overrides address a Layer Index and expose independent provider-backed values. Enable only the values that differ on this object. Reset Layer Overrides or Reset All Overrides restores inheritance. Shared source boundaries are copied before local editing, so overrides do not modify the material or other consumers.</p>
+<p>Export Set To Material saves the complete configuration in a new <code>.mat</code>, converts representable inline layers into owned materials, retains existing shared references, and assigns the set in one Undo operation. Existing files are rejected. A set preserves Normalized transitions because it is compiled through the renderer binder. The standalone Unity material preview displays the first layer; the generated geometry supplies layer indices and weights for the complete set.</p>
+<p>Material Variants inherit the complete set from their parent. Override Set deliberately creates a complete independent copy, and Revert Set restores inheritance without invalidating existing component bindings. These operations support Undo. Repainting the Inspector does not create set overrides. Runtime reads serialized set dependencies without <code>AssetDatabase</code> or <code>Material.parent</code>. Editing or importing a parent set queues realtime preview for consumers.</p>
+<p>Single-layer authoring remains available: each <code>SurfaceLayerSlot</code> resolves a <code>SurfaceLayerDefinition</code> through an <code>IValueProvider&lt;Transform, SurfaceLayerDefinition&gt;</code>. Choose Inline, Material, or Advanced Provider in the layer card. Providers are evaluated during setup and are never called from Burst jobs or shaders.</p>
+<p>Create <code>Assets &gt; Create &gt; Gbros &gt; Surface Layer Material</code> and author Base, Top, and Bottom once in its Inspector. Choose Material authoring and assign the asset to Layer Material on any layer. Material Variants supply their effective inherited properties. The provider reads the source without changing it and compiles the existing generated palette; the source material remains a reusable authoring asset. Ordinary shaders, generated palette materials and complete sets report a source error.</p>
+<p>Drag materials into the layers list to append slots in order. Dropping a material onto Source Material replaces the source of that slot and preserves its index. Open Material selects the source for editing. Local Overrides starts collapsed: enable only the values that should differ on this object. Every enabled value has its own provider. Zero, false, and an empty texture are valid overrides. Reset disables an individual override; Reset All Overrides restores inheritance throughout the slot.</p>
+<p>Export To Material captures a constant inline definition in a new <code>.mat</code>, assigns it as the source, and supports Undo. Existing asset paths are rejected. Direct materials support Local and World directional transition spaces; an inline definition using Normalized must retain its renderer binder and cannot be exported without an explicit change. Local overrides on a bound generated layer can still use Normalized.</p>
+<p>When assigning a material to an individual slot, the producer retains its rendering settings, global layer boundaries, Rim, and layer indices. That single-layer source material's Projection, Coordinate Space, and Triplanar Sharpness affect its standalone preview; they do not replace the producer's rendering settings. Assigning a complete set instead supplies these shared settings from the set. Source edits and imported material changes queue realtime preview through editor dependency events, including parent changes inherited by a variant.</p>
+<p>A definition contains a required Base PBR surface and optional Top and Bottom PBR surfaces. Every surface owns albedo and tint, normal map and strength, packed PBR mask, neutral values for missing maps, UV tiling, offset, rotation, and optional stochastic sampling. The packed mask convention is:</p>
+<ul>
+<li>red — metallic;</li>
+<li>green — ambient occlusion;</li>
+<li>blue — height;</li>
+<li>alpha — smoothness.</li>
+</ul>
+<p>Missing maps use their configured scalar or color fallback. A missing albedo map is white before tint, a missing normal is neutral, and a missing PBR mask uses the definition values.</p>
+<p>Top selects upward-facing regions and Bottom selects downward-facing regions. Each optional surface defines a maximum orientation angle and a directional boundary. That boundary uses the same profile, width, strength, alignment, noise, height, offset, and coordinate-space semantics as an ordinary boundary between logical layers. Directional edge noise changes only material selection in the shader; it never deforms the mesh or edits <code>UV0</code>. Disabled Top or Bottom surfaces reuse Base and consume no texture-array slice.</p>
+<h2 id="rendering">Rendering</h2>
+<p>Surface Layers uses one layered PBR rendering path. It resolves each layer definition, stores normalized local palette fallback weights in mesh <code>UV3</code>, and samples the shared PBR texture arrays in the Surface Layers shader. Per-channel height-blend strengths use <code>UV4</code> / <code>TEXCOORD4</code>, so each contributing boundary keeps its own Height policy and Rim remains an independent PBR contribution. Extruded surfaces with up to four global layers additionally store candidate layer IDs in <code>UV5</code> and boundary indices plus signed edge distances in <code>UV6</code>. The URP shader evaluates this compact field per fragment, so boundary width and noise do not change mesh positions, <code>UV0</code>, or vertex count.</p>
+<p>Choose <code>UV0</code> for authored texture coordinates or <code>Triplanar</code> for projection without seams. Projection can operate in local or world space. Use <code>Top2</code> for the lowest sampling cost or <code>All4</code> for four-way desktop transitions.</p>
+<p>For an existing static mesh, create <code>Assets &gt; Create &gt; Gbros &gt; Surface Layer Material</code> and assign the resulting material directly to its <code>MeshRenderer</code>. The material Inspector authors Base, optional Top and Bottom, projection, PBR maps, edge noise, and height without texture arrays or an additional component. Local and World transition spaces are self-contained in a material. Use <code>SurfaceLayerRendererComponent</code> only when a provider must resolve at runtime, settings change dynamically, or Normalized transition space requires per-renderer bounds. The component restores the renderer's previous materials and property blocks when disabled.</p>
+<p>The authored layer count is not limited to four. Layered Surface maps up to two or four local channels to global texture-array slices, then deterministically partitions triangles spanning additional layers into palette batches. Its physical upper bound is the platform's texture-array slice and memory limit.</p>
+<h2 id="surface-boundary">Surface Boundary</h2>
+<p>Transition profiles include <code>Sharp</code>, <code>Linear</code>, <code>SmoothStep</code>, <code>SmootherStep</code>, and <code>Power</code>. Every producer uses the same Width, Strength, Inside/Centered/Outside alignment, boundary offset, outside bleed, World/Local/Normalized space, profile, and Power semantics. Noise perturbs the boundary deterministically, Height uses the blue PBR channel to bias only the channels that enable it, and Rim introduces a complete PBR layer around a boundary. Rim is a material layer, not a geometric bevel.</p>
+<p>Metaball, Extrude, <code>GenerateMesh</code>, <code>SplineWallComponent</code>, Texture Painter, Spline Texture Painter, spline masks, and spline decals all compile into the same native transition evaluator and accumulator contract. Components expose a default transition; individual mesh edges, texture zones, and paint sources can opt into a complete override. <code>Base</code>, <code>WeightBlend</code>, and <code>Override</code> composition modes share deterministic priority and normalization rules.</p>
+<p>Painters accept any authored zone count. Their final normalized layer map includes static zones, runtime paint sources, composition priority, Height, and Rim. Texture Painter can select its base, zones, and Standalone sources from one complete set material. It compiles only the selected layers and Rim dependencies; mask and point selections retain the material's authored indices. See <a class="xref" href="../../textures/manual/texture-painting.html">Texture painting</a> for setup. <code>TextureMaskPointsProvider</code> samples that completed map, so point filtering and rendered coverage cannot diverge. <code>Mobile</code>, <code>Balanced</code>, and <code>High</code> quality presets bound local sampling and automatically generated mask resolution; <code>Custom</code> exposes those budgets directly.</p>
+<h2 id="urp-and-shader-graph">URP and Shader Graph</h2>
+<p><code>Gbros/Surface Layers/URP Lit</code> supports both direct Base/Top/Bottom materials and generated palette materials. Direct materials sample ordinary Texture2D properties; generated materials sample compact Texture2DArray palettes. Both paths share the same projection, directional boundary, profile, noise, and height functions. <code>Surface Layers.shadersubgraph</code> exposes the generated PBR and directional sampling through Shader Graph, including the <code>Height Strengths</code> Vector4 input. <code>SurfaceLayers.hlsl</code> is the authoritative transition and palette include used by Surface Layers and Texture Painter.</p>
+<p>The UV0/Triplanar, Local/World, Top2/All4, and stochastic paths are local shader variants so unused combinations can be stripped from a build. Surface Layers currently targets URP.</p>
+<h2 id="texture-arrays-and-lifetime">Texture arrays and lifetime</h2>
+<p>Textures with compatible format, resolution, and mip layout are copied directly on the GPU. Incompatible inputs are normalized on the GPU, by default to the largest source resolution or to the explicit override. Runtime normalization never uses source <code>GetPixels</code> or CPU readback.</p>
+<p>Compiled resources are shared by fingerprint and reference-counted. Components retain their handles across repeated execution and dispose them when disabled or destroyed. Code that calls <code>SurfaceLayerCompiler</code> directly owns the returned <code>SurfaceLayerRuntimeHandle</code> and must dispose it.</p>
+<p>Invalid providers, out-of-range layer indices, and unsupported texture-array input report an actionable error before generation. Collider-only generation bypasses surface material work.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

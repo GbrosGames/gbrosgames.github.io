@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Example: Scatter Workflow | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Example: Scatter Workflow | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.samples.scatter-workflow">
+<h1 id="scatter-workflow">Scatter Workflow</h1>
+
+<p>The <strong>Scatter Workflow</strong> sample keeps ten provider-driven scatter workflows in one scene,
+<code>Scenes/Scatter.unity</code>. It covers weighted content, spline-following placement, regular and
+Poisson point sources, spacing and count limits, surface attributes, procedural mesh content,
+GPU instancing and point-source composition.</p>
+<h2 id="open">Open</h2>
+<p>Import <strong>Scatter Workflow</strong> from the Gbros Meshes package samples and open
+<code>Scenes/Scatter.unity</code>. Select a demonstration, change its inputs and press <code>Regenerate</code>.
+Every demonstration has an <code>Open Documentation</code> action that opens the local
+<code>Guides/scatter-workflow.md</code> file.</p>
+<h2 id="demonstrations-and-guide-actions">Demonstrations and guide actions</h2>
+<table>
+<thead>
+<tr>
+<th>Demonstration</th>
+<th>What it shows</th>
+<th>Guide actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start with points</td>
+<td>One rule collection mixes prefab and mesh content.</td>
+<td><strong>Inspect scatter</strong> → <code>Prefab and mesh from one rule collection</code></td>
+</tr>
+<tr>
+<td>Let weights choose</td>
+<td>Equal weights and an amber rule weighted five to one use matching candidates and a seed.</td>
+<td><strong>Inspect equal weights</strong> → <code>Equal weights 1 to 1</code>; <strong>Inspect weighted palette</strong> → <code>Amber favored 1 to 5</code></td>
+</tr>
+<tr>
+<td>Draw the route</td>
+<td>Spline points control marker spacing and orientation.</td>
+<td><strong>Inspect scatter</strong> → <code>Route markers</code>; <strong>Edit route</strong> → <code>Edit this route</code></td>
+</tr>
+<tr>
+<td>Break the grid</td>
+<td>A regular lattice is compared with Poisson spacing.</td>
+<td><strong>Inspect regular grid</strong> → <code>Regular lattice</code>; <strong>Inspect Poisson spacing</strong> → <code>Poisson spacing</code></td>
+</tr>
+<tr>
+<td>Give each object room</td>
+<td>Minimum spacing and a 24-object maximum reduce a dense candidate set.</td>
+<td><strong>Inspect dense candidates</strong> → <code>Dense candidates</code>; <strong>Inspect limited scatter</strong> → <code>Minimum spacing and a 24 object cap</code></td>
+</tr>
+<tr>
+<td>Two habitats, one surface</td>
+<td>Two content rules read different layers of one generated surface.</td>
+<td><strong>Inspect scatter</strong> → <code>Surface driven inhabitants</code>; <strong>Inspect terrain</strong> → <code>One surface with two habitats</code></td>
+</tr>
+<tr>
+<td>Leave a clearing</td>
+<td>Surface <code>customData</code> excludes decoration from a painted area.</td>
+<td><strong>Inspect scatter</strong> → <code>Surface driven inhabitants</code>; <strong>Inspect terrain</strong> → <code>One surface with two habitats</code></td>
+</tr>
+<tr>
+<td>Grow a mesh library</td>
+<td>Procedural rock and crystal providers supply meshes per rule.</td>
+<td><strong>Inspect scatter</strong> → <code>Rock and crystal mesh providers</code></td>
+</tr>
+<tr>
+<td>Four thousand, one field</td>
+<td>GPU output renders 4096 shared mesh instances.</td>
+<td><strong>Inspect scatter</strong> → <code>4096 mesh instances</code></td>
+</tr>
+<tr>
+<td>Build points from points</td>
+<td>Two rings and a grid are united before a take limit is applied.</td>
+<td><strong>Inspect scatter</strong> → <code>Union of two rings and a grid</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each demonstration also has the <code>Open Documentation</code> action. It targets this local Markdown
+guide so the workflow remains available from the imported sample.</p>
+<h2 id="scatter-rules">Scatter rules</h2>
+<p><code>ScatterComponent</code> resolves a point source and a collection of <code>ScatterRule</code> values before
+creating GameObject or GPU output. Weights choose among eligible rules as relative
+probabilities, not exact quotas. Minimum distance is measured between placement positions,
+and a maximum count accepts candidates in source order. Keep the point source, rule order and
+random seed stable when comparing two regenerations.</p>
+<p><code>PrefabScatterContent</code> preserves prefab behaviour in GameObject output. <code>MeshScatterContent</code>
+resolves a shared mesh for its rule. GPU output renders shared meshes and instancing-enabled
+materials without creating one GameObject per placement, so it does not provide prefab scripts
+or mesh colliders.</p>
+<h2 id="surface-attributes">Surface attributes</h2>
+<p><code>MetaballSurfacePointsProvider</code> can supply <code>surface.layer.N</code>, <code>customData</code> and <code>slope</code> for a
+surface point. An <code>AttributeRange</code> filters or weights a rule from the accepted attribute value;
+an exclusion rule rejects a matching point before content selection. <strong>Two habitats, one
+surface</strong> uses two layer attributes on one surface, while <strong>Leave a clearing</strong> uses <code>customData</code>
+to reject decoration in the clearing.</p>
+<h2 id="draw-the-route">Draw the route</h2>
+<p>Use <code>Edit route</code> to select the <code>Edit this route</code> spline and drag a knot. The change listener regenerates
+the markers, and the point provider's spacing and <code>AlignToSpline</code> settings control their
+positions and orientation. Use <code>Inspect scatter</code> to edit the point, rule and output providers.</p>
+<p>The <code>Draw the Route</code> timeline is eight seconds long. Press <code>Play sequence</code> to animate a route knot
+through its orbit; the spline point source changes with the knot and the marker procession
+regenerates during playback. <code>Restart sequence</code> returns playback to its beginning and runs it again.
+<code>Stop and restore</code> stops the timeline, restores the captured authored knot and regenerates the
+markers from that restored route.</p>
+<h2 id="repeatable-output">Repeatable output</h2>
+<p>Press <code>Regenerate</code> after changing an input. With the same seed and inputs, the arrangement and
+output counts are reproducible. The GPU field reports <code>InstanceCount</code> and <code>DrawCallCount</code> so
+you can compare the scale of instanced output after changing its grid step.</p>
+<h2 id="verification">Verification</h2>
+<p>Visit all ten demonstrations in <code>Scenes/Scatter.unity</code>. Use every listed <code>Inspect scatter</code>,
+<code>Inspect terrain</code> and <code>Edit route</code> action, press <code>Regenerate</code> after changing a setting, and
+open the guide with <code>Open Documentation</code>. Move an authored surface source and a route knot and
+confirm the matching output updates. Run the route timeline, then use <code>Stop and restore</code> and
+confirm that the authored route and generated markers return to their starting state.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

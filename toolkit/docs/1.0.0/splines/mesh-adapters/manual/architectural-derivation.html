@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Architectural derivation | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Architectural derivation | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.mesh-adapters.manual.architectural-derivation">
+<h1 id="architectural-derivation">Architectural derivation</h1>
+
+<p>The adapter can derive architectural geometry from spline footprints and pass
+that geometry into the Meshes pipeline. The main building blocks are
+<code>SplineStraightSkeletonComponent</code>, <code>MetaballPolygonSourceComponent</code> and the
+mesh-operation components supplied by the Meshes dependency.</p>
+<h2 id="straight-skeleton-roofs">Straight-skeleton roofs</h2>
+<p><code>SplineStraightSkeletonComponent</code> reads a closed footprint and always writes
+derived roof splines to its required <code>TargetContainer</code>. Optional <code>RidgeContainer</code>
+and <code>BaseContainer</code> targets receive additional ridge, eave or perimeter data.
+With <code>generateMesh</code> enabled, the separate <code>Output.TargetMeshFilter</code> receives
+the derived roof mesh; when it is disabled, the component produces the same
+spline outputs without a roof mesh.
+<code>precision</code> controls footprint sampling, <code>simplifyAngle</code> reduces near-collinear
+changes, <code>heightScale</code> controls roof height, and <code>verticalOffset</code> moves the
+result.</p>
+<p>Use a linear or otherwise explicit tangent mode when a derived line should remain
+predictable. The component expects valid polygon input. Empty, open or
+degenerate footprints can produce no roof or incomplete derived paths.</p>
+<p>The <a class="xref" href="../../AdapterSamples/04_StraightSkeletonRoofs/Guides/straight-skeleton-roofs.html">Straight Skeleton Roofs</a>
+sample compares a single footprint, a footprint with a courtyard and a compound
+footprint. Perimeter markers are a separate scatter consumer of the generated
+boundary.</p>
+<h2 id="polygon-volumes">Polygon volumes</h2>
+<p><code>MetaballPolygonSourceComponent</code> adapts a spline footprint to the Meshes
+metaball field. It preserves polygon operations, holes and configured height
+providers before <code>MetaballMeshComponent</code> compiles the field. Cell size controls
+three-dimensional sampling work and output resolution; reducing it increases
+cost across the volume rather than only along the boundary.</p>
+<p>Keep the polygon source and field object under the same authoring workflow, then
+place generated volume output under <code>Generated</code>. The <a class="xref" href="../../AdapterSamples/06_PolygonVolumes/Guides/polygon-volumes.html">Polygon
+Volumes</a> sample compares a
+solid footprint, a courtyard subtraction and a finer cell size.</p>
+<h2 id="mesh-operation-chains">Mesh operation chains</h2>
+<p>The <a class="xref" href="../../AdapterSamples/05_MeshOperations/Guides/spline-mesh-operations.html">Spline Mesh Operations</a>
+sample combines generated surfaces, spline walls, mesh booleans, openings and a
+roof shell. Give each stage its own generated output and set explicit execution
+order when a later component reads the previous mesh. Keep cutters and authored
+footprints outside generated branches.</p>
+<p>Mesh boolean method and platform behavior belong to the Meshes package. Follow
+the Meshes boolean manual for solid-input requirements and runtime support when
+the chain uses <code>MeshBooleanComponent</code>.</p>
+<h2 id="troubleshooting-derived-geometry">Troubleshooting derived geometry</h2>
+<ul>
+<li>A missing ridge or roof usually means the footprint is open, self-intersecting,
+too small for the selected precision or unresolved by its provider.</li>
+<li>A missing courtyard means the inner contour did not survive polygon
+classification; check closed state, winding and operation order.</li>
+<li>A volume that is too coarse needs a smaller cell size, but compare generation
+work and triangle count together.</li>
+<li>A boolean opening that disappears needs independent, valid cutter geometry and
+an execution order after the source mesh exists.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Metaball Mesh | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Metaball Mesh | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.manual.metaballs">
+<h1 id="metaball-mesh">Metaball Mesh</h1>
+
+<p><code>MetaballMeshComponent</code> builds an implicit surface from ordered scene sources. Authors place,
+transform, combine, enable, and disable ordinary GameObjects while the component compiles their
+provider-driven configuration into flat native data for the Burst meshing pipeline.</p>
+<p>The same component supports deterministic runtime sculpt stamps, chunked incremental rebuilds,
+surface layers, render and collider meshes, Scene View placement, and executable change detection.</p>
+<h2 id="authoring-model">Authoring model</h2>
+<h3 id="selecting-surface-layers">Selecting surface layers</h3>
+<p>New sources use <code>SurfaceLayerIndexValueProvider</code> for Layer. Its Surface Layer input exposes a
+preview, settings button and layer list. A plain <code>FlatValueProvider</code> remains a numeric input.
+Surface Layer selectors also work inside Source and Fallback, using the consuming generator's set.
+Dynamic index providers retain their configuration and are not executed by the Inspector to guess
+the current index. An index outside an available set is unavailable and can activate an explicit
+fallback. Generation without a layered material accepts nonnegative indices.</p>
+<p>Use <code>SurfaceLayerByNameValueProvider</code> with a logical slot name such as Grass to reuse a source
+prefab across generators whose sets use different layer orders. The current consumer supplies its
+resolved set during generation, including point and spline element contexts. Names match in full
+without case sensitivity. Missing or duplicate names report an unavailable value.</p>
+<p>An alternative is explicit: configure <code>FallbackValueProvider</code> with Layer By Name Grass as Source
+and Layer By Name Ground or a constant index as Fallback. Without an alternative, an unavailable
+required layer prevents that generation from completing; the source is not silently removed from
+the CSG program. See <a class="xref" href="../../core/manual/providers.html">provider resolution and failure</a>.</p>
+<h3 id="source-objects">Source objects</h3>
+<p>Place <code>MetaballMeshComponent</code> on the output GameObject, then add source GameObjects beneath it. The
+default <code>MetaballSourceComponentsProvider</code> collects source components from that hierarchy. A custom
+<code>IValueProvider&lt;Transform, IEnumerable&lt;MetaballSourceComponent&gt;&gt;</code> can supply another ordered source
+set when the hierarchy is not the desired ownership boundary.</p>
+<p>Each <code>MetaballSourceComponent</code> exposes:</p>
+<ul>
+<li><code>composition.order</code>, <code>composition.included</code>, and <code>composition.solo</code> providers for source-stack ordering and nondestructive selection;</li>
+<li><code>composition.operation</code> for union, intersection, difference, or blend composition;</li>
+<li><code>composition.smoothness</code> for smooth operations;</li>
+<li><code>composition.blend</code> for blend composition;</li>
+<li>a stable serialized identity used by deterministic compilation and chunk fingerprints.</li>
+</ul>
+<p>Sources with lower <code>ExecutionOrder</code> values compile first. Hierarchy order and stable identity provide
+deterministic tie-breaking. Composition is an ordered left fold, so reordering non-associative
+operations can change the result. A subtractive source encountered before the first constructive
+source has no field to subtract from and is ignored.</p>
+<h2 id="source-components">Source components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MetaballPrimitiveSourceComponent</code></td>
+<td>Provider-driven analytic spheres, ellipsoids, capsules, boxes, cylinders, cones, tori, and planes.</td>
+</tr>
+<tr>
+<td><code>MetaballColliderSourceComponent</code></td>
+<td>Live field derived from a <code>SphereCollider</code>, <code>BoxCollider</code>, <code>CapsuleCollider</code>, or <code>MeshCollider</code>.</td>
+</tr>
+<tr>
+<td><code>MetaballMeshSourceComponent</code></td>
+<td>Transformed mesh field supplied by any <code>IMeshProvider</code>; defaults to <code>MeshFilterMeshProvider</code>.</td>
+</tr>
+<tr>
+<td><code>MetaballPointsSourceComponent</code></td>
+<td>Spheres, capsules, or both generated from an <code>IPointsProvider</code>, with per-element providers for shape and surface values.</td>
+</tr>
+<tr>
+<td><code>MetaballFieldRecipeSourceComponent</code></td>
+<td>Advanced CSG, domain modifiers, and value modifiers compiled from a field recipe.</td>
+</tr>
+<tr>
+<td><code>MetaballPolygonSourceComponent</code></td>
+<td>Optional <code>Gbros.Splines.MeshAdapters</code> source that compiles polygon volumes directly into native geometry.</td>
+</tr>
+<tr>
+<td><code>MetaballSplineSourceComponent</code></td>
+<td>Optional <code>Gbros.Meshes.SplineAdapters</code> source that samples authored splines into metaball paths.</td>
+</tr>
+</tbody>
+</table>
+<p>The field recipe source is the advanced procedural interface. Ordinary placement belongs on the
+source GameObject transform rather than in a transform node.</p>
+<h2 id="providers-and-native-execution">Providers and native execution</h2>
+<p>Source collection and authoring values use the existing <code>IValueProvider</code> contracts. Source-level
+values resolve against <code>Transform</code>; point-path values resolve against <code>MetaballElementContext</code>.
+Collider, mesh, point, and spline inputs retain their existing provider types.</p>
+<p>Providers are evaluated only while compiling the source program. Jobs receive blittable primitive,
+group, instruction, and mesh-field data; they never invoke providers or reference Unity objects.
+Constant point-path providers use a dedicated Burst job to construct all path primitives in
+parallel. Dynamic per-element providers remain supported through the managed compilation boundary.
+Resolved point-path inputs are compared exactly with the previous native inputs. Unchanged paths
+reuse their compiled primitives. Providers still resolve on every compilation, so changing a seed,
+transform, path, or dynamic provider value invalidates the corresponding compiled path.</p>
+<h2 id="reusable-recipes-and-geometry-readers">Reusable recipes and geometry readers</h2>
+<p><code>MetaballFieldMeshProvider</code> is the procedural <code>IMeshProvider</code> entry point. Its <code>Field</code>, <code>Meshing</code>,
+and <code>SurfaceLayers</code> authoring compile through the same native program and meshing utilities used by
+scene components. It creates no source GameObjects and no Unity Mesh. Each request returns an owned
+native snapshot with the requested channels and a clear disposal boundary. Compilation and the Burst
+job chain complete synchronously for this provider; component chunk rebuilds support scheduling
+across frames. Authoring setup can allocate managed memory.</p>
+<p><code>MetaballMeshProvider</code> reads an existing component output. It transforms source-local geometry into
+the requested <code>GeometryContext</code>, honors minimal channel requests, and preserves retained snapshots
+when the component rebuilds or clears its output. An unchanged-context request for all channels can
+share the retained native data. Dispose every successful result, including shared read views.</p>
+<p>Meshing authoring lives in <code>MetaballMeshingSettings</code>; primitive and mesh field nodes reuse source
+settings. Point and spline paths inherit <code>MetaballPathSettings</code>. Element curves, gradients, scaling,
+and offsets compose the shared Core value providers before compilation. Nested composition uses a
+provider-driven layer collection. Provider evaluation belongs to compilation, never Burst jobs.</p>
+<h2 id="sources-and-editable-history">Sources and editable history</h2>
+<p>Open <strong>Tools &gt; GBros &gt; Meshes &gt; Metaball Authoring</strong> with a metaball or one of its source children
+selected. The Sources tab shows the actual compilation order and provides Include, Solo, constant
+order editing, and Add source. A new source remains an ordinary child GameObject; configure its
+providers in the Inspector and rebuild. Row controls set constants; dynamic expressions remain
+available in the Inspector. Muting preserves the source and its settings. If any included source is
+Solo, only included Solo sources compile.</p>
+<p>The Sculpt history tab edits existing stamps, inclusion, positive group IDs, and sequence order.
+Move, remove, and group inclusion changes are undoable. Group zero means ungrouped. Editing earlier
+history intentionally replays the field; adding supported stamps to a prepared field uses the
+incremental path. Snapshot records preserve handles, group IDs, inclusion, and ordering.</p>
+<p>Runtime consumers use <code>TryGetSculptRecord</code>, <code>TrySetSculptRecordMetadata</code>,
+<code>TrySetSculptGroupIncluded</code>, and <code>TryMoveSculptStamp</code>. <code>MetaballSculptStampCommand</code>,
+<code>MetaballClearSculptCommand</code>, and <code>MetaballSculptGroupCommand</code> expose the same operations through
+<code>ICommand&lt;Transform&gt;</code> and provider-driven inputs.</p>
+<h2 id="build-state-and-failure-behavior">Build state and failure behavior</h2>
+<p>Observe <code>BuildPhase</code>, <code>BuildProgress</code>, <code>LastError</code>, <code>LastBuildLatencyMilliseconds</code>, <code>SculptRevision</code>,
+<code>OutputRevision</code>, <code>ColliderRevision</code>, and <code>SourceSampleCacheCapacityBytes</code>. Output and collider revisions advance together after the
+requested build completes successfully. <code>LastBuildLatencyMilliseconds</code> includes elapsed updates,
+job waits, publication, and collider work. It is elapsed latency, not CPU time.</p>
+<p>The default failure policy preserves the last successful geometry. Surface-layer compilation
+failures also preserve the previously compiled layer resources.
+<code>clearOutputOnFailure</code> opts into clearing them. Single mesh retained views stay valid across failures.
+Chunked rendering publishes progressively; a later failure can leave visible chunks from different
+build steps. A combined native reader refuses pending or failed builds, while snapshots retained
+before that build remain valid. <code>ClearGeneratedOutput</code> cancels pending work and releases retained
+scratch owned by the component while preserving sculpt history.</p>
+<h2 id="transforms-and-bounds">Transforms and bounds</h2>
+<p>Each source is compiled from its world transform into the owner-local coordinate system. Finite
+analytic sources contribute exact owner-local bounds, allowing <code>Automatic</code> bounds and sparse field
+evaluation to remain available after ordinary translation, rotation, and supported scaling.</p>
+<p>Non-uniform sphere scale becomes an ellipsoid. Other analytic shapes enforce the symmetry required
+by their native representation. Zero scale, shear, and unsupported shape-scale combinations fail
+with a source-specific error instead of producing an approximation. Mesh fields retain the complete
+invertible source-to-owner matrix and calculate bounds from transformed vertices.</p>
+<p>Use manual bounds when a recipe contains an unbounded primitive, a plane, or a domain modifier whose
+finite output cannot be inferred safely.</p>
+<h2 id="scene-view-placement">Scene View placement</h2>
+<p>Use the native <strong>Mesh</strong> object picker in the <strong>Metaball Sculpt</strong> Scene View overlay to choose an
+existing scene object, or click <strong>Create Metaball Mesh</strong>. Without a target, the overlay shows only
+these setup controls. Creating a mesh configures Chunked output and an undoable change listener for
+child transforms and metaball sources, plus splines when the Splines module is installed. The
+configuration does not require sample assets.</p>
+<p>The <strong>Material Set</strong> field assigns a Surface Layers set and provides Unity's native asset navigation
+while preserving the sculpt target. <strong>Create Material Set</strong> saves the current inline
+layers as a new set. Incompatible sculpt-history or local-override indices are rejected; changes to
+layer order or names require confirmation before existing geometry changes appearance.</p>
+<p>Activate the sculpt tool after selecting a mesh. An empty mesh starts in <strong>Add</strong>; <strong>Subtract</strong> and
+<strong>Paint</strong> become available after geometry exists. The overlay prepares Chunked output automatically
+and provides three modes:</p>
+<ul>
+<li><strong>Add</strong> extends geometry using smooth union;</li>
+<li><strong>Subtract</strong> removes geometry using smooth difference;</li>
+<li><strong>Paint</strong> changes surface metadata without changing geometry.</li>
+</ul>
+<p><strong>Clear Sculpt</strong> removes recorded strokes while preserving scene sources. It requires confirmation
+and supports Undo/Redo independently of the preceding stroke. <strong>Surface Data</strong> is in the <strong>Surface</strong> section.</p>
+<p>Sphere, ellipsoid, capsule, rounded box, cylinder, cone, and torus brushes are available. Brush
+dimensions, placement pivot, surface alignment, rotation offset, smoothness, spacing, depth, surface
+layer, color, and surface data are configured in the overlay. Automatic placement uses the bottom
+of an Add brush and the center of a Subtract or Paint brush. Positive depth moves that selected pivot
+into the surface. Add and Subtract assign the selected surface metadata to the newly created or exposed
+surface. Paint assigns it to the existing surface inside the brush.</p>
+<p>Dragging writes compact sculpt records and rebuilds only intersecting chunks. It does not create a
+GameObject for each operation. Generated chunk GameObjects remain hidden from the Hierarchy while
+the owning component retains their lifetime and rendering state. Hold Ctrl on Windows or Command on
+macOS to invert Add and Subtract temporarily. Surface Locked projects a stroke onto the immutable
+surface captured on mouse-down, while Plane Locked uses the initial tangent plane. Holding the mouse
+without moving does not repeat the operation. One mouse-down-to-mouse-up stroke is one Editor Undo step;
+Redo replays the recorded local stamps without raycasting again. Clear Sculpt is also undoable.
+Completed authoring strokes are serialized with the component so scene saves and domain reloads
+preserve the sculpted field.</p>
+<h2 id="runtime-sculpting">Runtime sculpting</h2>
+<p>Runtime stamps are persistent field operations owned by <code>MetaballMeshComponent</code>. Positions are in
+the component owner's local space. The public API provides:</p>
+<ul>
+<li><code>TryApplySculptStamp</code> for the incremental interactive path;</li>
+<li><code>TryAddSculptStamp</code>;</li>
+<li><code>TryUpdateSculptStamp</code>;</li>
+<li><code>RemoveSculptStamp</code>;</li>
+<li><code>ClearSculptStamps</code>;</li>
+<li><code>TryStampCollider</code>;</li>
+<li><code>TryBeginSphereStroke</code>, <code>TryExtendSphereStroke</code>, and <code>EndSphereStroke</code>;</li>
+<li><code>CaptureSculptSnapshot</code> and <code>TryRestoreSculptSnapshot</code>.</li>
+</ul>
+<p>Every added stamp returns a stable <code>MetaballSculptHandle</code>. Updating or removing a stamp requires that
+handle. Runtime stamps compile after scene sources in persistent sequence order, so a later additive
+stamp can refill a region removed by an earlier subtractive stamp.</p>
+<p><code>TryApplySculptStamp</code> uses the same chunk-local cached field as the Scene View tool. Its normal
+interaction cost depends on the affected samples and chunks, not on the number of previously applied
+stamps. Snapshot restoration and editing or removing historical stamps intentionally rebuild cached
+history before returning to the incremental path.</p>
+<p>A sphere stroke emits its initial sphere and capsules between accepted positions. Sampling distance
+is derived from brush radius so fast movement does not leave gaps. Stamp mutations are
+transactional: invalid input does not allocate a handle, alter active state, or start a rebuild.</p>
+<p><code>MetaballSculptSnapshot</code> stores a schema version, the next handle, and ordered analytic stamp data.
+It does not serialize generated meshes, chunk GameObjects, Unity instance IDs, or native container
+state. Restore validates the complete snapshot before replacing the active sculpt state.</p>
+<p>Analytic colliders can become persistent stamps. <code>MeshCollider</code> remains supported as a live scene
+source, but persistent <code>MeshCollider</code> stamping is rejected because a portable mesh snapshot is not
+part of the sculpt snapshot contract.</p>
+<h2 id="live-sources-and-executable-updates">Live sources and executable updates</h2>
+<p><code>MetaballMeshComponent</code> is the single <code>ExecutableComponent</code> responsible for compilation and output.
+<code>MetaballSourceComponent</code> deliberately remains an authoring component: it describes field input and
+does not independently execute a mesh pipeline.</p>
+<p>For reactive authoring, use <code>MetaballSourceChangeDetector</code> from
+<code>Gbros.Meshes.ChangeDetectionAdapters</code> inside the existing <code>ChangeDetectionListenerComponent</code>
+workflow. The detector subscribes to the sources resolved by its provider and reports serialized
+source changes. The listener owns debounce and executes the configured root once after coalesced
+changes.</p>
+<p>Transform changes and spline changes continue through their dedicated transform and spline change
+detectors. This keeps detection policy separate from metaball source data and allows one executable
+root to rebuild the complete dependent workflow in layer order.</p>
+<p>Scene sources are live: moving, disabling, or removing one changes or heals its field contribution.
+Runtime stamps are persistent: removing the collider or brush used to create a stamp does not remove
+the stamp.</p>
+<h2 id="output-modes">Output modes</h2>
+<p><code>SingleMesh</code> writes one authoritative mesh and is usually the best choice for full rebuilds and broad
+point providers that affect most of the field.</p>
+<p><code>Chunked</code> creates deterministic pooled child outputs. It is the authoritative incremental mode for
+localized editing and offers three rebuild policies:</p>
+<ul>
+<li><code>Automatic</code> completes the initial build and layout-changing builds immediately, then applies a
+frame budget to changes that can reuse the completed chunk layout;</li>
+<li><code>Immediate</code> completes every dirty chunk before returning;</li>
+<li><code>FrameBudgeted</code> spreads every rebuild across runtime frames or Editor updates.</li>
+</ul>
+<p>The frame budget limits batch preparation. <code>maximumChunksPerBatch</code> and <code>maximumSamplesPerBatch</code>
+bound prepared work and shared sample storage; a complete chunk is the minimum unit. Publication also uses the configured time budget and can apply several small render or collider
+stages in one update. It checks elapsed time after each complete stage. A mesh upload or Unity collider cooking call is
+indivisible and can exceed the time budget. Choose smaller chunks to reduce that cost.</p>
+<p><code>meshing.maximumSourceSampleCacheMegabytes</code> caps the scene-source sample cache. Zero disables it;
+exceeding the cap selects uncached evaluation without changing the field. Persistent scratch and
+chunk fields retain their peak capacity until generated output is cleared or the component is destroyed.</p>
+<p>When <code>automaticChunkUpdates</code> is false, the component remains active but your scheduler must call
+<code>ProcessChunkRebuild</code> while <code>IsChunkRebuildPending</code> is true, or pass the active components to
+<code>MetaballRebuildScheduler.Process</code> with a shared time budget. Automatic updates use the same fair
+scheduler in runtime and Editor. <code>chunkRebuildBudgetMilliseconds</code> defaults to 4 ms per component;
+<code>sharedChunkRebuildBudgetMilliseconds</code> defaults to 12 ms across automatic components. When components
+resolve different shared budgets, the scheduler uses the smallest active budget. Mesh publication,
+provider compilation, and physics cooking contain indivisible operations and can overrun the budget.</p>
+<p><code>RequestRebuild</code> queues compilation and coalesces repeated requests before processing. The scheduler
+then compiles the newest authoring inputs and advances ready batches within the available budget.
+<code>OnExecute</code> remains the explicit execution entry point. Immediate builds still finish inside execution.
+Keep automatic updates enabled for ordinary Editor authoring.</p>
+<h2 id="incremental-sculpt-rebuilds">Incremental sculpt rebuilds</h2>
+<p>After a full compilation, the program builder retains a native continuation at the end of the scene
+source program. A sculpt mutation restores that continuation and recompiles only the sculpt suffix.
+Surface-transition preparation also starts at the first recompiled primitive when the surface-layer
+configuration is unchanged.</p>
+<p>The component tracks the union of the previous and current affected stamp bounds. When the completed
+chunk layout is reusable and the field program has finite local influence, only chunks intersecting
+that dirty region are visited. Edits landing on a chunk boundary include every affected neighbor.
+Multiple sculpt changes received before a frame-budgeted rebuild completes coalesce their bounds.</p>
+<p>The component falls back to a full chunk range when locality cannot be proven. Examples include
+intersection or blend composition, unbounded sources, domain modifiers, a changed output layout,
+global meshing settings, an unavailable scene continuation, or a source rebuild interrupted by a
+sculpt change. Single-mesh output always rebuilds the complete mesh.</p>
+<p>Source fingerprints and chunk fingerprints are calculated from compiled native content. Distant
+chunks can therefore retain their completed meshes while changed local sources or stamps invalidate
+the regions they affect. Generated topology remains deterministic between incremental and complete
+rebuild paths.</p>
+<p>Paint-only batches update existing vertex attributes while preserving positions, normals, indices,
+and the existing collider. Changes to UV settings or source surface values use the same path when
+the geometry program and completed layout are unchanged. Material definitions refresh renderer
+presentation and output notifications without remeshing. Collider settings invalidate the collider
+independently of render geometry. Surface-layer partitioning can change vertex and submesh ownership;
+such output uses the complete deterministic mesh path.</p>
+<p>Separate colliders support incremental sculpt and destruction. Their coarser field and mesh jobs run
+in a dedicated reusable batch workspace. Successful publication advances collider and output revisions
+together; a pending collider is included in <code>IsChunkRebuildPending</code> and build latency.</p>
+<h2 id="native-mesh-publication-and-lifetime">Native mesh publication and lifetime</h2>
+<p>Mesh upload uses Unity's writable <code>MeshData</code> API with a Burst vertex packing job, native index buffers,
+and explicit submeshes and bounds. The shared upload utility preserves normals, tangents, colors,
+UV0 through UV7, and the appropriate UInt16 or UInt32 index format.</p>
+<p>Published native geometry uses reusable buffers. A buffer remains immutable until every retained
+provider result and its reader jobs release it. Rebuilding, disabling, or destroying the component
+does not invalidate an already retained result. Dispose each result after its consumers finish.
+<code>maximumGeometryBufferPoolMegabytes</code> defaults to 64 MiB and caps unused buffers available for reuse;
+zero disables unused-buffer retention. Active outputs and retained readers are outside this cap.
+<code>NativeGeometryBufferCapacityBytes</code> and <code>AvailableNativeGeometryBufferBytes</code> expose pool usage.
+Disabling the component closes its publication pool; outstanding results release their buffers later.</p>
+<h2 id="performance-guidance">Performance guidance</h2>
+<p>The authoritative mesh and collider path runs on the CPU through Burst jobs and persistent reusable
+native workspaces. The implementation avoids managed collections and allocations in hot generation
+stages. Source compilation remains a managed authoring boundary because it evaluates Unity objects
+and providers before flattening their results.</p>
+<p>Choose output mode from source locality:</p>
+<ul>
+<li>prefer <code>SingleMesh</code> for broad point clouds, frequent complete changes, or the lowest full-build
+overhead;</li>
+<li>prefer <code>Chunked</code> for local source edits and runtime sculpting;</li>
+<li>keep <code>Automatic</code> unless every rebuild must complete synchronously or every rebuild must be spread
+across updates;</li>
+<li>use change-listener debounce for Inspector and Scene View interaction instead of repeatedly
+executing the entire workflow for every serialized notification.</li>
+</ul>
+<p>Changing brick size or cell size changes workload and output resolution; it is not a substitute for
+profiling the same content and settings. Use Executable Diagnostics to separate source compilation,
+field generation, mesh application, collider work, and chunk scheduling.</p>
+<p>The generated Unity <code>Mesh</code> and physics collider remain CPU-authoritative. A consistently sub-frame
+interactive preview for very large fields would require a separate asynchronous or GPU-resident
+preview path without synchronous mesh readback; it is not provided by the authoritative generator.</p>
+<h2 id="surface-layers-and-colliders">Surface layers and colliders</h2>
+<p>Primitive, point, mesh, collider, recipe, spline, and runtime-stamp paths compile surface-layer data
+into the shared Surface Layers runtime. Every layer supplies one PBR definition, and the shared shader
+supports noise, height, and rim transitions. Invalid layer indices or non-finite transition values
+fail before meshing.</p>
+<p>Render output can omit a collider, reuse the render mesh, or generate a separate collider mesh at a
+coarser resolution. Chunked output applies the same ownership rules per chunk. Collider baking,
+convex state, cooking options, and failure clearing remain controlled by providers on
+<code>MetaballMeshComponent</code>.</p>
+<h2 id="failure-behavior">Failure behavior</h2>
+<p>Compilation errors identify the responsible source and the invalid provider, transform, collider,
+mesh field, point input, scale constraint, or field-program operation. When <code>clearOutputOnFailure</code>
+resolves to true, invalid compilation or meshing clears owned output rather than displaying stale
+geometry.</p>
+<p>Failures in runtime stamp validation and snapshot restoration leave the previous sculpt state
+unchanged. Incremental optimization failures fall back to complete compilation or a complete chunk
+range; they do not use a reduced range unless locality and layout compatibility are both proven.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

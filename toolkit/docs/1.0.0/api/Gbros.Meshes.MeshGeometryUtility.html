@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MeshGeometryUtility | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MeshGeometryUtility | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.MeshGeometryUtility">
+
+
+
+  <h1 id="Gbros_Meshes_MeshGeometryUtility" data-uid="Gbros.Meshes.MeshGeometryUtility" class="text-break">
+Class MeshGeometryUtility  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class MeshGeometryUtility</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MeshGeometryUtility</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_Apply_" data-uid="Gbros.Meshes.MeshGeometryUtility.Apply*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_Apply_UnityEngine_Mesh_Gbros_Meshes_MeshGeometryData__Unity_Collections_NativeArray_System_UInt16__" data-uid="Gbros.Meshes.MeshGeometryUtility.Apply(UnityEngine.Mesh,Gbros.Meshes.MeshGeometryData@,Unity.Collections.NativeArray{System.UInt16})">
+  Apply(Mesh, ref MeshGeometryData, NativeArray&lt;ushort&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Apply(Mesh output, ref MeshGeometryData data, NativeArray&lt;ushort&gt; preparedIndices16 = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>output</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>preparedIndices16</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_GetBounds_" data-uid="Gbros.Meshes.MeshGeometryUtility.GetBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_GetBounds_Gbros_Meshes_MeshGeometryData__" data-uid="Gbros.Meshes.MeshGeometryUtility.GetBounds(Gbros.Meshes.MeshGeometryData@)">
+  GetBounds(in MeshGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Bounds GetBounds(in MeshGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Bounds</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_HasValidTriangleTopology_" data-uid="Gbros.Meshes.MeshGeometryUtility.HasValidTriangleTopology*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_HasValidTriangleTopology_Gbros_Meshes_MeshGeometryData__" data-uid="Gbros.Meshes.MeshGeometryUtility.HasValidTriangleTopology(Gbros.Meshes.MeshGeometryData@)">
+  HasValidTriangleTopology(in MeshGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool HasValidTriangleTopology(in MeshGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_Schedule_" data-uid="Gbros.Meshes.MeshGeometryUtility.Schedule*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_Schedule__1_Gbros_Meshes_MeshGeometryData___0_Unity_Jobs_JobHandle_" data-uid="Gbros.Meshes.MeshGeometryUtility.Schedule``1(Gbros.Meshes.MeshGeometryData,``0,Unity.Jobs.JobHandle)">
+  Schedule&lt;TJob&gt;(MeshGeometryData, TJob, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static GeometryResult&lt;MeshGeometryData&gt; Schedule&lt;TJob&gt;(MeshGeometryData data, TJob job, JobHandle dependency) where TJob : struct, IJob</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>job</code> <span class="xref">TJob</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TJob</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TransformBounds_" data-uid="Gbros.Meshes.MeshGeometryUtility.TransformBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TransformBounds_UnityEngine_Bounds__Unity_Mathematics_float4x4__" data-uid="Gbros.Meshes.MeshGeometryUtility.TransformBounds(UnityEngine.Bounds@,Unity.Mathematics.float4x4@)">
+  TransformBounds(in Bounds, in float4x4)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Bounds TransformBounds(in Bounds bounds, in float4x4 transform)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bounds</code> <span class="xref">Bounds</span></dt>
+    <dd></dd>
+    <dt><code>transform</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Bounds</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TransformInPlace_" data-uid="Gbros.Meshes.MeshGeometryUtility.TransformInPlace*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TransformInPlace_Gbros_Meshes_MeshGeometryData__Unity_Mathematics_float4x4__" data-uid="Gbros.Meshes.MeshGeometryUtility.TransformInPlace(Gbros.Meshes.MeshGeometryData@,Unity.Mathematics.float4x4@)">
+  TransformInPlace(ref MeshGeometryData, in float4x4)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void TransformInPlace(ref MeshGeometryData data, in float4x4 matrix)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>matrix</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TryCreateMesh_" data-uid="Gbros.Meshes.MeshGeometryUtility.TryCreateMesh*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TryCreateMesh_Gbros_Meshes_IMeshProvider_UnityEngine_Transform_UnityEngine_Mesh__" data-uid="Gbros.Meshes.MeshGeometryUtility.TryCreateMesh(Gbros.Meshes.IMeshProvider,UnityEngine.Transform,UnityEngine.Mesh@)">
+  TryCreateMesh(IMeshProvider, Transform, out Mesh)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryCreateMesh(IMeshProvider provider, Transform context, out Mesh mesh)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Meshes.IMeshProvider.html">IMeshProvider</a></dt>
+    <dd></dd>
+    <dt><code>context</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TryRead_" data-uid="Gbros.Meshes.MeshGeometryUtility.TryRead*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TryRead_UnityEngine_Mesh_Gbros_Meshes_MeshGeometryChannels_Unity_Collections_Allocator_Gbros_Meshes_MeshGeometryData__" data-uid="Gbros.Meshes.MeshGeometryUtility.TryRead(UnityEngine.Mesh,Gbros.Meshes.MeshGeometryChannels,Unity.Collections.Allocator,Gbros.Meshes.MeshGeometryData@)">
+  TryRead(Mesh, MeshGeometryChannels, Allocator, out MeshGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryRead(Mesh source, MeshGeometryChannels requestedChannels, Allocator allocator, out MeshGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>requestedChannels</code> <a class="xref" href="Gbros.Meshes.MeshGeometryChannels.html">MeshGeometryChannels</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TryRead_" data-uid="Gbros.Meshes.MeshGeometryUtility.TryRead*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TryRead_UnityEngine_Mesh_Unity_Collections_Allocator_Gbros_Meshes_MeshGeometryData__" data-uid="Gbros.Meshes.MeshGeometryUtility.TryRead(UnityEngine.Mesh,Unity.Collections.Allocator,Gbros.Meshes.MeshGeometryData@)">
+  TryRead(Mesh, Allocator, out MeshGeometryData)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryRead(Mesh source, Allocator allocator, out MeshGeometryData data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshGeometryUtility_TryScheduleTransformInPlace_" data-uid="Gbros.Meshes.MeshGeometryUtility.TryScheduleTransformInPlace*"></a>
+
+  <h3 id="Gbros_Meshes_MeshGeometryUtility_TryScheduleTransformInPlace_Gbros_Meshes_MeshGeometryData__Unity_Mathematics_float4x4__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Unity_Jobs_JobHandle__" data-uid="Gbros.Meshes.MeshGeometryUtility.TryScheduleTransformInPlace(Gbros.Meshes.MeshGeometryData@,Unity.Mathematics.float4x4@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Unity.Jobs.JobHandle@)">
+  TryScheduleTransformInPlace(ref MeshGeometryData, in float4x4, Allocator, JobHandle, out JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryScheduleTransformInPlace(ref MeshGeometryData data, in float4x4 matrix, Allocator allocator, JobHandle dependency, out JobHandle handle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>matrix</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>handle</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

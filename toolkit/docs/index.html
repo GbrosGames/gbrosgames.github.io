@@ -17,7 +17,7 @@ description: The manual and C# API reference for Gbros Toolkit, the procedural s
     {% if latest %}
       <p class="body-lg hero__lede">The manual, sample guides and C# API reference for every Gbros Toolkit module, built from the shipped package.</p>
       <div class="actions">
-        <a class="btn btn--primary" href="{{ latest.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">Open {{ latest.label | default: latest.version }} &nbsp;→</a>
+        <a class="btn btn--primary" href="{{ latest.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">Read the {{ latest.version }} docs &nbsp;→</a>
         <a class="btn btn--secondary" href="{{ latest.version | prepend: '/toolkit/docs/' | append: '/installation.html' | relative_url }}">Installation guide</a>
       </div>
       <p class="specs"><span class="stamp">Latest · {{ latest.version }}</span>{% if latest.date %}<span class="stamp">{{ latest.date }}</span>{% endif %}</p>
@@ -37,7 +37,7 @@ description: The manual and C# API reference for Gbros Toolkit, the procedural s
   <ol class="docs-versions">
     {% for r in releases %}
       <li>
-        <a href="{{ r.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">{{ r.label | default: r.version }}</a>
+        <a href="{{ r.version | prepend: '/toolkit/docs/' | append: '/' | relative_url }}">Gbros Toolkit {{ r.version }}</a>
         {% if forloop.first %}<span class="badge badge--gold"><span class="dot"></span>Latest</span>{% endif %}
         {% if r.date %}<span class="stamp">{{ r.date }}</span>{% endif %}
       </li>

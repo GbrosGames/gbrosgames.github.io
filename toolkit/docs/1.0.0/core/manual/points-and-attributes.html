@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Points and attributes | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Points and attributes | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.core.manual.points-and-attributes">
+<h1 id="points-and-attributes">Points and attributes</h1>
+
+<p>Core point providers produce scheduled <code>RigidTransform</code> buffers that downstream modules
+can consume for splines, meshes, scatter, probes or domain attributes. The public point
+contract is <code>IPointsProvider.TrySchedule</code>:</p>
+<pre><code class="lang-text">TrySchedule(context, request, allocator, dependency, out result)
+</code></pre>
+<p>The provider receives a <code>GeometryContext</code>, a native request, an allocator chosen by
+the caller and an optional dependency <code>JobHandle</code>. The context captures the authoring
+Transform and its matrices. The returned <code>GeometryResult&lt;PointGeometryData&gt;</code> uses
+the same ownership and scheduling contract as other geometry results. Its <code>Data</code>
+contains a <code>NativeList&lt;RigidTransform&gt;</code>, optional float attributes and stable IDs;
+<code>Dependency</code> describes scheduled work.</p>
+<h2 id="requests-and-coordinate-spaces">Requests and coordinate spaces</h2>
+<p><code>PointProviderRequest</code> supports a non-negative <code>Skip</code>, an optional <code>Take</code> (<code>-1</code> means
+all remaining points), and a fixed list of requested float-attribute names. A <code>Take</code> of
+zero is a valid empty request. Built-in geometric providers evaluate dimensions and
+centres in their input's local frame, transform generated positions through the input
+<code>localToWorldMatrix</code>, and return world-space positions; rotations are world-space
+orientations. Raycast providers may interpret ray and normal-reference directions in
+world space or in each source point's rotation frame according to <code>DirectionSpace</code>.</p>
+<p>The consumer remains responsible for converting points into a mesh, spline, probe or
+domain owner's local space. Do not infer coordinate space from the provider class name.</p>
+<h2 id="scheduling-and-ownership">Scheduling and ownership</h2>
+<p>Use the shared <a href="geometry-providers.html">geometry scheduling and ownership rules</a>.
+Point attribute stores are authoring-side native lookup tables: resolve their arrays
+before scheduling rather than passing nested containers into a job.</p>
+<p><code>PointsComponent</code> generates and owns a result. <code>ComponentPointsProvider</code> reads that
+result without executing the component, preserves metadata when selecting a range,
+and fails if requested attributes were not published. Configure the component's
+<code>FloatAttributes</code> before execution. Rebuilding or clearing the component releases its
+lease while independent retained results remain valid.</p>
+<p>Providers may return <code>false</code> for an invalid context, unresolved source, invalid
+parameters or failed physics setup. A successful schedule can still produce an empty
+list. Raycast providers additionally apply layer masks, max distance, miss policy,
+rotation policy and optional normal-angle filtering; invalid ray directions fail before
+scheduling.</p>
+<h2 id="point-domains">Point domains</h2>
+<p><code>PointDomainComponent</code> rebuilds an <code>AttributeDomain&lt;PointId&gt;</code> from its <code>IPointsProvider</code>.
+It requests the configured float attributes, creates stable point keys for the current
+build, copies source attributes into persistent native storage, and can materialize
+Position, Rotation, Normal, Height and Slope arrays. <code>MaterializedAttributes</code> is limited
+to those five built-in requirements. <code>Version</code> increments when the domain is rebuilt,
+cleared or materialized.</p>
+<p>The domain owns its persistent <code>AttributeDomain</code> and source-point buffer and disposes
+both on clear/destroy. <code>Rebuild</code> clears the previous domain first, so a failed rebuild
+does not leave the old domain active. Consumers should check <code>IsCreated</code>, <code>Count</code> and
+the <code>TryGet*</code> methods instead of assuming a build succeeded.</p>
+<h2 id="attribute-storage-and-queries">Attribute storage and queries</h2>
+<p><code>AttributeDomain&lt;TKey&gt;</code> maps unmanaged keys to dense native indices and stores typed
+native arrays. Supported values include <code>byte</code>, <code>int</code>, <code>float</code>, <code>float2</code>, <code>float3</code>,
+<code>float4</code>, <code>int2</code> and <code>int3</code>. Use <code>GetOrCreate</code>, <code>TryGet</code>, <code>Has</code>, <code>Remove</code> and the
+<code>Query*Into</code> methods. Query methods clear the caller-owned <code>NativeList&lt;TKey&gt;</code>, grow it
+up to the domain count when needed, and execute a Burst job; missing attributes produce
+an empty result.</p>
+<p>Attribute capacity is a storage policy, not a point-count limit. Keep query lists and
+domain buffers alive for the intended scope, reuse them between executions, and dispose
+temporary query results with <code>Allocator.TempJob</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

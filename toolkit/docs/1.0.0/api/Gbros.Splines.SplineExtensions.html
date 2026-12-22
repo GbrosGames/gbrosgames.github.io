@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SplineExtensions | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SplineExtensions | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Splines.SplineExtensions">
+
+
+
+  <h1 id="Gbros_Splines_SplineExtensions" data-uid="Gbros.Splines.SplineExtensions" class="text-break">
+Class SplineExtensions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Splines.html">Splines</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Splines.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class SplineExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SplineExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Splines_SplineExtensions_AssignHolesToContainingIslands_" data-uid="Gbros.Splines.SplineExtensions.AssignHolesToContainingIslands*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_AssignHolesToContainingIslands_Clipper2Lib_PathsD_Unity_Collections_NativeList_System_Int32__Unity_Collections_NativeList_System_Int32__Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.AssignHolesToContainingIslands(Clipper2Lib.PathsD,Unity.Collections.NativeList{System.Int32},Unity.Collections.NativeList{System.Int32},Unity.Collections.Allocator)">
+  AssignHolesToContainingIslands(PathsD, NativeList&lt;int&gt;, NativeList&lt;int&gt;, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;int&gt; AssignHolesToContainingIslands(this PathsD paths, NativeList&lt;int&gt; islandIndices, NativeList&lt;int&gt; holeIndices, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>islandIndices</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>holeIndices</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_AssignHolesToContainingIslandsByContainment_" data-uid="Gbros.Splines.SplineExtensions.AssignHolesToContainingIslandsByContainment*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_AssignHolesToContainingIslandsByContainment_Clipper2Lib_PathsD_Unity_Collections_NativeList_System_Int32__Unity_Collections_NativeList_System_Int32__Unity_Collections_NativeArray_System_Int32__Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.AssignHolesToContainingIslandsByContainment(Clipper2Lib.PathsD,Unity.Collections.NativeList{System.Int32},Unity.Collections.NativeList{System.Int32},Unity.Collections.NativeArray{System.Int32},Unity.Collections.Allocator)">
+  AssignHolesToContainingIslandsByContainment(PathsD, NativeList&lt;int&gt;, NativeList&lt;int&gt;, NativeArray&lt;int&gt;, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;int&gt; AssignHolesToContainingIslandsByContainment(this PathsD paths, NativeList&lt;int&gt; islandIndices, NativeList&lt;int&gt; holeIndices, NativeArray&lt;int&gt; depths, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>islandIndices</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>holeIndices</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>depths</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ClassifyHoles_" data-uid="Gbros.Splines.SplineExtensions.ClassifyHoles*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ClassifyHoles_Clipper2Lib_PathsD_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.ClassifyHoles(Clipper2Lib.PathsD,Unity.Collections.Allocator)">
+  ClassifyHoles(PathsD, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeList&lt;int&gt; ClassifyHoles(this PathsD paths, Allocator allocator = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ClassifyHolesByContainment_" data-uid="Gbros.Splines.SplineExtensions.ClassifyHolesByContainment*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ClassifyHolesByContainment_Clipper2Lib_PathsD_Unity_Collections_NativeArray_System_Int32__Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.ClassifyHolesByContainment(Clipper2Lib.PathsD,Unity.Collections.NativeArray{System.Int32},Unity.Collections.Allocator)">
+  ClassifyHolesByContainment(PathsD, NativeArray&lt;int&gt;, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeList&lt;int&gt; ClassifyHolesByContainment(this PathsD paths, NativeArray&lt;int&gt; depths, Allocator allocator = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>depths</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ClassifyIslands_" data-uid="Gbros.Splines.SplineExtensions.ClassifyIslands*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ClassifyIslands_Clipper2Lib_PathsD_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.ClassifyIslands(Clipper2Lib.PathsD,Unity.Collections.Allocator)">
+  ClassifyIslands(PathsD, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeList&lt;int&gt; ClassifyIslands(this PathsD paths, Allocator allocator = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ClassifyIslandsByContainment_" data-uid="Gbros.Splines.SplineExtensions.ClassifyIslandsByContainment*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ClassifyIslandsByContainment_Clipper2Lib_PathsD_Unity_Collections_NativeArray_System_Int32__Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.ClassifyIslandsByContainment(Clipper2Lib.PathsD,Unity.Collections.NativeArray{System.Int32},Unity.Collections.Allocator)">
+  ClassifyIslandsByContainment(PathsD, NativeArray&lt;int&gt;, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeList&lt;int&gt; ClassifyIslandsByContainment(this PathsD paths, NativeArray&lt;int&gt; depths, Allocator allocator = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>depths</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetClosestPointOnSpline_" data-uid="Gbros.Splines.SplineExtensions.GetClosestPointOnSpline*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetClosestPointOnSpline_UnityEngine_Splines_Spline_Unity_Mathematics_float3_" data-uid="Gbros.Splines.SplineExtensions.GetClosestPointOnSpline(UnityEngine.Splines.Spline,Unity.Mathematics.float3)">
+  GetClosestPointOnSpline(Spline, float3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetClosestPointOnSpline(this Spline spline, float3 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline__1_UnityEngine_Splines_SplineContainer_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline``1(UnityEngine.Splines.SplineContainer)">
+  GetComponentsInsideSpline&lt;T&gt;(SplineContainer)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;T&gt; GetComponentsInsideSpline&lt;T&gt;(this SplineContainer container)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>container</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline__1_UnityEngine_Splines_SplineContainer_System_Collections_Generic_List___0__UnityEngine_LayerMask_UnityEngine_QueryTriggerInteraction_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline``1(UnityEngine.Splines.SplineContainer,System.Collections.Generic.List{``0},UnityEngine.LayerMask,UnityEngine.QueryTriggerInteraction)">
+  GetComponentsInsideSpline&lt;T&gt;(SplineContainer, List&lt;T&gt;, LayerMask, QueryTriggerInteraction)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void GetComponentsInsideSpline&lt;T&gt;(this SplineContainer container, List&lt;T&gt; results, LayerMask layerMask, QueryTriggerInteraction triggerInteraction = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>container</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span></dt>
+    <dd></dd>
+    <dt><code>triggerInteraction</code> <span class="xref">QueryTriggerInteraction</span></dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetComponentsInsideSpline__1_UnityEngine_Splines_SplineContainer_UnityEngine_LayerMask_UnityEngine_QueryTriggerInteraction_" data-uid="Gbros.Splines.SplineExtensions.GetComponentsInsideSpline``1(UnityEngine.Splines.SplineContainer,UnityEngine.LayerMask,UnityEngine.QueryTriggerInteraction)">
+  GetComponentsInsideSpline&lt;T&gt;(SplineContainer, LayerMask, QueryTriggerInteraction)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;T&gt; GetComponentsInsideSpline&lt;T&gt;(this SplineContainer container, LayerMask layerMask, QueryTriggerInteraction triggerInteraction = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>container</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span></dt>
+    <dd></dd>
+    <dt><code>triggerInteraction</code> <span class="xref">QueryTriggerInteraction</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetContainmentDepths_" data-uid="Gbros.Splines.SplineExtensions.GetContainmentDepths*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetContainmentDepths_Clipper2Lib_PathsD_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.GetContainmentDepths(Clipper2Lib.PathsD,Unity.Collections.Allocator)">
+  GetContainmentDepths(PathsD, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;int&gt; GetContainmentDepths(this PathsD paths, Allocator allocator = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetDistanceToSplineEdge_" data-uid="Gbros.Splines.SplineExtensions.GetDistanceToSplineEdge*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetDistanceToSplineEdge_UnityEngine_Splines_Spline_Unity_Mathematics_float3_" data-uid="Gbros.Splines.SplineExtensions.GetDistanceToSplineEdge(UnityEngine.Splines.Spline,Unity.Mathematics.float3)">
+  GetDistanceToSplineEdge(Spline, float3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float GetDistanceToSplineEdge(this Spline spline, float3 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetNearestPointWorld_" data-uid="Gbros.Splines.SplineExtensions.GetNearestPointWorld*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetNearestPointWorld_UnityEngine_Splines_Spline_UnityEngine_Transform_Unity_Mathematics_float3_" data-uid="Gbros.Splines.SplineExtensions.GetNearestPointWorld(UnityEngine.Splines.Spline,UnityEngine.Transform,Unity.Mathematics.float3)">
+  GetNearestPointWorld(Spline, Transform, float3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetNearestPointWorld(this Spline spline, Transform owner, float3 worldPoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>owner</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>worldPoint</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetNearestPointWorld2D_" data-uid="Gbros.Splines.SplineExtensions.GetNearestPointWorld2D*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetNearestPointWorld2D_UnityEngine_Splines_Spline_UnityEngine_Transform_Unity_Mathematics_float3_System_Int32_" data-uid="Gbros.Splines.SplineExtensions.GetNearestPointWorld2D(UnityEngine.Splines.Spline,UnityEngine.Transform,Unity.Mathematics.float3,System.Int32)">
+  GetNearestPointWorld2D(Spline, Transform, float3, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetNearestPointWorld2D(this Spline spline, Transform owner, float3 worldPoint, int samplesPerUnit = 10)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>owner</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>worldPoint</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>samplesPerUnit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetRandomPointInBoundary_" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInBoundary*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetRandomPointInBoundary_UnityEngine_Splines_Spline_Unity_Mathematics_Random__" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInBoundary(UnityEngine.Splines.Spline,Unity.Mathematics.Random@)">
+  GetRandomPointInBoundary(Spline, ref Random)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetRandomPointInBoundary(this Spline boundary, ref Random random)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>boundary</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>random</code> <span class="xref">Random</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetRandomPointInPreferredLocations_" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInPreferredLocations*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetRandomPointInPreferredLocations_UnityEngine_Splines_Spline_Gbros_Core_Location_Unity_Mathematics_Random__" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInPreferredLocations(UnityEngine.Splines.Spline,Gbros.Core.Location,Unity.Mathematics.Random@)">
+  GetRandomPointInPreferredLocations(Spline, Location, ref Random)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetRandomPointInPreferredLocations(this Spline boundary, Location locations, ref Random random)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>boundary</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>locations</code> <a class="xref" href="Gbros.Core.Location.html">Location</a></dt>
+    <dd></dd>
+    <dt><code>random</code> <span class="xref">Random</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_GetRandomPointInSpecificRegion_" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInSpecificRegion*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_GetRandomPointInSpecificRegion_UnityEngine_Splines_Spline_Gbros_Core_Location_Unity_Mathematics_Random__" data-uid="Gbros.Splines.SplineExtensions.GetRandomPointInSpecificRegion(UnityEngine.Splines.Spline,Gbros.Core.Location,Unity.Mathematics.Random@)">
+  GetRandomPointInSpecificRegion(Spline, Location, ref Random)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float3 GetRandomPointInSpecificRegion(this Spline boundary, Location region, ref Random random)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>boundary</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>region</code> <a class="xref" href="Gbros.Core.Location.html">Location</a></dt>
+    <dd></dd>
+    <dt><code>random</code> <span class="xref">Random</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_SampleSplines_" data-uid="Gbros.Splines.SplineExtensions.SampleSplines*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_SampleSplines_Gbros_Splines_SplineGeometryData__System_Single_System_Boolean_System_Boolean_Unity_Collections_NativeList_Unity_Mathematics_int2__Unity_Collections_NativeList_Unity_Mathematics_float3__" data-uid="Gbros.Splines.SplineExtensions.SampleSplines(Gbros.Splines.SplineGeometryData@,System.Single,System.Boolean,System.Boolean,Unity.Collections.NativeList{Unity.Mathematics.int2},Unity.Collections.NativeList{Unity.Mathematics.float3})">
+  SampleSplines(in SplineGeometryData, float, bool, bool, NativeList&lt;int2&gt;, NativeList&lt;float3&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static List&lt;SplineExtensions.SplineSampleResult&gt; SampleSplines(in SplineGeometryData source, float segmentPrecision, bool treatClosedAsOpen, bool isFirstOperation, NativeList&lt;int2&gt; openHeightRanges = null, NativeList&lt;float3&gt; openHeightPoints = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="Gbros.Splines.SplineGeometryData.html">SplineGeometryData</a></dt>
+    <dd></dd>
+    <dt><code>segmentPrecision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>treatClosedAsOpen</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>isFirstOperation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>openHeightRanges</code> <span class="xref">NativeList</span>&lt;<span class="xref">int2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>openHeightPoints</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Gbros.Splines.SplineExtensions.html">SplineExtensions</a>.<a class="xref" href="Gbros.Splines.SplineExtensions.SplineSampleResult.html">SplineSampleResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToNativeArray_" data-uid="Gbros.Splines.SplineExtensions.ToNativeArray*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToNativeArray_Clipper2Lib_PathD_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.ToNativeArray(Clipper2Lib.PathD,Unity.Collections.Allocator)">
+  ToNativeArray(PathD, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;double2&gt; ToNativeArray(PathD path, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<span class="xref">double2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathDPooled_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathDPooled_Unity_Collections_NativeArray_Unity_Mathematics_float3__" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled(Unity.Collections.NativeArray{Unity.Mathematics.float3})">
+  ToPathDPooled(NativeArray&lt;float3&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathD ToPathDPooled(this NativeArray&lt;float3&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathDPooled_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathDPooled_Unity_Collections_NativeList_Unity_Mathematics_float3__" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled(Unity.Collections.NativeList{Unity.Mathematics.float3})">
+  ToPathDPooled(NativeList&lt;float3&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathD ToPathDPooled(this NativeList&lt;float3&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathDPooled_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathDPooled_UnityEngine_Splines_Spline_System_Single_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled(UnityEngine.Splines.Spline,System.Single)">
+  ToPathDPooled(Spline, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathD ToPathDPooled(this Spline spline, float precision)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathDPooled_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathDPooled_UnityEngine_Splines_Spline_System_Single_UnityEngine_Transform_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled(UnityEngine.Splines.Spline,System.Single,UnityEngine.Transform)">
+  ToPathDPooled(Spline, float, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathD ToPathDPooled(this Spline spline, float precision, Transform space)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>space</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathDPooled_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathDPooled_UnityEngine_Splines_Spline_System_Single_UnityEngine_Transform_UnityEngine_Transform_" data-uid="Gbros.Splines.SplineExtensions.ToPathDPooled(UnityEngine.Splines.Spline,System.Single,UnityEngine.Transform,UnityEngine.Transform)">
+  ToPathDPooled(Spline, float, Transform, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathD ToPathDPooled(this Spline spline, float precision, Transform source, Transform target)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spline</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathsD_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathsD_UnityEngine_Splines_SplineContainer_System_Single_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD(UnityEngine.Splines.SplineContainer,System.Single)">
+  ToPathsD(SplineContainer, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD ToPathsD(this SplineContainer splineContainer, float precision)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>splineContainer</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathsD_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathsD_UnityEngine_Splines_SplineContainer_System_Single_UnityEngine_Transform_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD(UnityEngine.Splines.SplineContainer,System.Single,UnityEngine.Transform)">
+  ToPathsD(SplineContainer, float, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD ToPathsD(this SplineContainer splineContainer, float precision, Transform space)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>splineContainer</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>space</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToPathsD_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToPathsD_UnityEngine_Splines_SplineContainer_System_Single_UnityEngine_Transform_UnityEngine_Transform_" data-uid="Gbros.Splines.SplineExtensions.ToPathsD(UnityEngine.Splines.SplineContainer,System.Single,UnityEngine.Transform,UnityEngine.Transform)">
+  ToPathsD(SplineContainer, float, Transform, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD ToPathsD(this SplineContainer splineContainer, float precision, Transform source, Transform target)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>splineContainer</code> <span class="xref">SplineContainer</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToSplines_" data-uid="Gbros.Splines.SplineExtensions.ToSplines*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToSplines_Clipper2Lib_PathsD_UnityEngine_Splines_TangentMode_System_Boolean_System_Single_System_Single_" data-uid="Gbros.Splines.SplineExtensions.ToSplines(Clipper2Lib.PathsD,UnityEngine.Splines.TangentMode,System.Boolean,System.Single,System.Single)">
+  ToSplines(PathsD, TangentMode, bool, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;Spline&gt; ToSplines(this PathsD paths, TangentMode tangentMode, bool closed, float knotMergeDistance = 0, float verticalOffset = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>tangentMode</code> <span class="xref">TangentMode</span></dt>
+    <dd></dd>
+    <dt><code>closed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>knotMergeDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>verticalOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">Spline</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToVector2_" data-uid="Gbros.Splines.SplineExtensions.ToVector2*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToVector2_Unity_Mathematics_double2_" data-uid="Gbros.Splines.SplineExtensions.ToVector2(Unity.Mathematics.double2)">
+  ToVector2(double2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Vector2 ToVector2(this double2 d)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>d</code> <span class="xref">double2</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector2</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_ToVector3_" data-uid="Gbros.Splines.SplineExtensions.ToVector3*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_ToVector3_Unity_Mathematics_double2_" data-uid="Gbros.Splines.SplineExtensions.ToVector3(Unity.Mathematics.double2)">
+  ToVector3(double2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Vector3 ToVector3(this double2 d)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>d</code> <span class="xref">double2</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TransformImmutable_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TransformImmutable_Unity_Collections_NativeArray_Unity_Mathematics_float3__UnityEngine_Transform_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable(Unity.Collections.NativeArray{Unity.Mathematics.float3},UnityEngine.Transform,Unity.Collections.Allocator)">
+  TransformImmutable(NativeArray&lt;float3&gt;, Transform, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;float3&gt; TransformImmutable(this NativeArray&lt;float3&gt; points, Transform source, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TransformImmutable_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TransformImmutable_Unity_Collections_NativeArray_Unity_Mathematics_float3__UnityEngine_Transform_UnityEngine_Transform_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable(Unity.Collections.NativeArray{Unity.Mathematics.float3},UnityEngine.Transform,UnityEngine.Transform,Unity.Collections.Allocator)">
+  TransformImmutable(NativeArray&lt;float3&gt;, Transform, Transform, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;float3&gt; TransformImmutable(this NativeArray&lt;float3&gt; points, Transform source, Transform target, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TransformImmutable_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TransformImmutable_Unity_Collections_NativeList_Unity_Mathematics_float3__UnityEngine_Transform_UnityEngine_Transform_Unity_Collections_Allocator_" data-uid="Gbros.Splines.SplineExtensions.TransformImmutable(Unity.Collections.NativeList{Unity.Mathematics.float3},UnityEngine.Transform,UnityEngine.Transform,Unity.Collections.Allocator)">
+  TransformImmutable(NativeList&lt;float3&gt;, Transform, Transform, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeArray&lt;float3&gt; TransformImmutable(this NativeList&lt;float3&gt; points, Transform source, Transform target, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>source</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TransformToSpace_" data-uid="Gbros.Splines.SplineExtensions.TransformToSpace*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TransformToSpace_Clipper2Lib_PathsD_UnityEngine_Transform_UnityEngine_Transform_" data-uid="Gbros.Splines.SplineExtensions.TransformToSpace(Clipper2Lib.PathsD,UnityEngine.Transform,UnityEngine.Transform)">
+  TransformToSpace(PathsD, Transform, Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD TransformToSpace(this PathsD paths, Transform sourceTransform, Transform targetTransform)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>sourceTransform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>targetTransform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TrimCollinear_" data-uid="Gbros.Splines.SplineExtensions.TrimCollinear*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TrimCollinear_Clipper2Lib_PathsD_System_Int32_System_Boolean_" data-uid="Gbros.Splines.SplineExtensions.TrimCollinear(Clipper2Lib.PathsD,System.Int32,System.Boolean)">
+  TrimCollinear(PathsD, int, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD TrimCollinear(this PathsD input, int precision, bool open = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>input</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>precision</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>open</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_TryGetRandomPointInBoundary_" data-uid="Gbros.Splines.SplineExtensions.TryGetRandomPointInBoundary*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_TryGetRandomPointInBoundary_UnityEngine_Splines_Spline_Unity_Mathematics_Random__Unity_Mathematics_float3__" data-uid="Gbros.Splines.SplineExtensions.TryGetRandomPointInBoundary(UnityEngine.Splines.Spline,Unity.Mathematics.Random@,Unity.Mathematics.float3@)">
+  TryGetRandomPointInBoundary(Spline, ref Random, out float3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetRandomPointInBoundary(this Spline boundary, ref Random random, out float3 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>boundary</code> <span class="xref">Spline</span></dt>
+    <dd></dd>
+    <dt><code>random</code> <span class="xref">Random</span></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Splines_SplineExtensions_UnionNonZero_" data-uid="Gbros.Splines.SplineExtensions.UnionNonZero*"></a>
+
+  <h3 id="Gbros_Splines_SplineExtensions_UnionNonZero_Clipper2Lib_PathsD_" data-uid="Gbros.Splines.SplineExtensions.UnionNonZero(Clipper2Lib.PathsD)">
+  UnionNonZero(PathsD)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PathsD UnionNonZero(this PathsD subject)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>subject</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">PathsD</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

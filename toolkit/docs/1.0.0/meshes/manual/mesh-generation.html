@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Mesh generation | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Mesh generation | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.manual.mesh-generation">
+<h1 id="mesh-generation">Mesh generation</h1>
+
+<p>Mesh providers supply native geometry to components. <code>GeneratedMeshOutput</code> owns the Unity mesh published to a target filter and manages optional renderer and collider updates. Source geometry and published output have independent ownership.</p>
+<h2 id="provider-backed-mesh-output">Provider-backed mesh output</h2>
+<p><code>MeshComponent</code> schedules its <code>IMeshProvider</code> source in <code>Create</code> and publishes the result through <code>Output</code>. Adding the component in the editor creates a local <code>MeshFilter</code> and <code>MeshRenderer</code>; an external target can use a filter without a renderer. An unresolved or reserved target prevents execution and preserves the previous output. A failure after generation starts clears the component's owned output and restores previous target references where they still point to that output. Source meshes remain owned by their providers or creators.</p>
+<p>The procedural provider families include primitive meshes, boulders, layered rock
+formations, crystals, cliffs, tree parts, scatter batches and mesh modifiers. Provider
+settings are evaluated on the managed boundary; generation code should receive flat
+values and native arrays.</p>
+<h2 id="sweep-a-profile-along-paths">Sweep a profile along paths</h2>
+<p><code>SweepMeshProvider</code> consumes an <code>IPathsProvider</code> and a polygon <code>Profile</code>. Each ordered
+path range produces a sweep; the source can provide ordered points, polygon contours or
+spline samples through the spline adapter. This keeps path sampling in the source adapter
+and the mesh kernel independent of Unity Splines. Open paths receive end caps when
+<code>CloseEnds</code> is enabled; closed paths have no path ends to cap. The profile offset,
+rotation, scale, frame method, UV tiling and optional projection mesh control the result.</p>
+<p>Profile contours are resolved as polygon geometry before sweep generation. Each path
+range retains its open or closed state; a closed range connects its last sample back to
+its first through that flag, so an extra terminal copy is not required.</p>
+<h2 id="profiled-extrusion">Profiled extrusion</h2>
+<p><code>ExtrudeMeshComponent</code> is the thin component adapter for <code>ExtrudeMeshModifier</code>. Its
+<code>Source</code> supplies geometry independently of the <code>Target</code> mesh filter. The default
+<code>MeshProvider</code> retains the original local mesh reference, so repeated execution
+does not extrude the previous result. The component initializes this source from a local
+mesh when added; an explicit source can replace it. <code>SourceTransform</code> defines the input
+mesh's coordinate space. Runtime-created mesh inputs remain
+owned by their creator and must remain alive while the provider uses them.</p>
+<p>For multiple modifiers, use <code>MeshComponent</code> with a <code>MeshPipelineProvider</code>: its <code>Source</code> supplies
+the initial geometry, <code>Modifiers</code> applies <code>ExtrudeMeshModifier</code>, and the component's
+<code>Output</code> publishes the result.</p>
+<p><code>segments</code> describes the profile from outer to inner ring; each segment has a height,
+outer/inner profile curves and profile segment count. <code>extrusionMode</code> can use a fixed
+world distance or a directed height target found through the configured layer mask
+and max ray distance. Side and top UV transforms are independent. Surface-layer
+settings assign generated material/attribute data.</p>
+<p>The modifier validates surface-layer and segment settings before writing. <code>UpdateExistingCollider</code>
+controls whether an existing collider on the target receives the output; the component
+does not add a collider. An unresolved target or invalid configuration returns without
+publishing new geometry. Physics-layer extrusion also supports explicit source and
+output collider exclusions for its ground raycast.</p>
+<h2 id="mesh-post-processing-and-spline-input">Mesh post-processing and spline input</h2>
+<p><code>SubdivideMeshComponent</code> increases topology before deformation. Spline adapter
+components can then apply elevation, deterministic noise, vertex colour influence,
+walls, sweeps or repeated mesh segments. The order matters: displacement requires
+enough vertices, and vertex painting normally belongs after the final deformation.
+Each generated mesh has one owner. Child modifier components can use a
+<code>MeshFilterMeshProvider</code> reading the same parent filter as their <code>Target</code>. They modify
+the owner's mesh in execution order, including selection regions authored on child
+objects or prefabs. Set the child's execution mode to <code>Root</code> to rebuild the workflow
+from its source without accumulating changes. <code>ExecuteSelf</code> applies only that modifier
+to the current input and can accumulate changes when reading the target's current mesh.
+The owner retains responsibility for mesh disposal
+and restoring the filter and collider. Independent generators cannot share one target.
+An ordered <code>MeshPipelineProvider</code> modifier list also supports composition within one
+component. Use distinct filters when intermediate meshes must remain available.
+<code>MeshFilterMeshProvider</code> itself only reads the filter's current mesh.</p>
+<p>Ownership conflicts are reported before generation starts and preserve the current output.
+Disabling or clearing a publisher restores previous filter and collider references only
+when they still point to that publisher's result. Their previous meshes may differ.
+Editor preview reconstructs through the normal execution scheduler. At runtime,
+generation waits for <code>Execute</code> or <code>ExecuteOnStart</code>.</p>
+<p><code>SplineMeshComponent</code> repeats a provider mesh along every source spline. <code>spacing</code> is
+world distance between instances; <code>SegmentStretchMode</code> controls whether the last or all
+segments stretch or spacing is distributed. Mesh rotation and roll are degrees,
+<code>scale</code> is multiplicative, <code>pivotOffset</code> and <code>curveOffset</code> are mesh/path offsets, and
+UV stretch mode controls U or V remapping. The output clears and releases through its
+generated-output handle; it does not own the source mesh provider's asset.</p>
+<h2 id="coordinate-spaces-materials-and-colliders">Coordinate spaces, materials and colliders</h2>
+<p>Mesh providers generally author vertices in provider-local coordinates. Components
+explicitly transform them into the generated output's local space. A source transform,
+target transform, non-uniform scale and pivot therefore affect both geometry and bounds;
+inspect them together. Generated material slots may preserve source slots or append cap
+materials depending on the component setting. A renderer and its collider are not
+automatically equivalent when a workflow selects a separate collider output or lower
+resolution.</p>
+<h2 id="performance-and-memory">Performance and memory</h2>
+<p>Use Burst jobs and native collections for vertex-heavy work. <code>MeshData</code>, temporary
+NativeArrays and job results must be disposed after completion; persistent generated
+outputs are released by their owning component. Do not cache mesh-noise deformation
+results: noise must remain correct for changing seeds, splines and meshes. Reuse output
+buffers where the component already provides a <code>GeneratedMeshOutput</code>, and measure mesh,
+collider and material stages separately in Executable Diagnostics.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PointProviderUtility | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PointProviderUtility | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Core.Points.PointProviderUtility">
+
+
+
+  <h1 id="Gbros_Core_Points_PointProviderUtility" data-uid="Gbros.Core.Points.PointProviderUtility" class="text-break">
+Class PointProviderUtility  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Core.html">Core</a>.<a class="xref" href="Gbros.Core.Points.html">Points</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Core.Points.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class PointProviderUtility</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PointProviderUtility</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_AddRequested_" data-uid="Gbros.Core.Points.PointProviderUtility.AddRequested*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_AddRequested_Unity_Collections_NativeList_Unity_Mathematics_RigidTransform___Unity_Mathematics_RigidTransform_System_Int32_Gbros_Core_Points_PointProviderRequest__" data-uid="Gbros.Core.Points.PointProviderUtility.AddRequested(Unity.Collections.NativeList{Unity.Mathematics.RigidTransform}@,Unity.Mathematics.RigidTransform,System.Int32,Gbros.Core.Points.PointProviderRequest@)">
+  AddRequested(ref NativeList&lt;RigidTransform&gt;, RigidTransform, int, in PointProviderRequest)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void AddRequested(ref NativeList&lt;RigidTransform&gt; output, RigidTransform point, int sourceIndex, in PointProviderRequest request)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>output</code> <span class="xref">NativeList</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">RigidTransform</span></dt>
+    <dd></dd>
+    <dt><code>sourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_Create_" data-uid="Gbros.Core.Points.PointProviderUtility.Create*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_Create_Unity_Mathematics_float3_Unity_Mathematics_quaternion_" data-uid="Gbros.Core.Points.PointProviderUtility.Create(Unity.Mathematics.float3,Unity.Mathematics.quaternion)">
+  Create(float3, quaternion)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static RigidTransform Create(float3 position, quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">RigidTransform</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_Create_" data-uid="Gbros.Core.Points.PointProviderUtility.Create*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_Create_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="Gbros.Core.Points.PointProviderUtility.Create(UnityEngine.Vector3,UnityEngine.Quaternion)">
+  Create(Vector3, Quaternion)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static RigidTransform Create(Vector3 position, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">Quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">RigidTransform</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_CreateEmpty_" data-uid="Gbros.Core.Points.PointProviderUtility.CreateEmpty*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_CreateEmpty_Unity_Collections_Allocator_Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.CreateEmpty(Unity.Collections.Allocator,Unity.Jobs.JobHandle)">
+  CreateEmpty(Allocator, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static GeometryResult&lt;PointGeometryData&gt; CreateEmpty(Allocator allocator, JobHandle dependency = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.Points.PointGeometryData.html">PointGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_CreateList_" data-uid="Gbros.Core.Points.PointProviderUtility.CreateList*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_CreateList_Unity_Collections_Allocator_System_Int32_" data-uid="Gbros.Core.Points.PointProviderUtility.CreateList(Unity.Collections.Allocator,System.Int32)">
+  CreateList(Allocator, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static NativeList&lt;RigidTransform&gt; CreateList(Allocator allocator, int capacity = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>capacity</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeList</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ScheduleCopyPositions_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleCopyPositions*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ScheduleCopyPositions_Unity_Collections_NativeArray_Unity_Mathematics_RigidTransform__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleCopyPositions(Unity.Collections.NativeArray{Unity.Mathematics.RigidTransform},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Jobs.JobHandle)">
+  ScheduleCopyPositions(NativeArray&lt;RigidTransform&gt;, NativeArray&lt;float3&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle ScheduleCopyPositions(NativeArray&lt;RigidTransform&gt; points, NativeArray&lt;float3&gt; positions, JobHandle dependency)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>positions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ScheduleCopyPositions_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleCopyPositions*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ScheduleCopyPositions_Unity_Collections_NativeArray_Unity_Mathematics_RigidTransform__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Mathematics_float4x4_Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleCopyPositions(Unity.Collections.NativeArray{Unity.Mathematics.RigidTransform},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Mathematics.float4x4,Unity.Jobs.JobHandle)">
+  ScheduleCopyPositions(NativeArray&lt;RigidTransform&gt;, NativeArray&lt;float3&gt;, float4x4, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle ScheduleCopyPositions(NativeArray&lt;RigidTransform&gt; points, NativeArray&lt;float3&gt; positions, float4x4 matrix, JobHandle dependency)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>positions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>matrix</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ScheduleFill_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFill*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ScheduleFill_Gbros_Core_Points_IFixedCountPointsProvider_Gbros_Core_GeometryContext__Unity_Collections_NativeSlice_Unity_Mathematics_RigidTransform__Gbros_Core_Points_PointProviderRequest__Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFill(Gbros.Core.Points.IFixedCountPointsProvider,Gbros.Core.GeometryContext@,Unity.Collections.NativeSlice{Unity.Mathematics.RigidTransform},Gbros.Core.Points.PointProviderRequest@,Unity.Jobs.JobHandle)">
+  ScheduleFill(IFixedCountPointsProvider, in GeometryContext, NativeSlice&lt;RigidTransform&gt;, in PointProviderRequest, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle ScheduleFill(IFixedCountPointsProvider provider, in GeometryContext context, NativeSlice&lt;RigidTransform&gt; output, in PointProviderRequest request, JobHandle dependency)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>context</code> <a class="xref" href="Gbros.Core.GeometryContext.html">GeometryContext</a></dt>
+    <dd></dd>
+    <dt><code>output</code> <span class="xref">NativeSlice</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ScheduleFill_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFill*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ScheduleFill_Gbros_Core_Points_IFixedCountPointsProvider_UnityEngine_Transform_Unity_Collections_NativeSlice_Unity_Mathematics_RigidTransform__Gbros_Core_Points_PointProviderRequest__Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFill(Gbros.Core.Points.IFixedCountPointsProvider,UnityEngine.Transform,Unity.Collections.NativeSlice{Unity.Mathematics.RigidTransform},Gbros.Core.Points.PointProviderRequest@,Unity.Jobs.JobHandle)">
+  ScheduleFill(IFixedCountPointsProvider, Transform, NativeSlice&lt;RigidTransform&gt;, in PointProviderRequest, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle ScheduleFill(IFixedCountPointsProvider provider, Transform input, NativeSlice&lt;RigidTransform&gt; output, in PointProviderRequest request, JobHandle dependency)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>input</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>output</code> <span class="xref">NativeSlice</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ScheduleFillPositions_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFillPositions*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ScheduleFillPositions_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeSlice_Unity_Mathematics_RigidTransform__Gbros_Core_Points_PointProviderRequest__Unity_Mathematics_quaternion_Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Points.PointProviderUtility.ScheduleFillPositions(Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeSlice{Unity.Mathematics.RigidTransform},Gbros.Core.Points.PointProviderRequest@,Unity.Mathematics.quaternion,Unity.Jobs.JobHandle)">
+  ScheduleFillPositions(NativeArray&lt;float3&gt;, NativeSlice&lt;RigidTransform&gt;, in PointProviderRequest, quaternion, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JobHandle ScheduleFillPositions(NativeArray&lt;float3&gt; positions, NativeSlice&lt;RigidTransform&gt; output, in PointProviderRequest request, quaternion rotation, JobHandle dependency)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>positions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>output</code> <span class="xref">NativeSlice</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ToFloat4_" data-uid="Gbros.Core.Points.PointProviderUtility.ToFloat4*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ToFloat4_Unity_Mathematics_quaternion_" data-uid="Gbros.Core.Points.PointProviderUtility.ToFloat4(Unity.Mathematics.quaternion)">
+  ToFloat4(quaternion)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float4 ToFloat4(quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_ToUnityQuaternion_" data-uid="Gbros.Core.Points.PointProviderUtility.ToUnityQuaternion*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_ToUnityQuaternion_Unity_Mathematics_quaternion_" data-uid="Gbros.Core.Points.PointProviderUtility.ToUnityQuaternion(Unity.Mathematics.quaternion)">
+  ToUnityQuaternion(quaternion)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Quaternion ToUnityQuaternion(quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TryGetCount_" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetCount*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TryGetCount_Gbros_Core_Points_IFixedCountPointsProvider_Gbros_Core_GeometryContext__Gbros_Core_Points_PointProviderRequest__System_Int32__" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetCount(Gbros.Core.Points.IFixedCountPointsProvider,Gbros.Core.GeometryContext@,Gbros.Core.Points.PointProviderRequest@,System.Int32@)">
+  TryGetCount(IFixedCountPointsProvider, in GeometryContext, in PointProviderRequest, out int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetCount(IFixedCountPointsProvider provider, in GeometryContext context, in PointProviderRequest request, out int count)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>context</code> <a class="xref" href="Gbros.Core.GeometryContext.html">GeometryContext</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TryGetCount_" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetCount*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TryGetCount_Gbros_Core_Points_IFixedCountPointsProvider_UnityEngine_Transform_Gbros_Core_Points_PointProviderRequest__System_Int32__" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetCount(Gbros.Core.Points.IFixedCountPointsProvider,UnityEngine.Transform,Gbros.Core.Points.PointProviderRequest@,System.Int32@)">
+  TryGetCount(IFixedCountPointsProvider, Transform, in PointProviderRequest, out int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetCount(IFixedCountPointsProvider provider, Transform input, in PointProviderRequest request, out int count)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>input</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TryGetLocalPoint_" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetLocalPoint*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TryGetLocalPoint_Gbros_Core_Providers_IValueProvider_UnityEngine_Transform_UnityEngine_Vector2__UnityEngine_Transform_Unity_Mathematics_float2__" data-uid="Gbros.Core.Points.PointProviderUtility.TryGetLocalPoint(Gbros.Core.Providers.IValueProvider{UnityEngine.Transform,UnityEngine.Vector2},UnityEngine.Transform,Unity.Mathematics.float2@)">
+  TryGetLocalPoint(IValueProvider&lt;Transform, Vector2&gt;, Transform, out float2)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetLocalPoint(IValueProvider&lt;Transform, Vector2&gt; pointProvider, Transform input, out float2 localPoint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pointProvider</code> <a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>input</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>localPoint</code> <span class="xref">float2</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TrySchedule_" data-uid="Gbros.Core.Points.PointProviderUtility.TrySchedule*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TrySchedule_Gbros_Core_Points_IPointsProvider_Gbros_Core_GeometryContext__Gbros_Core_Points_PointProviderRequest__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Gbros_Core_GeometryResult_Gbros_Core_Points_PointGeometryData___" data-uid="Gbros.Core.Points.PointProviderUtility.TrySchedule(Gbros.Core.Points.IPointsProvider,Gbros.Core.GeometryContext@,Gbros.Core.Points.PointProviderRequest@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Gbros.Core.GeometryResult{Gbros.Core.Points.PointGeometryData}@)">
+  TrySchedule(IPointsProvider, in GeometryContext, in PointProviderRequest, Allocator, JobHandle, out GeometryResult&lt;PointGeometryData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TrySchedule(IPointsProvider provider, in GeometryContext context, in PointProviderRequest request, Allocator allocator, JobHandle dependency, out GeometryResult&lt;PointGeometryData&gt; result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IPointsProvider.html">IPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>context</code> <a class="xref" href="Gbros.Core.GeometryContext.html">GeometryContext</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.Points.PointGeometryData.html">PointGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TrySchedule_" data-uid="Gbros.Core.Points.PointProviderUtility.TrySchedule*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TrySchedule_Gbros_Core_Points_IPointsProvider_UnityEngine_Transform_Gbros_Core_Points_PointProviderRequest__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Gbros_Core_GeometryResult_Gbros_Core_Points_PointGeometryData___" data-uid="Gbros.Core.Points.PointProviderUtility.TrySchedule(Gbros.Core.Points.IPointsProvider,UnityEngine.Transform,Gbros.Core.Points.PointProviderRequest@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Gbros.Core.GeometryResult{Gbros.Core.Points.PointGeometryData}@)">
+  TrySchedule(IPointsProvider, Transform, in PointProviderRequest, Allocator, JobHandle, out GeometryResult&lt;PointGeometryData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TrySchedule(IPointsProvider provider, Transform input, in PointProviderRequest request, Allocator allocator, JobHandle dependency, out GeometryResult&lt;PointGeometryData&gt; result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IPointsProvider.html">IPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>input</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.Points.PointGeometryData.html">PointGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TryScheduleFixed_" data-uid="Gbros.Core.Points.PointProviderUtility.TryScheduleFixed*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TryScheduleFixed_Gbros_Core_Points_IFixedCountPointsProvider_Gbros_Core_GeometryContext__Gbros_Core_Points_PointProviderRequest__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Gbros_Core_GeometryResult_Gbros_Core_Points_PointGeometryData___" data-uid="Gbros.Core.Points.PointProviderUtility.TryScheduleFixed(Gbros.Core.Points.IFixedCountPointsProvider,Gbros.Core.GeometryContext@,Gbros.Core.Points.PointProviderRequest@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Gbros.Core.GeometryResult{Gbros.Core.Points.PointGeometryData}@)">
+  TryScheduleFixed(IFixedCountPointsProvider, in GeometryContext, in PointProviderRequest, Allocator, JobHandle, out GeometryResult&lt;PointGeometryData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryScheduleFixed(IFixedCountPointsProvider provider, in GeometryContext context, in PointProviderRequest request, Allocator allocator, JobHandle dependency, out GeometryResult&lt;PointGeometryData&gt; result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>context</code> <a class="xref" href="Gbros.Core.GeometryContext.html">GeometryContext</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.Points.PointGeometryData.html">PointGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Points_PointProviderUtility_TryScheduleFixed_" data-uid="Gbros.Core.Points.PointProviderUtility.TryScheduleFixed*"></a>
+
+  <h3 id="Gbros_Core_Points_PointProviderUtility_TryScheduleFixed_Gbros_Core_Points_IFixedCountPointsProvider_UnityEngine_Transform_Gbros_Core_Points_PointProviderRequest__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Gbros_Core_GeometryResult_Gbros_Core_Points_PointGeometryData___" data-uid="Gbros.Core.Points.PointProviderUtility.TryScheduleFixed(Gbros.Core.Points.IFixedCountPointsProvider,UnityEngine.Transform,Gbros.Core.Points.PointProviderRequest@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Gbros.Core.GeometryResult{Gbros.Core.Points.PointGeometryData}@)">
+  TryScheduleFixed(IFixedCountPointsProvider, Transform, in PointProviderRequest, Allocator, JobHandle, out GeometryResult&lt;PointGeometryData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryScheduleFixed(IFixedCountPointsProvider provider, Transform input, in PointProviderRequest request, Allocator allocator, JobHandle dependency, out GeometryResult&lt;PointGeometryData&gt; result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IFixedCountPointsProvider.html">IFixedCountPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>input</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Core.Points.PointProviderRequest.html">PointProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Core.Points.PointGeometryData.html">PointGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

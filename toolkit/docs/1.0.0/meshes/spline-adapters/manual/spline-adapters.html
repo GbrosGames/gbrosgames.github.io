@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Spline adapter workflows | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Spline adapter workflows | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.spline-adapters.manual.spline-adapters">
+<h1 id="spline-adapter-workflows">Spline adapter workflows</h1>
+
+<p><code>Gbros.Meshes.SplineAdapters</code> keeps spline-driven mesh workflows in an optional package. The
+runtime assembly consumes <code>SplineContainer</code> values through the normal value-provider system, so
+each component can point at an authored spline without coupling the base Meshes package to a
+particular scene.</p>
+<h2 id="ribbon-and-deformation">Ribbon and deformation</h2>
+<p>The <a class="xref" href="../../SplineAdapterSamples/01_RibbonAndDeformation/Guides/ribbon-and-deformation.html">Ribbon and Deformation sample</a> contains
+two related workflows:</p>
+<ol>
+<li><code>MeshComponent</code> with <code>RibbonMeshProvider</code> samples <code>Authoring/Ribbon Path</code> and creates <code>Generated/Ribbon Mesh</code>.</li>
+<li><code>MeshComponent</code> with <code>PolygonMeshProvider</code> creates the surface, then a second <code>MeshComponent</code>
+with a <code>MeshPipelineProvider</code> and <code>SubdivideMeshModifier</code> adds topology to a separate output.
+<code>ElevationComponent</code> raises the surface, <code>NoiseMeshComponent</code> applies
+seeded spline-masked noise, and <code>VertexPaintComponent</code> writes the final influence.</li>
+</ol>
+<p>Edit the source spline or a component setting, then use <code>Regenerate</code> in the presentation panel.
+The sample-owned presentation timeline orbits a source knot and restores the authored state when
+playback stops.</p>
+<h2 id="spline-cliffs">Spline cliffs</h2>
+<p>The <a class="xref" href="../../SplineAdapterSamples/02_SplineCliffs/Guides/spline-cliffs.html">Spline Cliffs sample</a> configures
+<code>SplineMeshComponent</code> with <code>CliffMeshProvider</code> and compares <code>Open Spline Cliff</code> with
+<code>Closed Spline Cliff</code>. <code>StretchAll</code> fits repeated segments to the sampled path, while face and
+end-cap settings control the visible cliff profile.</p>
+<p>Both paths are authored under <code>Authoring</code>, and <code>Generated/Spline Cliff</code> is rebuilt by the scoped
+spline change detector. The presentation timeline moves the first source knot, changes the
+generated cliff, and restores the original knot on stop.</p>
+<h2 id="ownership-and-performance">Ownership and performance</h2>
+<p>Keep authored spline containers in the sample's <code>Authoring</code> hierarchy and generated mesh outputs
+under <code>Generated</code>. Do not feed generated spline containers back into the source change detector.
+Spline sampling, subdivision, deformation, and collider cooking remain separate costs; profile the
+complete workflow when changing resolution or output settings.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

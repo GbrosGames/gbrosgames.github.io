@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PolygonMeshGeneration | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PolygonMeshGeneration | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.PolygonMeshGeneration">
+
+
+
+  <h1 id="Gbros_Meshes_PolygonMeshGeneration" data-uid="Gbros.Meshes.PolygonMeshGeneration" class="text-break">
+Class PolygonMeshGeneration  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class PolygonMeshGeneration</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PolygonMeshGeneration</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_MergePositionsAndConstraints_" data-uid="Gbros.Meshes.PolygonMeshGeneration.MergePositionsAndConstraints*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_MergePositionsAndConstraints_Unity_Collections_NativeArray_Unity_Mathematics_double2__Unity_Collections_NativeArray_Gbros_Meshes_PolygonMeshData__Unity_Collections_NativeArray_Unity_Mathematics_double2___Unity_Collections_NativeArray_System_Int32___Unity_Collections_Allocator_" data-uid="Gbros.Meshes.PolygonMeshGeneration.MergePositionsAndConstraints(Unity.Collections.NativeArray{Unity.Mathematics.double2},Unity.Collections.NativeArray{Gbros.Meshes.PolygonMeshData},Unity.Collections.NativeArray{Unity.Mathematics.double2}@,Unity.Collections.NativeArray{System.Int32}@,Unity.Collections.Allocator)">
+  MergePositionsAndConstraints(NativeArray&lt;double2&gt;, NativeArray&lt;PolygonMeshData&gt;, out NativeArray&lt;double2&gt;, out NativeArray&lt;int&gt;, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void MergePositionsAndConstraints(NativeArray&lt;double2&gt; positions, NativeArray&lt;PolygonMeshData&gt; polygons, out NativeArray&lt;double2&gt; mergedPositions, out NativeArray&lt;int&gt; constraintEdges, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>positions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">double2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>polygons</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="Gbros.Meshes.PolygonMeshData.html">PolygonMeshData</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>mergedPositions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">double2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>constraintEdges</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_ToExtrudedMesh_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToExtrudedMesh*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_ToExtrudedMesh_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__System_Single_System_Single_Gbros_Meshes_RefineMode_System_Single_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToExtrudedMesh(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},System.Single,System.Single,Gbros.Meshes.RefineMode,System.Single)">
+  ToExtrudedMesh(PathD, IList&lt;PathD&gt;, float, float, RefineMode, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh ToExtrudedMesh(this PathD island, IList&lt;PathD&gt; holes, float height, float verticalOffset, RefineMode refineMode, float refineSpacing)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>verticalOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Mesh</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__Gbros_Meshes_RefineMode_System_Single_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},Gbros.Meshes.RefineMode,System.Single)">
+  ToMesh(PathD, IList&lt;PathD&gt;, RefineMode, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh ToMesh(this PathD island, IList&lt;PathD&gt; holes, RefineMode refineMode, float refineSpacing)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Mesh</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__Gbros_Meshes_RefineMode_System_Single_System_Boolean_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},Gbros.Meshes.RefineMode,System.Single,System.Boolean)">
+  ToMesh(PathD, IList&lt;PathD&gt;, RefineMode, float, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh ToMesh(this PathD island, IList&lt;PathD&gt; holes, RefineMode refineMode, float refineSpacing, bool allowGridCellMesh)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>allowGridCellMesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Mesh</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_Clipper2Lib_PathsD_Gbros_Meshes_RefineMode_System_Single_System_Boolean_UnityEngine_CombineInstance____" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh(Clipper2Lib.PathsD,Gbros.Meshes.RefineMode,System.Single,System.Boolean,UnityEngine.CombineInstance[]@)">
+  ToMesh(PathsD, RefineMode, float, bool, out CombineInstance[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int ToMesh(this PathsD paths, RefineMode refineMode, float refineSpacing, bool allowGridCellMesh, out CombineInstance[] combinedInstances)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>allowGridCellMesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>combinedInstances</code> <span class="xref">CombineInstance</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_ToMesh_Clipper2Lib_PathsD_Gbros_Meshes_RefineMode_System_Single_UnityEngine_CombineInstance____" data-uid="Gbros.Meshes.PolygonMeshGeneration.ToMesh(Clipper2Lib.PathsD,Gbros.Meshes.RefineMode,System.Single,UnityEngine.CombineInstance[]@)">
+  ToMesh(PathsD, RefineMode, float, out CombineInstance[])
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int ToMesh(this PathsD paths, RefineMode refineMode, float refineSpacing, out CombineInstance[] combinedInstances)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>combinedInstances</code> <span class="xref">CombineInstance</span>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_TryAppendExtrudedMeshData_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryAppendExtrudedMeshData*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_TryAppendExtrudedMeshData_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__System_Single_System_Single_Gbros_Meshes_RefineMode_System_Single_Unity_Collections_NativeList_Unity_Mathematics_float3__Unity_Collections_NativeList_System_Int32__" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryAppendExtrudedMeshData(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},System.Single,System.Single,Gbros.Meshes.RefineMode,System.Single,Unity.Collections.NativeList{Unity.Mathematics.float3},Unity.Collections.NativeList{System.Int32})">
+  TryAppendExtrudedMeshData(PathD, IList&lt;PathD&gt;, float, float, RefineMode, float, NativeList&lt;float3&gt;, NativeList&lt;int&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryAppendExtrudedMeshData(this PathD island, IList&lt;PathD&gt; holes, float height, float verticalOffset, RefineMode refineMode, float refineSpacing, NativeList&lt;float3&gt; vertices, NativeList&lt;int&gt; triangles)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>verticalOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_TryGetCombinedMeshData_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetCombinedMeshData*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_TryGetCombinedMeshData_Clipper2Lib_PathsD_Gbros_Meshes_RefineMode_System_Single_System_Boolean_Unity_Collections_NativeArray_Unity_Mathematics_float3___Unity_Collections_NativeArray_System_Int32___Unity_Collections_NativeArray_Unity_Mathematics_float2___System_Boolean_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetCombinedMeshData(Clipper2Lib.PathsD,Gbros.Meshes.RefineMode,System.Single,System.Boolean,Unity.Collections.NativeArray{Unity.Mathematics.float3}@,Unity.Collections.NativeArray{System.Int32}@,Unity.Collections.NativeArray{Unity.Mathematics.float2}@,System.Boolean)">
+  TryGetCombinedMeshData(PathsD, RefineMode, float, bool, out NativeArray&lt;float3&gt;, out NativeArray&lt;int&gt;, out NativeArray&lt;float2&gt;, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetCombinedMeshData(this PathsD paths, RefineMode refineMode, float refineSpacing, bool allowGridCellMesh, out NativeArray&lt;float3&gt; vertices, out NativeArray&lt;int&gt; triangles, out NativeArray&lt;float2&gt; uvs, bool contoursAreResolved = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paths</code> <span class="xref">PathsD</span></dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>allowGridCellMesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>contoursAreResolved</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_TryGetMeshData_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetMeshData*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_TryGetMeshData_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__Gbros_Meshes_RefineMode_System_Single_System_Boolean_Unity_Collections_NativeArray_Unity_Mathematics_float3___Unity_Collections_NativeArray_System_Int32___Unity_Collections_NativeArray_Unity_Mathematics_float2___System_Boolean_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetMeshData(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},Gbros.Meshes.RefineMode,System.Single,System.Boolean,Unity.Collections.NativeArray{Unity.Mathematics.float3}@,Unity.Collections.NativeArray{System.Int32}@,Unity.Collections.NativeArray{Unity.Mathematics.float2}@,System.Boolean)">
+  TryGetMeshData(PathD, IList&lt;PathD&gt;, RefineMode, float, bool, out NativeArray&lt;float3&gt;, out NativeArray&lt;int&gt;, out NativeArray&lt;float2&gt;, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetMeshData(this PathD island, IList&lt;PathD&gt; holes, RefineMode refineMode, float refineSpacing, bool allowGridCellMesh, out NativeArray&lt;float3&gt; vertices, out NativeArray&lt;int&gt; triangles, out NativeArray&lt;float2&gt; uvs, bool holesAreResolved = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>allowGridCellMesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>holesAreResolved</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_PolygonMeshGeneration_TryGetMeshData_" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetMeshData*"></a>
+
+  <h3 id="Gbros_Meshes_PolygonMeshGeneration_TryGetMeshData_Clipper2Lib_PathD_System_Collections_Generic_IList_Clipper2Lib_PathD__Gbros_Meshes_RefineMode_System_Single_Unity_Collections_NativeArray_Unity_Mathematics_float3___Unity_Collections_NativeArray_System_Int32___Unity_Collections_NativeArray_Unity_Mathematics_float2___" data-uid="Gbros.Meshes.PolygonMeshGeneration.TryGetMeshData(Clipper2Lib.PathD,System.Collections.Generic.IList{Clipper2Lib.PathD},Gbros.Meshes.RefineMode,System.Single,Unity.Collections.NativeArray{Unity.Mathematics.float3}@,Unity.Collections.NativeArray{System.Int32}@,Unity.Collections.NativeArray{Unity.Mathematics.float2}@)">
+  TryGetMeshData(PathD, IList&lt;PathD&gt;, RefineMode, float, out NativeArray&lt;float3&gt;, out NativeArray&lt;int&gt;, out NativeArray&lt;float2&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryGetMeshData(this PathD island, IList&lt;PathD&gt; holes, RefineMode refineMode, float refineSpacing, out NativeArray&lt;float3&gt; vertices, out NativeArray&lt;int&gt; triangles, out NativeArray&lt;float2&gt; uvs)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>island</code> <span class="xref">PathD</span></dt>
+    <dd></dd>
+    <dt><code>holes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<span class="xref">PathD</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>refineMode</code> <a class="xref" href="Gbros.Meshes.RefineMode.html">RefineMode</a></dt>
+    <dd></dd>
+    <dt><code>refineSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

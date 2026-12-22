@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MeshUtilities | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MeshUtilities | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.MeshUtilities">
+
+
+
+  <h1 id="Gbros_Meshes_MeshUtilities" data-uid="Gbros.Meshes.MeshUtilities" class="text-break">
+Class MeshUtilities  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class MeshUtilities</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MeshUtilities</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_MeshUtilities_Build_" data-uid="Gbros.Meshes.MeshUtilities.Build*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_Build_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_UnityEngine_Color32__System_Int32_Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__" data-uid="Gbros.Meshes.MeshUtilities.Build(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{UnityEngine.Color32},System.Int32,Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4})">
+  Build(Mesh, NativeArray&lt;float3&gt;, NativeArray&lt;int&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;Color32&gt;, int, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Build(Mesh mesh, NativeArray&lt;float3&gt; vertices, NativeArray&lt;int&gt; triangles, NativeArray&lt;float3&gt; normals = null, NativeArray&lt;float2&gt; uvs = null, NativeArray&lt;float2&gt; textureUvs = null, NativeArray&lt;float3&gt; billboardPivots = null, NativeArray&lt;float4&gt; tangents = null, NativeArray&lt;Color32&gt; colors = null, int submesh = 0, NativeArray&lt;float4&gt; textureAtlasMetadata = null, NativeArray&lt;float4&gt; surfaceLayerHeightStrengths = null, NativeArray&lt;float4&gt; surfaceTransitionLayers = null, NativeArray&lt;float4&gt; surfaceTransitionParameters = null, NativeArray&lt;float4&gt; customVertexData = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureUvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>billboardPivots</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>colors</code> <span class="xref">NativeArray</span>&lt;<span class="xref">Color32</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>submesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>textureAtlasMetadata</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceLayerHeightStrengths</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionLayers</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionParameters</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>customVertexData</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_Build_" data-uid="Gbros.Meshes.MeshUtilities.Build*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_Build_UnityEngine_Mesh_Unity_Collections_NativeList_Unity_Mathematics_float3__Unity_Collections_NativeList_System_Int32__Unity_Collections_NativeList_Unity_Mathematics_float3__Unity_Collections_NativeList_Unity_Mathematics_float2__Unity_Collections_NativeList_Unity_Mathematics_float2__Unity_Collections_NativeList_Unity_Mathematics_float3__Unity_Collections_NativeList_Unity_Mathematics_float4__Unity_Collections_NativeList_UnityEngine_Color32__System_Int32_" data-uid="Gbros.Meshes.MeshUtilities.Build(UnityEngine.Mesh,Unity.Collections.NativeList{Unity.Mathematics.float3},Unity.Collections.NativeList{System.Int32},Unity.Collections.NativeList{Unity.Mathematics.float3},Unity.Collections.NativeList{Unity.Mathematics.float2},Unity.Collections.NativeList{Unity.Mathematics.float2},Unity.Collections.NativeList{Unity.Mathematics.float3},Unity.Collections.NativeList{Unity.Mathematics.float4},Unity.Collections.NativeList{UnityEngine.Color32},System.Int32)">
+  Build(Mesh, NativeList&lt;float3&gt;, NativeList&lt;int&gt;, NativeList&lt;float3&gt;, NativeList&lt;float2&gt;, NativeList&lt;float2&gt;, NativeList&lt;float3&gt;, NativeList&lt;float4&gt;, NativeList&lt;Color32&gt;, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Build(Mesh mesh, NativeList&lt;float3&gt; vertices, NativeList&lt;int&gt; triangles, NativeList&lt;float3&gt; normals = null, NativeList&lt;float2&gt; uvs = null, NativeList&lt;float2&gt; textureUvs = null, NativeList&lt;float3&gt; billboardPivots = null, NativeList&lt;float4&gt; tangents = null, NativeList&lt;Color32&gt; colors = null, int submesh = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeList</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeList</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureUvs</code> <span class="xref">NativeList</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>billboardPivots</code> <span class="xref">NativeList</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeList</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>colors</code> <span class="xref">NativeList</span>&lt;<span class="xref">Color32</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>submesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_BuildSubmesh_" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmesh*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_BuildSubmesh_UnityEngine_Mesh_Unity_Collections_NativeArray_System_Int32__System_Int32_" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmesh(UnityEngine.Mesh,Unity.Collections.NativeArray{System.Int32},System.Int32)">
+  BuildSubmesh(Mesh, NativeArray&lt;int&gt;, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void BuildSubmesh(Mesh mesh, NativeArray&lt;int&gt; triangles, int submesh)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>submesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_BuildSubmeshes_" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmeshes*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_BuildSubmeshes_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_UnityEngine_Color32__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_System_UInt16__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmeshes(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{UnityEngine.Color32},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{System.UInt16},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4})">
+  BuildSubmeshes(Mesh, NativeArray&lt;float3&gt;, NativeArray&lt;int&gt;, NativeArray&lt;int&gt;, NativeArray&lt;int&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;Color32&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;ushort&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void BuildSubmeshes(Mesh mesh, NativeArray&lt;float3&gt; vertices, NativeArray&lt;int&gt; indices, NativeArray&lt;int&gt; submeshIndexStarts, NativeArray&lt;int&gt; submeshIndexCounts, NativeArray&lt;float3&gt; normals = null, NativeArray&lt;float2&gt; uvs = null, NativeArray&lt;float2&gt; textureUvs = null, NativeArray&lt;float3&gt; billboardPivots = null, NativeArray&lt;float4&gt; tangents = null, NativeArray&lt;Color32&gt; colors = null, NativeArray&lt;float4&gt; textureAtlasMetadata = null, NativeArray&lt;ushort&gt; indexBuffer16 = null, NativeArray&lt;float4&gt; surfaceLayerHeightStrengths = null, NativeArray&lt;float4&gt; customVertexData = null, NativeArray&lt;float4&gt; surfaceTransitionLayers = null, NativeArray&lt;float4&gt; surfaceTransitionParameters = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indices</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>submeshIndexStarts</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>submeshIndexCounts</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureUvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>billboardPivots</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>colors</code> <span class="xref">NativeArray</span>&lt;<span class="xref">Color32</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureAtlasMetadata</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indexBuffer16</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceLayerHeightStrengths</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>customVertexData</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionLayers</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionParameters</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_BuildSubmeshesWithBounds_" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmeshesWithBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_BuildSubmeshesWithBounds_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_System_Int32__Unity_Collections_NativeArray_System_Int32__UnityEngine_Bounds_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_UnityEngine_Color32__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_System_UInt16__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__System_Boolean_" data-uid="Gbros.Meshes.MeshUtilities.BuildSubmeshesWithBounds(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{System.Int32},Unity.Collections.NativeArray{System.Int32},UnityEngine.Bounds,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{UnityEngine.Color32},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{System.UInt16},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},System.Boolean)">
+  BuildSubmeshesWithBounds(Mesh, NativeArray&lt;float3&gt;, NativeArray&lt;int&gt;, NativeArray&lt;int&gt;, NativeArray&lt;int&gt;, Bounds, NativeArray&lt;float3&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;Color32&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;ushort&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void BuildSubmeshesWithBounds(Mesh mesh, NativeArray&lt;float3&gt; vertices, NativeArray&lt;int&gt; indices, NativeArray&lt;int&gt; submeshIndexStarts, NativeArray&lt;int&gt; submeshIndexCounts, Bounds bounds, NativeArray&lt;float3&gt; normals = null, NativeArray&lt;float2&gt; uvs = null, NativeArray&lt;float2&gt; textureUvs = null, NativeArray&lt;float3&gt; billboardPivots = null, NativeArray&lt;float4&gt; tangents = null, NativeArray&lt;Color32&gt; colors = null, NativeArray&lt;float4&gt; textureAtlasMetadata = null, NativeArray&lt;ushort&gt; indexBuffer16 = null, NativeArray&lt;float4&gt; surfaceLayerHeightStrengths = null, NativeArray&lt;float4&gt; customVertexData = null, NativeArray&lt;float4&gt; surfaceTransitionLayers = null, NativeArray&lt;float4&gt; surfaceTransitionParameters = null, bool indexBuffer16IsPrepared = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indices</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>submeshIndexStarts</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>submeshIndexCounts</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>bounds</code> <span class="xref">Bounds</span></dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureUvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>billboardPivots</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>colors</code> <span class="xref">NativeArray</span>&lt;<span class="xref">Color32</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureAtlasMetadata</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indexBuffer16</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceLayerHeightStrengths</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>customVertexData</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionLayers</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionParameters</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indexBuffer16IsPrepared</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_BuildWithBounds_" data-uid="Gbros.Meshes.MeshUtilities.BuildWithBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_BuildWithBounds_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_System_Int32__UnityEngine_Bounds_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float2__Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_UnityEngine_Color32__System_Int32_Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__Unity_Collections_NativeArray_Unity_Mathematics_float4__" data-uid="Gbros.Meshes.MeshUtilities.BuildWithBounds(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{System.Int32},UnityEngine.Bounds,Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float2},Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{UnityEngine.Color32},System.Int32,Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4},Unity.Collections.NativeArray{Unity.Mathematics.float4})">
+  BuildWithBounds(Mesh, NativeArray&lt;float3&gt;, NativeArray&lt;int&gt;, Bounds, NativeArray&lt;float3&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float2&gt;, NativeArray&lt;float3&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;Color32&gt;, int, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;, NativeArray&lt;float4&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void BuildWithBounds(Mesh mesh, NativeArray&lt;float3&gt; vertices, NativeArray&lt;int&gt; triangles, Bounds bounds, NativeArray&lt;float3&gt; normals = null, NativeArray&lt;float2&gt; uvs = null, NativeArray&lt;float2&gt; textureUvs = null, NativeArray&lt;float3&gt; billboardPivots = null, NativeArray&lt;float4&gt; tangents = null, NativeArray&lt;Color32&gt; colors = null, int submesh = 0, NativeArray&lt;float4&gt; textureAtlasMetadata = null, NativeArray&lt;float4&gt; surfaceLayerHeightStrengths = null, NativeArray&lt;float4&gt; surfaceTransitionLayers = null, NativeArray&lt;float4&gt; surfaceTransitionParameters = null, NativeArray&lt;float4&gt; customVertexData = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>triangles</code> <span class="xref">NativeArray</span>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>bounds</code> <span class="xref">Bounds</span></dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>textureUvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>billboardPivots</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>colors</code> <span class="xref">NativeArray</span>&lt;<span class="xref">Color32</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>submesh</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>textureAtlasMetadata</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceLayerHeightStrengths</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionLayers</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>surfaceTransitionParameters</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>customVertexData</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_ScheduleComputeBounds_" data-uid="Gbros.Meshes.MeshUtilities.ScheduleComputeBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_ScheduleComputeBounds_Unity_Collections_NativeArray_Unity_Mathematics_float3__Unity_Collections_NativeArray_UnityEngine_Bounds__Unity_Jobs_JobHandle_" data-uid="Gbros.Meshes.MeshUtilities.ScheduleComputeBounds(Unity.Collections.NativeArray{Unity.Mathematics.float3},Unity.Collections.NativeArray{UnityEngine.Bounds},Unity.Jobs.JobHandle)">
+  ScheduleComputeBounds(NativeArray&lt;float3&gt;, NativeArray&lt;Bounds&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DiagnosticJobHandle ScheduleComputeBounds(NativeArray&lt;float3&gt; vertices, NativeArray&lt;Bounds&gt; output, JobHandle dependency = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>output</code> <span class="xref">NativeArray</span>&lt;<span class="xref">Bounds</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Diagnostics.DiagnosticJobHandle.html">DiagnosticJobHandle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetNormals_" data-uid="Gbros.Meshes.MeshUtilities.SetNormals*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetNormals_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__" data-uid="Gbros.Meshes.MeshUtilities.SetNormals(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3})">
+  SetNormals(Mesh, NativeArray&lt;float3&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetNormals(Mesh mesh, NativeArray&lt;float3&gt; normals)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>normals</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetTangents_" data-uid="Gbros.Meshes.MeshUtilities.SetTangents*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetTangents_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float4__" data-uid="Gbros.Meshes.MeshUtilities.SetTangents(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float4})">
+  SetTangents(Mesh, NativeArray&lt;float4&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetTangents(Mesh mesh, NativeArray&lt;float4&gt; tangents)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>tangents</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetUVs_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetUVs_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float2__System_Int32_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float2},System.Int32)">
+  SetUVs(Mesh, NativeArray&lt;float2&gt;, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetUVs(Mesh mesh, NativeArray&lt;float2&gt; uvs, int channel = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float2</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>channel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetUVs_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetUVs_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__System_Int32_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3},System.Int32)">
+  SetUVs(Mesh, NativeArray&lt;float3&gt;, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetUVs(Mesh mesh, NativeArray&lt;float3&gt; uvs, int channel)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>channel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetUVs_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetUVs_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float4__System_Int32_" data-uid="Gbros.Meshes.MeshUtilities.SetUVs(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float4},System.Int32)">
+  SetUVs(Mesh, NativeArray&lt;float4&gt;, int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetUVs(Mesh mesh, NativeArray&lt;float4&gt; uvs, int channel)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>uvs</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>channel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_SetVertices_" data-uid="Gbros.Meshes.MeshUtilities.SetVertices*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_SetVertices_UnityEngine_Mesh_Unity_Collections_NativeArray_Unity_Mathematics_float3__" data-uid="Gbros.Meshes.MeshUtilities.SetVertices(UnityEngine.Mesh,Unity.Collections.NativeArray{Unity.Mathematics.float3})">
+  SetVertices(Mesh, NativeArray&lt;float3&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetVertices(Mesh mesh, NativeArray&lt;float3&gt; vertices)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>vertices</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MeshUtilities_TryRefreshCollider_" data-uid="Gbros.Meshes.MeshUtilities.TryRefreshCollider*"></a>
+
+  <h3 id="Gbros_Meshes_MeshUtilities_TryRefreshCollider_UnityEngine_Mesh_UnityEngine_MeshCollider_System_Boolean_" data-uid="Gbros.Meshes.MeshUtilities.TryRefreshCollider(UnityEngine.Mesh,UnityEngine.MeshCollider,System.Boolean)">
+  TryRefreshCollider(Mesh, MeshCollider, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool TryRefreshCollider(Mesh mesh, MeshCollider meshCollider, bool bake)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>mesh</code> <span class="xref">Mesh</span></dt>
+    <dd></dd>
+    <dt><code>meshCollider</code> <span class="xref">MeshCollider</span></dt>
+    <dd></dd>
+    <dt><code>bake</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

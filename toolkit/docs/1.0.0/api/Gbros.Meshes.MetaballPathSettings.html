@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetaballPathSettings | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetaballPathSettings | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.MetaballPathSettings">
+
+
+
+  <h1 id="Gbros_Meshes_MetaballPathSettings" data-uid="Gbros.Meshes.MetaballPathSettings" class="text-break">
+Class MetaballPathSettings  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[UseCustomPropertyDrawer]
+public class MetaballPathSettings : DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html">DirectedHeightProviderSettings</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>&gt;</div>
+      <div><span class="xref">MetaballPathSettings</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Gbros.Meshes.MetaballPointsSettings.html">MetaballPointsSettings</a></div>
+      <div><a class="xref" href="Gbros.Meshes.SplineAdapters.MetaballSplineSettings.html">MetaballSplineSettings</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightTargetMode">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightTargetMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_height">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.height</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightDirectionSpace">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightDirectionSpace</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightPlacement">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightPlacement</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightManualOffset">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightManualOffset</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightTargetLevel">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightTargetLevel</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightTargetLayer">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightTargetLayer</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightMaximumRayDistance">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightMaximumRayDistance</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightRayDirection">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightRayDirection</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_heightMissMode">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.heightMissMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_Resolve__0_">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.Resolve(Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Providers.DirectedHeightProviderSettings-2.html#Gbros_Core_Providers_DirectedHeightProviderSettings_2_TryResolve__0_Gbros_Core_DirectedHeightSettings__System_String__">DirectedHeightProviderSettings&lt;Transform, MetaballElementContext&gt;.TryResolve(Transform, out DirectedHeightSettings, out string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballPathSettings__ctor_" data-uid="Gbros.Meshes.MetaballPathSettings.#ctor*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings__ctor" data-uid="Gbros.Meshes.MetaballPathSettings.#ctor">
+  MetaballPathSettings()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetaballPathSettings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_color" data-uid="Gbros.Meshes.MetaballPathSettings.color">
+  color
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;MetaballElementContext, Color&gt; color</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>, <span class="xref">Color</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_connectionShape" data-uid="Gbros.Meshes.MetaballPathSettings.connectionShape">
+  connectionShape
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;ShowLoopSettings&quot;)]
+public IValueProvider&lt;Transform, MetaballConnectionShape&gt; connectionShape</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Meshes.MetaballConnectionShape.html">MetaballConnectionShape</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_gaussianSharpness" data-uid="Gbros.Meshes.MetaballPathSettings.gaussianSharpness">
+  gaussianSharpness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;ShowGaussianKernelSettings&quot;)]
+public IValueProvider&lt;Transform, float&gt; gaussianSharpness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_influence" data-uid="Gbros.Meshes.MetaballPathSettings.influence">
+  influence
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;ShowDensityKernelSettings&quot;)]
+[LabelText(&quot;Density Falloff Distance&quot;)]
+public IValueProvider&lt;MetaballElementContext, float&gt; influence</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_isoLevel" data-uid="Gbros.Meshes.MetaballPathSettings.isoLevel">
+  isoLevel
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;ShowDensityKernelSettings&quot;)]
+public IValueProvider&lt;Transform, float&gt; isoLevel</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_kernel" data-uid="Gbros.Meshes.MetaballPathSettings.kernel">
+  kernel
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, MetaballKernel&gt; kernel</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Meshes.MetaballKernel.html">MetaballKernel</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_mode" data-uid="Gbros.Meshes.MetaballPathSettings.mode">
+  mode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, MetaballPointsMode&gt; mode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Meshes.MetaballPointsMode.html">MetaballPointsMode</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_radius" data-uid="Gbros.Meshes.MetaballPathSettings.radius">
+  radius
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;MetaballElementContext, float&gt; radius</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_smoothness" data-uid="Gbros.Meshes.MetaballPathSettings.smoothness">
+  smoothness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;ShowSignedDistanceKernelSettings&quot;)]
+[LabelText(&quot;Element Blend Smoothness&quot;)]
+public IValueProvider&lt;Transform, float&gt; smoothness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_strength" data-uid="Gbros.Meshes.MetaballPathSettings.strength">
+  strength
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;MetaballElementContext, float&gt; strength</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_surfaceData" data-uid="Gbros.Meshes.MetaballPathSettings.surfaceData">
+  surfaceData
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;MetaballElementContext, float&gt; surfaceData</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballElementContext.html">MetaballElementContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_surfaceLayerIndex" data-uid="Gbros.Meshes.MetaballPathSettings.surfaceLayerIndex">
+  surfaceLayerIndex
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;SurfaceLayerSelectionContext, int&gt; surfaceLayerIndex</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerSelectionContext.html">SurfaceLayerSelectionContext</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballPathSettings_ShowDensityKernelSettings_" data-uid="Gbros.Meshes.MetaballPathSettings.ShowDensityKernelSettings*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_ShowDensityKernelSettings" data-uid="Gbros.Meshes.MetaballPathSettings.ShowDensityKernelSettings">
+  ShowDensityKernelSettings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool ShowDensityKernelSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballPathSettings_ShowGaussianKernelSettings_" data-uid="Gbros.Meshes.MetaballPathSettings.ShowGaussianKernelSettings*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_ShowGaussianKernelSettings" data-uid="Gbros.Meshes.MetaballPathSettings.ShowGaussianKernelSettings">
+  ShowGaussianKernelSettings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool ShowGaussianKernelSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballPathSettings_ShowLoopSettings_" data-uid="Gbros.Meshes.MetaballPathSettings.ShowLoopSettings*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_ShowLoopSettings" data-uid="Gbros.Meshes.MetaballPathSettings.ShowLoopSettings">
+  ShowLoopSettings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool ShowLoopSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballPathSettings_ShowSignedDistanceKernelSettings_" data-uid="Gbros.Meshes.MetaballPathSettings.ShowSignedDistanceKernelSettings*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballPathSettings_ShowSignedDistanceKernelSettings" data-uid="Gbros.Meshes.MetaballPathSettings.ShowSignedDistanceKernelSettings">
+  ShowSignedDistanceKernelSettings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool ShowSignedDistanceKernelSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

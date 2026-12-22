@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Spline workflows | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Spline workflows | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.manual.workflows">
+<h1 id="spline-workflows">Spline workflows</h1>
+
+<p>Gbros Splines composes <code>ISplinesProvider</code> sources into native spline geometry. A source
+can read a Unity <code>SplineContainer</code>, convert points or polygons, combine sources, filter,
+sort, or modify another provider. These chains do not require intermediate scene objects.
+See the <a class="xref" href="../../core/manual/geometry-providers.html">geometry provider contract</a> for
+requests, result ownership and job dependencies.</p>
+<p><code>SplineContainerGeometryProvider</code> reads authored scene geometry. <code>SplinesComponent</code>
+publishes a persistent result for readers. Components that write a <code>SplineContainer</code>
+resolve that destination separately; the destination is replaced by its owning component.</p>
+<p>To create a scene destination from a prefab, invoke
+<code>InstantiateSplineContainerCommand</code> explicitly. It can initialize the new container
+through a command receiving that container as its context. Reading a provider never
+instantiates a container or clears its siblings. See
+<a class="xref" href="../../core/manual/commands.html#creating-scene-objects">creating scene objects</a>.</p>
+<h2 id="compose-native-sources">Compose native sources</h2>
+<p><code>PointsSplinesProvider</code> and <code>PolygonSplinesProvider</code> convert their respective <code>Source</code>.
+<code>CombineSplinesProvider</code> combines <code>Sources</code>; selection and sorting preserve a view of
+source knots. <code>ArraySplinesProvider</code> creates additional transformed records while sharing
+knot ranges within its result. <code>ResizeSplinesProvider</code> scales each spline around its own
+bounds center along world axes, preserving its knots and tangent modes.</p>
+<p><code>SplineArrayComponent</code> and <code>SplineResizeComponent</code> delegate to these providers and write
+their target containers. Input and target may be the same container: input is captured
+before the output replaces it. The output transform is preserved.</p>
+<p><code>SplineMeshComponent</code>, <code>SplineWallComponent</code>, <code>SplineColliderComponent</code> and
+<code>SplineLineRendererComponent</code> consume spline providers. <code>MeshComponent</code> consumes an
+<code>IMeshProvider</code>; its <code>SweepMeshProvider</code> uses an <code>IPathsProvider</code> source and a polygon
+<code>Profile</code> to sweep along each ordered input path. <code>AlongSplinePointsProvider</code> and
+<code>SplineKnotsPointsProvider</code> convert native splines to points. Container-specific workflows
+below retain explicit scene destinations.</p>
+<h2 id="coordinate-spaces-and-units">Coordinate spaces and units</h2>
+<p>Unity knots and tangents are stored in their <code>SplineContainer</code> local space. The runtime
+utilities transform source samples into a common world or target space before planar
+operations, and transform output knots back into the target container's local space.
+<code>SplineOffsetComponent.lateralOffset</code>, <code>verticalOffset</code>, obstacle offsets and knot
+constraint <code>PositionOffset</code> are distances in world units. <code>PositionOffset</code> is expressed
+in the source knot's rotation frame; it is not multiplied by target container scale.
+Angles and roll/rotation offsets are degrees. <code>segmentPrecision</code> and similar quality
+values control sampling density or approximation quality; they are not world distances
+unless a component explicitly labels them as such.</p>
+<p>Most area operations treat the XZ plane as the polygon plane. <code>projectOnPlane</code> controls
+whether offset output is flattened or retains a source height profile. A target with a
+non-invertible transform cannot receive a converted result.</p>
+<h2 id="authoring-an-area">Authoring an area</h2>
+<p>For the smallest workflow, add an authored closed <code>SplineContainer</code>, a target
+<code>SplineContainer</code>, and <code>SplineOffsetComponent</code>. Set <code>Source</code>,
+using <code>SplineContainerGeometryProvider</code>, then <code>TargetContainer</code>, <code>lateralOffset</code>, corner join and tangent settings. The component
+runs in <code>BeforeDecorate</code>, clamps lateral offset to <code>[-100, 100]</code>, clears the target and
+writes the offset result. Positive distance inflates/outsets and negative distance
+shrinks/insets. <code>PerSpline</code> treats each input spline independently; the compound mode
+unions closed inputs, infers holes from the configured detection mode and offsets the
+compound shape.</p>
+<p>The <a href="../Samples/offset-closed-shape.html">Offset Closed Shape sample</a> demonstrates this setup.</p>
+<p>Cleanup settings control collinear trimming, non-zero union, knot merging and
+simplification. Lower <code>cornerArcTolerance</code> or higher sampling precision preserves more
+shape detail at greater cost. Open splines use the configured <code>EndType</code>; <code>alwaysClosed</code>
+can turn an output path into a closed loop.</p>
+<p><code>OffsetSplinesProvider</code> exposes the same operation as <code>Source</code> plus <code>Settings</code>. It
+samples and offsets in world XZ, returns native knots, and can feed polygon, mesh, mask
+or point conversions without writing a scene container. Clipper processing is a
+synchronous managed boundary; sampling and knot construction use native jobs.</p>
+<h2 id="combining-shapes">Combining shapes</h2>
+<p><code>SplineBooleanOperationsComponent</code> executes its <code>Operations</code> list sequentially. Each
+entry resolves its <code>Source: ISplinesProvider</code> and applies <code>Union</code>, <code>Intersection</code>,
+<code>Difference</code> or <code>Xor</code> to the result of the preceding entry. The component delegates to <code>BooleanSplinesProvider</code>, then replaces the target after
+successful processing. The first operation records closed and open paths separately;
+subsequent operations use the accumulated result. Open paths are clipped against
+closed polygons according to <code>openSplineMode</code> (<code>Inside</code>, <code>Outside</code> or <code>Both</code>).</p>
+<p>Set <code>segmentPrecision</code> for sampling, <code>simplifyEpsilon</code> and <code>knotMergeDistance</code> for
+output cleanup, and <code>overrideTangentMode</code> when the generated knots should use one
+explicit tangent mode. <code>treatClosedAsOpen</code> adds an endpoint to closed inputs for
+open-path clipping. An empty list produces an empty result. Empty operands follow boolean semantics; an
+unresolved configured source fails the operation. <code>BooleanSplinesProvider</code> exposes
+<code>Sources</code> plus <code>Settings</code> and returns native geometry for further composition.</p>
+<h2 id="building-and-distributing-paths">Building and distributing paths</h2>
+<p><code>SplineFromPointsComponent</code> consumes an <code>IPointsProvider</code>, writes a target container and
+can close the result with a selected tangent mode. The point provider owns the point
+generation contract; the spline component converts the returned world-space
+<code>RigidTransform</code> positions into target-local knots.</p>
+<p><code>SplineDistributionComponent</code> runs in <code>Create</code>. It partitions a closed source boundary
+(nested contours are holes) into the configured weighted target containers using an
+<code>ISplineDistribution</code> strategy. <code>segmentPrecision</code> is additional samples per source
+local unit, <code>areaSearchIterations</code> bounds the area-matching search,
+<code>areaTolerance</code> is the absolute area error threshold and <code>padding</code> is an optional inward
+offset after partitioning. Zero padding preserves shared boundaries. The configured
+random provider is part of the result, so use a stable source and stream when comparing
+layouts.</p>
+<h2 id="path-modifiers">Path modifiers</h2>
+<p>The base module also provides:</p>
+<ul>
+<li><code>SplineArrayComponent</code> for repeated copies with a world-space offset from the source
+bounds pivot and optional scale.</li>
+<li><code>RandomizeSplineShapeComponent</code> and <code>SplineRandomizeKnotsComponent</code> for provider-driven
+deterministic variation. <code>RandomizeSplinesProvider</code> uses pre-generated random values
+and native Burst processing for offsets, knot insertion/removal and smoothing. Offsets
+are world distances. Length preservation applies uniform scale only when no knots are
+locked; locking takes precedence. Bounds, knot count, tangent mode and locking settings are
+authored data; use a stable <code>IRandom</code> source when the result must repeat.</li>
+<li><code>SplineObstacleAvoidanceComponent</code> for horizontal and vertical physics masks,
+offsets, sampling precision, corner smoothing and optional tangent override. Missing
+source/target data is a no-op; colliders and layer masks are part of the scene input.</li>
+<li><code>SplineBridgeComponent</code> for paired boundary splines. It samples the source path,
+inserts the configured intermediate knots, optionally adds noise and smooths the
+bridge. A missing source or target is skipped.</li>
+<li><code>SplineSelectionComponent</code> and <code>SplineSplitComponent</code> for provider/predicate-driven
+selection and boundary splitting. Split modes distinguish all segments, inside or
+outside segments and crossing classes; <code>splitWidth</code> is the boundary width in world
+units.</li>
+<li><code>SplineResizeComponent</code> for non-destructive transform-like scaling around the selected
+spline pivot, and <code>SplineLineRendererComponent</code> for visualizing the result.</li>
+</ul>
+<p>Use explicit execution order when a modifier reads the output of another modifier. Do
+not include generated containers in a change detector that executes the same workflow.
+The <a href="../Samples/path-modifiers.html">Path Modifiers sample</a> compares these component families.</p>
+<h2 id="failure-performance-and-ownership">Failure, performance and ownership</h2>
+<p>Providers that cannot resolve source or target containers cause an early return. Invalid
+numeric settings are clamped where the component documents a range; invalid geometry
+can yield an empty target or no output rather than an exception. Knot constraints have
+additional tangent-mode exceptions documented in <a href="knot-constraints.html">their guide</a>.</p>
+<p>Polygon operations use temporary buffers and allocations around the Unity API boundary,
+with native temporary buffers and Burst jobs for sampling or bulk steps. They are not
+allocation-free. <code>SplineContainer</code> targets are not owned or destroyed by the component;
+the component clears and writes them. Temporary data is released before the operation
+returns. Measure complete workflows in Executable Diagnostics rather than comparing one
+sampled step in isolation.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

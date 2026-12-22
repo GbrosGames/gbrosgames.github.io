@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros Core | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros Core | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.core">
+<h1 id="gbros-core">Gbros Core</h1>
+
+<p>Gbros Core supplies the shared execution, provider, command, predicate, point,
+attribute, random, change-detection and diagnostic contracts used by the other
+modules. It does not depend on feature modules such as Splines, Meshes, Map or
+Grids.</p>
+<p>The package is <code>com.gbros.core</code> <code>0.4.0</code> for Unity <code>6000.7</code> / <code>0f1</code>. TypePicker,
+Motion, and the public sample-presentation runtime are Core-owned capabilities;
+there is no standalone TypePicker dependency.</p>
+<p>For an existing project, follow the <a href="CHANGELOG.html#upgrade-guide">0.4.0 upgrade guide</a> and every earlier
+upgrade guide in the same changelog after your installed version. <code>0.4.0</code> replaces the saved fallback value of
+<code>FallbackValueProvider</code> with a <code>Fallback</code> provider, and <code>0.3.0</code> renames serialized provider inputs; values saved
+under a previous field name must be assigned again. Saved-content checks of the retained prereleases do not
+establish compatibility with earlier development schemas or published customer releases.</p>
+<h2 id="configure-the-inspector">Configure the Inspector</h2>
+<p>Open <strong>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Scripting Define Symbols</strong> for the active build target. Choose one renderer owner and let Unity recompile after updating symbols.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Add in Player Settings</th>
+<th>Supplied by integration</th>
+<th>Keep absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core with Gbros Inspector</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Odin Inspector</td>
+<td><code>GBROS_TYPEPICKER</code></td>
+<td>Odin supplies <code>ODIN_INSPECTOR</code></td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Splines</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Package installation alone does not enable either renderer. Odin must provide <code>ODIN_INSPECTOR</code> from its installation; do not add it manually.</p>
+<h2 id="choose-a-task">Choose a task</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build an ordered generator hierarchy</td>
+<td><a href="manual/execution.html">Execution and realtime preview</a></td>
+</tr>
+<tr>
+<td>Make Inspector values composable</td>
+<td><a href="manual/providers.html">Value providers</a></td>
+</tr>
+<tr>
+<td>Compose native geometry and manage its lifetime</td>
+<td><a href="manual/geometry-providers.html">Geometry providers</a></td>
+</tr>
+<tr>
+<td>Author managed-reference values</td>
+<td><a href="../typepicker/manual/typepicker.html">TypePicker</a></td>
+</tr>
+<tr>
+<td>Build native Inspector tooling</td>
+<td><a href="manual/inspector.html">Inspector</a></td>
+</tr>
+<tr>
+<td>Work with attribute domains</td>
+<td><a href="manual/attributes.html">Attributes</a></td>
+</tr>
+<tr>
+<td>Run asynchronous actions and branch on state</td>
+<td><a href="manual/commands.html">Commands and predicates</a></td>
+</tr>
+<tr>
+<td>Produce native point buffers</td>
+<td><a href="manual/points-and-attributes.html">Points and attributes</a></td>
+</tr>
+<tr>
+<td>Keep a workflow reactive</td>
+<td><a href="manual/change-detection-and-diagnostics.html">Change detection and diagnostics</a></td>
+</tr>
+<tr>
+<td>Reproduce procedural variation</td>
+<td><a href="manual/randomness.html">Randomness</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-entry-points">Public entry points</h2>
+<p>The runtime surface is split across the <code>Gbros.Core.*</code> assemblies. The most common
+Unity entry points are <code>ExecutableComponent</code>, <code>ChangeDetectionListenerComponent</code>,
+<code>PointDomainComponent</code>, <code>ScatterComponent</code>, <code>CommandComponent&lt;TContext&gt;</code> and
+<code>RngStreamComponent</code>. The <a class="xref" href="../api/Gbros.Core.Execution.ExecutableComponent.html">API reference</a>
+contains the generated signatures for all selected Core assemblies.</p>
+<p>Core's authoring layer uses managed <code>[SerializeReference]</code> provider and command graphs.
+Execution boundaries resolve those graphs and pass flat values, Unity objects or native
+containers into the runtime algorithms. A provider is not a command: evaluating a
+provider must not mutate the scene or start an unrelated workflow.</p>
+<h2 id="dependencies-and-ownership">Dependencies and ownership</h2>
+<p>Core is built around Unity's <code>Transform</code>, Jobs, Burst, Collections and Mathematics APIs.
+Commands also use UniTask. Feature modules may depend on Core; Core must remain unaware
+of feature-module types. A component owns the Unity objects and native containers it
+creates. Temporary job data uses <code>Allocator.TempJob</code>; persistent domains and reusable
+runtime buffers are disposed by their owning component, normally in <code>OnDestroy</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

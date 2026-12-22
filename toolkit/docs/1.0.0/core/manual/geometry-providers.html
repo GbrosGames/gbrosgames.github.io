@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Geometry providers | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Geometry providers | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.core.manual.geometry-providers">
+<h1 id="geometry-providers">Geometry providers</h1>
+
+<p>Geometry providers compose native points, polygons, splines, meshes and masks. A
+provider supplies data, a conversion changes its representation, and a result
+component owns a published output. Reading that output does not execute its component.</p>
+<p>The shared contract is <code>IGeometryProvider&lt;TRequest, TResult&gt;</code>:</p>
+<pre><code class="lang-text">TrySchedule(context, request, allocator, dependency, out result)
+</code></pre>
+<p><code>GeometryContext</code> resolves authoring inputs and captures the context Transform's
+matrices. Requests describe the required output. <code>GeometryResult&lt;TData&gt;</code> owns native
+data and its pending work. The context, provider and result handle stay on the main
+thread; Burst jobs receive resolved values and native buffers.</p>
+<h2 id="families-and-composition">Families and composition</h2>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Native payload</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IPointsProvider</code></td>
+<td><code>PointGeometryData</code></td>
+<td>World-space poses, optional attributes and stable identities.</td>
+</tr>
+<tr>
+<td><code>IPolygonProvider</code></td>
+<td><code>PolygonGeometryData</code></td>
+<td>World XZ contours, holes and height metadata.</td>
+</tr>
+<tr>
+<td><code>ISplinesProvider</code></td>
+<td><code>SplineGeometryData</code></td>
+<td>Local Bezier knots, tangent settings and a local-to-world matrix per spline.</td>
+</tr>
+<tr>
+<td><code>IMeshProvider</code></td>
+<td><code>MeshGeometryData</code></td>
+<td>Vertices, indices, submesh ranges and supported vertex channels in the producer's local frame.</td>
+</tr>
+<tr>
+<td><code>IMaskProvider</code></td>
+<td><code>MaskGeometryData</code></td>
+<td>Pixel buffers, dimensions, channel metadata and explicit world mapping.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>Source</code> for one geometry input and <code>Sources</code> for multiple inputs. A conversion
+names its input and output, for example <code>PointsSplinesProvider</code>,
+<code>PolygonPointsProvider</code> or <code>SplinesPolygonProvider</code>. Selectors such as
+<code>TakeSplinesProvider</code> consume and return splines through the same contract.</p>
+<p>Choose conversions explicitly. Points do not implicitly become a convex hull, and
+sampling a spline requires a sampling policy. A polygon describes a filled area;
+its boundary and its interior are different point distributions. A texture needs
+mapping metadata before it can represent a world-space mask.</p>
+<p><code>SplineContainerGeometryProvider</code> adapts a Unity <code>SplineContainer</code>; procedural spline
+providers can be substituted at the same input. Component readers retain published
+native results. A Unity object used as an edit destination remains an explicit
+destination rather than a geometry provider.</p>
+<p>Mesh frames must be resolved at integration boundaries: mesh payloads do not carry
+a transform. A consumer reading a component's local mesh must use that component's
+frame. Do not assume that all geometry families use the context's local coordinates.</p>
+<p>The mesh adapter supports triangle submeshes. UV0 and UV1 hold two components, UV2
+holds three, and UV3 through UV7 hold four. Inputs requiring a wider UV channel or
+a different topology are rejected rather than silently truncated or reinterpreted.
+This is a static geometry contract; skeletal animation and blend shapes are not
+part of its payload.</p>
+<h2 id="status-and-scheduling">Status and scheduling</h2>
+<p>Use <code>GeometryProviderUtility.TrySchedule</code> when evaluating nested providers. It
+handles the common dispatch boundary and detects cyclic provider evaluation.
+<code>false</code> means preparation failed and no result was published. An empty geometry
+result is a valid success. A configured composite source that fails must not be
+silently replaced by partial geometry.</p>
+<p>Scheduling success does not guarantee valid generated data. Call
+<code>GetCompletedStatus</code> before consuming the result on the main thread. It completes
+pending work and reports its status. Jobs which consume asynchronous outputs must
+depend on <code>Dependency</code> and respect the producer's native status. Never read pending
+native lists or assume that their final lengths are already available.</p>
+<h2 id="ownership-and-lifetime">Ownership and lifetime</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schedule an output</td>
+<td>Caller owns the returned lease and disposes it.</td>
+</tr>
+<tr>
+<td>Copy the result struct</td>
+<td>Copies the same lease; it does not create another owner.</td>
+</tr>
+<tr>
+<td><code>Retain</code></td>
+<td>Creates an independent lease that must be disposed.</td>
+</tr>
+<tr>
+<td><code>Borrow</code></td>
+<td>Creates a non-owning read view while the lease is active.</td>
+</tr>
+<tr>
+<td><code>RegisterReader</code></td>
+<td>Registers a reader job before the owning lease is released.</td>
+</tr>
+<tr>
+<td><code>CreateView</code></td>
+<td>Retains its source while exposing a derived view.</td>
+</tr>
+<tr>
+<td><code>Dispose(JobHandle)</code></td>
+<td>Releases ownership after producer and registered reader dependencies.</td>
+</tr>
+</tbody>
+</table>
+<p>Dispose leases, not individual buffers obtained through <code>Data</code>. A retained result
+keeps its original allocator and lifetime constraints. Use <code>TempJob</code> for bounded
+temporary work and <code>Persistent</code> for component outputs kept across frames.</p>
+<p><code>GetWritableData</code> is restricted to construction of an unshared output. Its reference
+must not escape construction. Retaining or borrowing marks storage as shared;
+modifiers publish new data or an explicitly owned channel view. Native container
+handles exposed through <code>Data</code> are read-only inputs by contract.</p>
+<p>Regenerating or clearing a result component releases its lease. Independent retained
+results remain valid until their readers release them. Owning components expose
+<code>IGeometryResultSource&lt;TData&gt;</code>. Their read providers fail when no output has been
+published; they do not trigger generation as a side effect.</p>
+<h2 id="execution-boundaries">Execution boundaries</h2>
+<p>Resolve managed Inspector configuration once before scheduling. Keep computation
+in jobs over native data. Unity Mesh uploads, SplineContainer writes and texture
+uploads are explicit main-thread boundaries. Convert there once, rather than
+creating Unity objects between every provider in a chain.</p>
+<p>Native data does not imply zero-copy execution. Snapshot adapters, chunk assembly,
+variable-length outputs and Unity APIs can require copies or completion. Measure
+those boundaries separately from warmed-up jobs. For point-specific requests and
+attributes, see <a href="points-and-attributes.html">Points and attributes</a>. For managed
+configuration values, see <a href="providers.html">Value providers</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

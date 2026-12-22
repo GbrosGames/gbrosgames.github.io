@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TransformExtensions | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TransformExtensions | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Core.TransformExtensions">
+
+
+
+  <h1 id="Gbros_Core_TransformExtensions" data-uid="Gbros.Core.TransformExtensions" class="text-break">
+Class TransformExtensions  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Core.html">Core</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class TransformExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">TransformExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Core_TransformExtensions_CollectObjectsOfType_" data-uid="Gbros.Core.TransformExtensions.CollectObjectsOfType*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_CollectObjectsOfType__1_UnityEngine_Transform_Gbros_Core_ComponentProviderSearchMode_System_Collections_Generic_List___0__System_Boolean_System_Collections_Generic_IEnumerable_UnityEngine_Transform__System_Nullable_UnityEngine_LayerMask__" data-uid="Gbros.Core.TransformExtensions.CollectObjectsOfType``1(UnityEngine.Transform,Gbros.Core.ComponentProviderSearchMode,System.Collections.Generic.List{``0},System.Boolean,System.Collections.Generic.IEnumerable{UnityEngine.Transform},System.Nullable{UnityEngine.LayerMask})">
+  CollectObjectsOfType&lt;T&gt;(Transform, ComponentProviderSearchMode, List&lt;T&gt;, bool, IEnumerable&lt;Transform&gt;, LayerMask?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void CollectObjectsOfType&lt;T&gt;(this Transform transform, ComponentProviderSearchMode mode, List&lt;T&gt; values, bool includeInactive = true, IEnumerable&lt;Transform&gt; ignoreTransforms = null, LayerMask? layerMask = null) where T : Component</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Gbros.Core.ComponentProviderSearchMode.html">ComponentProviderSearchMode</a></dt>
+    <dd></dd>
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;</dt>
+    <dd></dd>
+    <dt><code>includeInactive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>ignoreTransforms</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">Transform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span>?</dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_Destroy_" data-uid="Gbros.Core.TransformExtensions.Destroy*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_Destroy_UnityEngine_GameObject_" data-uid="Gbros.Core.TransformExtensions.Destroy(UnityEngine.GameObject)">
+  Destroy(GameObject)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Destroy(this GameObject gameObject)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gameObject</code> <span class="xref">GameObject</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_Destroy_" data-uid="Gbros.Core.TransformExtensions.Destroy*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_Destroy_UnityEngine_Object_" data-uid="Gbros.Core.TransformExtensions.Destroy(UnityEngine.Object)">
+  Destroy(Object)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Destroy(this Object obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <span class="xref">Object</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_DestroyAllChildren_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_DestroyAllChildren_UnityEngine_Component_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren(UnityEngine.Component)">
+  DestroyAllChildren(Component)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DestroyAllChildren(this Component component)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>component</code> <span class="xref">Component</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_DestroyAllChildren_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_DestroyAllChildren_UnityEngine_Component_System_Func_UnityEngine_Transform_System_Boolean__" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren(UnityEngine.Component,System.Func{UnityEngine.Transform,System.Boolean})">
+  DestroyAllChildren(Component, Func&lt;Transform, bool&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DestroyAllChildren(this Component component, Func&lt;Transform, bool&gt; predicate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>component</code> <span class="xref">Component</span></dt>
+    <dd></dd>
+    <dt><code>predicate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_DestroyAllChildren_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_DestroyAllChildren_UnityEngine_Transform_System_Boolean_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren(UnityEngine.Transform,System.Boolean)">
+  DestroyAllChildren(Transform, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DestroyAllChildren(this Transform transform, bool removeStatics = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>removeStatics</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_DestroyAllChildren_" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_DestroyAllChildren_UnityEngine_Transform_System_Func_UnityEngine_Transform_System_Boolean__" data-uid="Gbros.Core.TransformExtensions.DestroyAllChildren(UnityEngine.Transform,System.Func{UnityEngine.Transform,System.Boolean})">
+  DestroyAllChildren(Transform, Func&lt;Transform, bool&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DestroyAllChildren(this Transform transform, Func&lt;Transform, bool&gt; predicate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>predicate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_EnsureContainerIsCreated_" data-uid="Gbros.Core.TransformExtensions.EnsureContainerIsCreated*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_EnsureContainerIsCreated_UnityEngine_Transform_UnityEngine_Transform__System_String_" data-uid="Gbros.Core.TransformExtensions.EnsureContainerIsCreated(UnityEngine.Transform,UnityEngine.Transform@,System.String)">
+  EnsureContainerIsCreated(Transform, ref Transform, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void EnsureContainerIsCreated(this Transform transform, ref Transform targetTransform, string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>targetTransform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_FindChildRecursive_" data-uid="Gbros.Core.TransformExtensions.FindChildRecursive*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_FindChildRecursive_UnityEngine_Transform_System_String_" data-uid="Gbros.Core.TransformExtensions.FindChildRecursive(UnityEngine.Transform,System.String)">
+  FindChildRecursive(Transform, string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Transform FindChildRecursive(this Transform parent, string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parent</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_FindClosestComponentByLayer_" data-uid="Gbros.Core.TransformExtensions.FindClosestComponentByLayer*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_FindClosestComponentByLayer__1_UnityEngine_Transform_UnityEngine_LayerMask_" data-uid="Gbros.Core.TransformExtensions.FindClosestComponentByLayer``1(UnityEngine.Transform,UnityEngine.LayerMask)">
+  FindClosestComponentByLayer&lt;T&gt;(Transform, LayerMask)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T FindClosestComponentByLayer&lt;T&gt;(this Transform transform, LayerMask layerMask) where T : Component</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_FindObjectOfType_" data-uid="Gbros.Core.TransformExtensions.FindObjectOfType*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_FindObjectOfType__1_UnityEngine_Transform_Gbros_Core_ComponentProviderSearchMode_System_Boolean_System_Collections_Generic_IEnumerable_UnityEngine_Transform__System_Nullable_UnityEngine_LayerMask__" data-uid="Gbros.Core.TransformExtensions.FindObjectOfType``1(UnityEngine.Transform,Gbros.Core.ComponentProviderSearchMode,System.Boolean,System.Collections.Generic.IEnumerable{UnityEngine.Transform},System.Nullable{UnityEngine.LayerMask})">
+  FindObjectOfType&lt;T&gt;(Transform, ComponentProviderSearchMode, bool, IEnumerable&lt;Transform&gt;, LayerMask?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T FindObjectOfType&lt;T&gt;(this Transform transform, ComponentProviderSearchMode mode, bool includeInactive = true, IEnumerable&lt;Transform&gt; ignoreTransforms = null, LayerMask? layerMask = null) where T : Component</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Gbros.Core.ComponentProviderSearchMode.html">ComponentProviderSearchMode</a></dt>
+    <dd></dd>
+    <dt><code>includeInactive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>ignoreTransforms</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">Transform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_FindObjectsOfType_" data-uid="Gbros.Core.TransformExtensions.FindObjectsOfType*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_FindObjectsOfType__1_UnityEngine_Transform_Gbros_Core_ComponentProviderSearchMode_System_Boolean_System_Collections_Generic_IEnumerable_UnityEngine_Transform__System_Nullable_UnityEngine_LayerMask__" data-uid="Gbros.Core.TransformExtensions.FindObjectsOfType``1(UnityEngine.Transform,Gbros.Core.ComponentProviderSearchMode,System.Boolean,System.Collections.Generic.IEnumerable{UnityEngine.Transform},System.Nullable{UnityEngine.LayerMask})">
+  FindObjectsOfType&lt;T&gt;(Transform, ComponentProviderSearchMode, bool, IEnumerable&lt;Transform&gt;, LayerMask?)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; FindObjectsOfType&lt;T&gt;(this Transform transform, ComponentProviderSearchMode mode, bool includeInactive = true, IEnumerable&lt;Transform&gt; ignoreTransforms = null, LayerMask? layerMask = null) where T : Component</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Gbros.Core.ComponentProviderSearchMode.html">ComponentProviderSearchMode</a></dt>
+    <dd></dd>
+    <dt><code>includeInactive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>ignoreTransforms</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">Transform</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <span class="xref">LayerMask</span>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_GetAllChildren_" data-uid="Gbros.Core.TransformExtensions.GetAllChildren*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_GetAllChildren_UnityEngine_Transform_System_Boolean_" data-uid="Gbros.Core.TransformExtensions.GetAllChildren(UnityEngine.Transform,System.Boolean)">
+  GetAllChildren(Transform, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;Transform&gt; GetAllChildren(this Transform parent, bool recursive = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parent</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>recursive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">Transform</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_GetAllChildrenGameObject_" data-uid="Gbros.Core.TransformExtensions.GetAllChildrenGameObject*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_GetAllChildrenGameObject_UnityEngine_Transform_System_Boolean_" data-uid="Gbros.Core.TransformExtensions.GetAllChildrenGameObject(UnityEngine.Transform,System.Boolean)">
+  GetAllChildrenGameObject(Transform, bool)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;GameObject&gt; GetAllChildrenGameObject(this Transform parent, bool recursive = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parent</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>recursive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">GameObject</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_GetComponentInParentRecursive_" data-uid="Gbros.Core.TransformExtensions.GetComponentInParentRecursive*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_GetComponentInParentRecursive__1_UnityEngine_Transform_" data-uid="Gbros.Core.TransformExtensions.GetComponentInParentRecursive``1(UnityEngine.Transform)">
+  GetComponentInParentRecursive&lt;T&gt;(Transform)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T GetComponentInParentRecursive&lt;T&gt;(this Transform transform) where T : Component</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_GetNameAndEntityId_" data-uid="Gbros.Core.TransformExtensions.GetNameAndEntityId*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_GetNameAndEntityId__1___0_" data-uid="Gbros.Core.TransformExtensions.GetNameAndEntityId``1(``0)">
+  GetNameAndEntityId&lt;T&gt;(T)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetNameAndEntityId&lt;T&gt;(this T unityObject) where T : Object</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>unityObject</code> <span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_IsFacingTarget_" data-uid="Gbros.Core.TransformExtensions.IsFacingTarget*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_IsFacingTarget_UnityEngine_Transform_UnityEngine_Transform_System_Single_" data-uid="Gbros.Core.TransformExtensions.IsFacingTarget(UnityEngine.Transform,UnityEngine.Transform,System.Single)">
+  IsFacingTarget(Transform, Transform, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsFacingTarget(this Transform transform, Transform target, float treshold = 0.5)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>target</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>treshold</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_TransformExtensions_IsFacingTarget_" data-uid="Gbros.Core.TransformExtensions.IsFacingTarget*"></a>
+
+  <h3 id="Gbros_Core_TransformExtensions_IsFacingTarget_UnityEngine_Transform_UnityEngine_Vector3_System_Single_" data-uid="Gbros.Core.TransformExtensions.IsFacingTarget(UnityEngine.Transform,UnityEngine.Vector3,System.Single)">
+  IsFacingTarget(Transform, Vector3, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsFacingTarget(this Transform transform, Vector3 position, float treshold = 0.5)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transform</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>treshold</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

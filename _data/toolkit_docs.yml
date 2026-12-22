@@ -10,6 +10,9 @@
 #
 # Fields:
 #   version   Toolkit release, also the folder under /toolkit/docs/ (e.g. 1.0.0)
-#   label     what readers see (e.g. "Gbros Toolkit 1.0.0")
-#   date      release date, YYYY-MM-DD
-releases: []
+#   label     what the docs version dropdown shows (e.g. "1.0.0")
+#   date      docs build date, YYYY-MM-DD
+releases:
+  - version: "1.0.0"
+    label: "1.0.0"
+    date: "2026-12-22"

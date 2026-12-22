@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Intro Hub command line | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Intro Hub command line | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.introhub.command-line">
+<h1 id="intro-hub-command-line">Intro Hub command line</h1>
+
+<p>The full Assets distribution supports inspection, define planning and reviewed define application.
+Its backend rejects package and registry writes even with a catalog override or a persisted operation.
+The installation examples below apply only to the separate internal UPM policy. Resolve the Assets
+artifact's pinned prerequisites through Unity Package Manager before import.</p>
+<p>Scripts and agents drive Intro Hub through one public type, <code>Gbros.IntroHub.Editor.IntroHubCommands</code>.
+It accepts a versioned JSON request and returns a versioned JSON result. It never opens a window,
+dialog or browser, and it uses the same service as the Intro Hub window.</p>
+<table>
+<thead>
+<tr>
+<th>Entry point</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IntroHubCommands.RunBatch()</code></td>
+<td><code>-batchmode -executeMethod</code> runs with request and result files and an exit code</td>
+</tr>
+<tr>
+<td><code>IntroHubCommands.Execute(string requestJson)</code></td>
+<td>In-process calls from Editor code; returns the result JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="batch-mode">Batch mode</h2>
+<pre><code class="lang-powershell">&amp; &quot;C:\Program Files\Unity\Hub\Editor\6000.7.0f1\Editor\Unity.exe&quot; -batchmode -projectPath &lt;project&gt; `
+  -executeMethod Gbros.IntroHub.Editor.IntroHubCommands.RunBatch `
+  -introHubRequest &lt;request.json&gt; -introHubResult &lt;result.json&gt; -logFile &lt;editor.log&gt;
+</code></pre>
+<p>Do not pass <code>-quit</code>. Read-only operations write the result and exit immediately. <code>applyPlan</code> keeps the
+Editor running through Package Manager resolution, script reloads, define changes and verification,
+then writes the result and exits with the code below. Do not run a batch command against a project
+that another Editor has open.</p>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>succeeded</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>failed</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>rejected</code> (invalid request, unknown target, invalid catalog, blocked or stale plan, operation already running)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>timedOut</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>interrupted</code> or <code>cancelled</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>running</code> (in-process results only; a batch <code>applyPlan</code> waits for its operation instead)</td>
+</tr>
+</tbody>
+</table>
+<p>A result file is written for every exit code; the persisted operation record in
+<code>Library/Gbros/IntroHub/Operations</code> stays authoritative when a caller stops waiting. If the Editor
+running a batch <code>applyPlan</code> exits before the operation finishes, the next request in a new Editor
+session reports the operation as <code>interrupted</code> (exit code 4) and also completes the result file of the
+original <code>applyPlan</code> request.</p>
+<h2 id="requests">Requests</h2>
+<p>Every request has <code>&quot;schema&quot;: &quot;gbros.introhub.request/1&quot;</code> and an <code>operation</code>. Fields an operation does
+not use are rejected, as are unknown fields.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listModules</code></td>
+<td>optional <code>catalogPath</code></td>
+</tr>
+<tr>
+<td><code>inspectProject</code></td>
+<td>optional <code>catalogPath</code>, optional <code>targets</code></td>
+</tr>
+<tr>
+<td><code>planInstallation</code></td>
+<td>optional <code>catalogPath</code>, <code>modules</code>, optional <code>defines</code></td>
+</tr>
+<tr>
+<td><code>planDefines</code></td>
+<td>optional <code>catalogPath</code>, <code>defines</code></td>
+</tr>
+<tr>
+<td><code>applyPlan</code></td>
+<td>the same inputs as the plan, <code>plan { &quot;kind&quot;, &quot;hash&quot; }</code>, optional <code>timeoutSeconds</code> (30–7200, default 1800)</td>
+</tr>
+<tr>
+<td><code>getOperation</code></td>
+<td>optional <code>operationId</code> (the running operation when omitted)</td>
+</tr>
+<tr>
+<td><code>cancelOperation</code></td>
+<td><code>operationId</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>defines</code> is <code>{ &quot;profile&quot;: &quot;&lt;profile id&gt;&quot;, &quot;targets&quot;: [&quot;Standalone&quot;, &quot;Android&quot;] }</code>. Target names are
+<code>Standalone</code>, <code>Server</code>, <code>Android</code>, <code>iOS</code>, <code>tvOS</code>, <code>VisionOS</code>, <code>WebGL</code>, <code>WindowsStoreApps</code>, <code>PS4</code>, <code>PS5</code>,
+<code>XboxOne</code>, <code>NintendoSwitch</code>, <code>LinuxHeadlessSimulation</code>, <code>EmbeddedLinux</code>, <code>QNX</code>, or <code>active</code> for the
+active build target. <code>catalogPath</code> is absolute or relative to the project folder.</p>
+<p>Plan, then apply the same inputs with the reviewed hash:</p>
+<pre><code class="lang-json">{ &quot;schema&quot;: &quot;gbros.introhub.request/1&quot;, &quot;operation&quot;: &quot;planInstallation&quot;, &quot;modules&quot;: [&quot;splines&quot;],
+  &quot;defines&quot;: { &quot;profile&quot;: &quot;gbros-inspector&quot;, &quot;targets&quot;: [&quot;active&quot;] } }
+</code></pre>
+<pre><code class="lang-json">{ &quot;schema&quot;: &quot;gbros.introhub.request/1&quot;, &quot;operation&quot;: &quot;applyPlan&quot;, &quot;modules&quot;: [&quot;splines&quot;],
+  &quot;defines&quot;: { &quot;profile&quot;: &quot;gbros-inspector&quot;, &quot;targets&quot;: [&quot;active&quot;] },
+  &quot;plan&quot;: { &quot;kind&quot;: &quot;installation&quot;, &quot;hash&quot;: &quot;&lt;plan.hash from the plan result&gt;&quot; } }
+</code></pre>
+<p><code>applyPlan</code> recomputes the plan from the current project and catalog. If the hash differs, the result
+is <code>rejected</code> with diagnostic <code>stale-plan</code> and the fresh plan attached; nothing is changed. A plan with
+blockers is rejected with <code>plan-blocked</code>.</p>
+<h2 id="results">Results</h2>
+<p>Every result has <code>&quot;schema&quot;: &quot;gbros.introhub.result/1&quot;</code> and these members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operation</code>, <code>status</code>, <code>exitCode</code>, <code>message</code></td>
+<td>Outcome of this request</td>
+</tr>
+<tr>
+<td><code>catalog</code></td>
+<td>Validity, origin, path, id, revision, SHA-256, links and catalog problems</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>Unity version, basis SHA-256, active target, compilation state, Git availability, manifest SHA-256 and scoped registries, define symbols per inspected target, detected assemblies and registered packages</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td>Each module with catalog details, state, installed package, detected profile and reasons</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>Hash, kind, status (<code>ready</code>, <code>noop</code>, <code>blocked</code>), catalog and basis SHA-256, request echo, dependency items with reasons and requiring modules, registry, package and define changes, blockers and notes</td>
+</tr>
+<tr>
+<td><code>execution</code></td>
+<td>The operation record: id, status, stage, steps, applied define changes, verification checks, compiler errors and diagnostics</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td><code>severity</code>, <code>code</code>, <code>message</code>, <code>subject</code></td>
+</tr>
+</tbody>
+</table>
+<p>Read-only operations (<code>listModules</code>, <code>inspectProject</code>, <code>planInstallation</code>, <code>planDefines</code>,
+<code>getOperation</code>) call no Package Manager request and change no project files. <code>getOperation</code> only
+updates the operation record when it reconciles an operation interrupted by an Editor exit.</p>
+<h2 id="in-process-calls">In-process calls</h2>
+<p>Editor code, including automation tools that evaluate C# in a running Editor, can call:</p>
+<pre><code class="lang-csharp">var resultJson = Gbros.IntroHub.Editor.IntroHubCommands.Execute(requestJson);
+</code></pre>
+<p><code>applyPlan</code> returns <code>running</code> with <code>execution.id</code>; starting an operation is not success. Poll with
+<code>getOperation</code> until its status is final.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

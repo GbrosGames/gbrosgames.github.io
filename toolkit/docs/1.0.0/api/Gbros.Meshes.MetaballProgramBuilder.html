@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetaballProgramBuilder | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetaballProgramBuilder | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.MetaballProgramBuilder">
+
+
+
+  <h1 id="Gbros_Meshes_MetaballProgramBuilder" data-uid="Gbros.Meshes.MetaballProgramBuilder" class="text-break">
+Class MetaballProgramBuilder  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MetaballProgramBuilder : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MetaballProgramBuilder</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder__ctor_" data-uid="Gbros.Meshes.MetaballProgramBuilder.#ctor*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder__ctor" data-uid="Gbros.Meshes.MetaballProgramBuilder.#ctor">
+  MetaballProgramBuilder()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetaballProgramBuilder()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_IsValid_" data-uid="Gbros.Meshes.MetaballProgramBuilder.IsValid*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_IsValid" data-uid="Gbros.Meshes.MetaballProgramBuilder.IsValid">
+  IsValid
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsValid { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_LastError_" data-uid="Gbros.Meshes.MetaballProgramBuilder.LastError*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_LastError" data-uid="Gbros.Meshes.MetaballProgramBuilder.LastError">
+  LastError
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LastError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_PrimitiveCount_" data-uid="Gbros.Meshes.MetaballProgramBuilder.PrimitiveCount*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_PrimitiveCount" data-uid="Gbros.Meshes.MetaballProgramBuilder.PrimitiveCount">
+  PrimitiveCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PrimitiveCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_SurfaceSelection_" data-uid="Gbros.Meshes.MetaballProgramBuilder.SurfaceSelection*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_SurfaceSelection" data-uid="Gbros.Meshes.MetaballProgramBuilder.SurfaceSelection">
+  SurfaceSelection
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SurfaceLayerSelectionContext SurfaceSelection { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerSelectionContext.html">SurfaceLayerSelectionContext</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_AcquirePolygonFieldWorkspace_" data-uid="Gbros.Meshes.MetaballProgramBuilder.AcquirePolygonFieldWorkspace*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_AcquirePolygonFieldWorkspace" data-uid="Gbros.Meshes.MetaballProgramBuilder.AcquirePolygonFieldWorkspace">
+  AcquirePolygonFieldWorkspace()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MetaballPolygonFieldWorkspace AcquirePolygonFieldWorkspace()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Meshes.MetaballPolygonFieldWorkspace.html">MetaballPolygonFieldWorkspace</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_AddGroup_" data-uid="Gbros.Meshes.MetaballProgramBuilder.AddGroup*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_AddGroup_System_Int32_System_Int32_Gbros_Meshes_MetaballKernel_System_Single_System_Single_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.AddGroup(System.Int32,System.Int32,Gbros.Meshes.MetaballKernel,System.Single,System.Single,System.Single)">
+  AddGroup(int, int, MetaballKernel, float, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AddGroup(int primitiveStart, int primitiveCount, MetaballKernel kernel, float isoLevel, float smoothness, float gaussianSharpness = 4)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>primitiveStart</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>primitiveCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>kernel</code> <a class="xref" href="Gbros.Meshes.MetaballKernel.html">MetaballKernel</a></dt>
+    <dd></dd>
+    <dt><code>isoLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>smoothness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>gaussianSharpness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_AddPrimitive_" data-uid="Gbros.Meshes.MetaballProgramBuilder.AddPrimitive*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_AddPrimitive_Gbros_Meshes_MetaballPrimitiveDescriptor__" data-uid="Gbros.Meshes.MetaballProgramBuilder.AddPrimitive(Gbros.Meshes.MetaballPrimitiveDescriptor@)">
+  AddPrimitive(in MetaballPrimitiveDescriptor)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AddPrimitive(in MetaballPrimitiveDescriptor descriptor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="Gbros.Meshes.MetaballPrimitiveDescriptor.html">MetaballPrimitiveDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_ApplyPolygonFieldMask_" data-uid="Gbros.Meshes.MetaballProgramBuilder.ApplyPolygonFieldMask*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_ApplyPolygonFieldMask_System_Int32_System_Int32_System_IntPtr_System_UInt32_" data-uid="Gbros.Meshes.MetaballProgramBuilder.ApplyPolygonFieldMask(System.Int32,System.Int32,System.IntPtr,System.UInt32)">
+  ApplyPolygonFieldMask(int, int, IntPtr, uint)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyPolygonFieldMask(int start, int end, IntPtr address, uint fingerprint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">IntPtr</a></dt>
+    <dd></dd>
+    <dt><code>fingerprint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_Dispose_" data-uid="Gbros.Meshes.MetaballProgramBuilder.Dispose*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_Dispose" data-uid="Gbros.Meshes.MetaballProgramBuilder.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitCombine_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitCombine*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitCombine_Gbros_Meshes_MetaballOperation_System_Single_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitCombine(Gbros.Meshes.MetaballOperation,System.Single,System.Single)">
+  EmitCombine(MetaballOperation, float, float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitCombine(MetaballOperation operation, float smoothness, float blend)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>operation</code> <a class="xref" href="Gbros.Meshes.MetaballOperation.html">MetaballOperation</a></dt>
+    <dd></dd>
+    <dt><code>smoothness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>blend</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitGroup_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitGroup*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitGroup_System_Int32_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitGroup(System.Int32)">
+  EmitGroup(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitGroup(int groupIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>groupIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitNoiseDisplacement_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitNoiseDisplacement*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitNoiseDisplacement_System_Single_System_Single_UnityEngine_Vector3_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitNoiseDisplacement(System.Single,System.Single,UnityEngine.Vector3)">
+  EmitNoiseDisplacement(float, float, Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitNoiseDisplacement(float frequency, float amplitude, Vector3 offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frequency</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>amplitude</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>offset</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitOffset_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitOffset*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitOffset_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitOffset(System.Single)">
+  EmitOffset(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitOffset(float distance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushBend_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushBend*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushBend_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushBend(System.Single)">
+  EmitPushBend(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushBend(float radiansPerUnit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radiansPerUnit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushDomainWarp_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushDomainWarp*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushDomainWarp_System_Single_System_Single_UnityEngine_Vector3_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushDomainWarp(System.Single,System.Single,UnityEngine.Vector3)">
+  EmitPushDomainWarp(float, float, Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushDomainWarp(float frequency, float amplitude, Vector3 offset)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frequency</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>amplitude</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>offset</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushMirror_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushMirror*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushMirror_UnityEngine_Vector3_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushMirror(UnityEngine.Vector3)">
+  EmitPushMirror(Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushMirror(Vector3 axes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axes</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushRepeat_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushRepeat*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushRepeat_UnityEngine_Vector3_UnityEngine_Vector3Int_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushRepeat(UnityEngine.Vector3,UnityEngine.Vector3Int)">
+  EmitPushRepeat(Vector3, Vector3Int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushRepeat(Vector3 spacing, Vector3Int repetitions)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>spacing</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>repetitions</code> <span class="xref">Vector3Int</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTaper_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTaper*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTaper_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTaper(System.Single)">
+  EmitPushTaper(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushTaper(float amountPerUnit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>amountPerUnit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTransform_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTransform*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTransform_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTransform(UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.Vector3)">
+  EmitPushTransform(Vector3, Quaternion, Vector3)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushTransform(Vector3 position, Quaternion rotation, Vector3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">Quaternion</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">Vector3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTwist_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTwist*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitPushTwist_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitPushTwist(System.Single)">
+  EmitPushTwist(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitPushTwist(float radiansPerUnit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radiansPerUnit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitRestorePosition_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitRestorePosition*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitRestorePosition" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitRestorePosition">
+  EmitRestorePosition()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitRestorePosition()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_EmitShell_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitShell*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_EmitShell_System_Single_" data-uid="Gbros.Meshes.MetaballProgramBuilder.EmitShell(System.Single)">
+  EmitShell(float)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmitShell(float thickness)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>thickness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_Fail_" data-uid="Gbros.Meshes.MetaballProgramBuilder.Fail*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_Fail_System_String_" data-uid="Gbros.Meshes.MetaballProgramBuilder.Fail(System.String)">
+  Fail(string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Fail(string error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_ResolveSurfaceTransition_" data-uid="Gbros.Meshes.MetaballProgramBuilder.ResolveSurfaceTransition*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_ResolveSurfaceTransition_Gbros_SurfaceLayers_SurfaceTransitionOverride_" data-uid="Gbros.Meshes.MetaballProgramBuilder.ResolveSurfaceTransition(Gbros.SurfaceLayers.SurfaceTransitionOverride)">
+  ResolveSurfaceTransition(SurfaceTransitionOverride)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SurfaceLayerTransitionRuntimeSettings ResolveSurfaceTransition(SurfaceTransitionOverride transitionOverride)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>transitionOverride</code> <a class="xref" href="Gbros.SurfaceLayers.SurfaceTransitionOverride.html">SurfaceTransitionOverride</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceLayerTransitionRuntimeSettings.html">SurfaceLayerTransitionRuntimeSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_TryCollectPoints_" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCollectPoints*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_TryCollectPoints_Gbros_Core_Points_IPointsProvider_Unity_Collections_NativeArray_Unity_Mathematics_RigidTransform___" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCollectPoints(Gbros.Core.Points.IPointsProvider,Unity.Collections.NativeArray{Unity.Mathematics.RigidTransform}@)">
+  TryCollectPoints(IPointsProvider, out NativeArray&lt;RigidTransform&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryCollectPoints(IPointsProvider provider, out NativeArray&lt;RigidTransform&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IPointsProvider.html">IPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_TryCollectPoints_" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCollectPoints*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_TryCollectPoints_UnityEngine_Transform_Gbros_Core_Points_IPointsProvider_Unity_Collections_NativeArray_Unity_Mathematics_RigidTransform___" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCollectPoints(UnityEngine.Transform,Gbros.Core.Points.IPointsProvider,Unity.Collections.NativeArray{Unity.Mathematics.RigidTransform}@)">
+  TryCollectPoints(Transform, IPointsProvider, out NativeArray&lt;RigidTransform&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryCollectPoints(Transform providerContext, IPointsProvider provider, out NativeArray&lt;RigidTransform&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>providerContext</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>provider</code> <a class="xref" href="Gbros.Core.Points.IPointsProvider.html">IPointsProvider</a></dt>
+    <dd></dd>
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_TryCreatePathPoints_" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCreatePathPoints*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_TryCreatePathPoints_Unity_Collections_NativeArray_Unity_Mathematics_float3__System_Boolean_Unity_Collections_NativeArray_Unity_Mathematics_RigidTransform___" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryCreatePathPoints(Unity.Collections.NativeArray{Unity.Mathematics.float3},System.Boolean,Unity.Collections.NativeArray{Unity.Mathematics.RigidTransform}@)">
+  TryCreatePathPoints(NativeArray&lt;float3&gt;, bool, out NativeArray&lt;RigidTransform&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryCreatePathPoints(NativeArray&lt;float3&gt; localPositions, bool closed, out NativeArray&lt;RigidTransform&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>localPositions</code> <span class="xref">NativeArray</span>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>closed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>points</code> <span class="xref">NativeArray</span>&lt;<span class="xref">RigidTransform</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_TryGetAutomaticBounds_" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryGetAutomaticBounds*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_TryGetAutomaticBounds_UnityEngine_Bounds__" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryGetAutomaticBounds(UnityEngine.Bounds@)">
+  TryGetAutomaticBounds(out Bounds)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetAutomaticBounds(out Bounds bounds)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bounds</code> <span class="xref">Bounds</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballProgramBuilder_TryResolveRequired_" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryResolveRequired*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballProgramBuilder_TryResolveRequired__1_Gbros_Core_Providers_IValueProvider_UnityEngine_Transform___0__UnityEngine_Transform_System_String___0__" data-uid="Gbros.Meshes.MetaballProgramBuilder.TryResolveRequired``1(Gbros.Core.Providers.IValueProvider{UnityEngine.Transform,``0},UnityEngine.Transform,System.String,``0@)">
+  TryResolveRequired&lt;TValue&gt;(IValueProvider&lt;Transform, TValue&gt;, Transform, string, out TValue)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryResolveRequired&lt;TValue&gt;(IValueProvider&lt;Transform, TValue&gt; source, Transform context, string field, out TValue value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>source</code> <a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, TValue&gt;</dt>
+    <dd></dd>
+    <dt><code>context</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>field</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">TValue</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TValue</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

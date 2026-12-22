@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros.Core.Attributes | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros.Core.Attributes | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="gbroscoreattributes">Gbros.Core.Attributes</h1>
+
+<p><code>Gbros.Core.Attributes</code> owns the runtime attribute domain model and the generic editor viewer for inspecting any initialized <code>AttributeDomain&lt;TKey&gt;</code>.</p>
+<p>The viewer is intentionally split into two layers:</p>
+<ul>
+<li><code>Gbros.Core.Attributes</code> runtime stores attribute data and exposes <code>IAttributeDomainOwner&lt;TKey&gt;</code>.</li>
+<li><code>Gbros.Core.Attributes.Editor</code> hosts <code>AttributeDomainViewerWindow</code> and the extension API.</li>
+</ul>
+<p>Core Attributes must not depend on feature modules such as Grids, Splines, Map, or Graph. Feature modules customize the viewer from their own editor assemblies by registering editor-only contributions.</p>
+<h2 id="attributedomainviewer-extension-model">AttributeDomainViewer Extension Model</h2>
+<p><code>AttributeDomainViewerWindow</code> is a generic UI Toolkit host built on <code>GbWindowShell</code>,
+<code>GbWindowTopBar</code>, and <code>GbWindowTabs</code>. It discovers domains on the selected GameObject and owns
+selection state, refresh, contribution lifecycle, and SceneView repaint orchestration.
+<code>AttributeDomainDataTabView</code> composes the built-in Data tab, while
+<code>AttributeDomainTableView</code> owns dynamic columns, filtering, sorting, virtualization, and row
+selection. <code>AttributeDomainSettingsTabView</code> owns the built-in Settings tab, generic CSV flow,
+and generic CSV export.</p>
+<p>Feature modules add owner-specific behavior through:</p>
+<ul>
+<li><code>AttributeDomainViewerRegistry</code> — editor-only registration keyed by component type.</li>
+<li><code>IAttributeDomainViewerContribution</code> — owner-specific lifecycle hooks, tabs, settings, and scene overlays.</li>
+<li><code>IAttributeDomainViewerTab</code> — custom main tabs next to the default <code>Data</code> and <code>Settings</code> tabs.</li>
+<li><code>IAttributeDomainViewerToolkitTab</code> and <code>AttributeDomainViewerToolkitTab</code> — native UI Toolkit contribution tabs.</li>
+<li><code>IAttributeDomainCsvAdapter</code> and <code>AttributeDomainCsvAdapterRegistry</code> — owner-specific CSV import behavior.</li>
+<li><code>AttributeDomainViewerContext</code> — stable view state passed to hooks and tabs.</li>
+</ul>
+<p>The registry is editor-only by design. Runtime components do not need attributes or references to editor types.</p>
+<h2 id="ui-toolkit-and-compatibility-islands">UI Toolkit And Compatibility Islands</h2>
+<p>The shell, top bar, main tabs, built-in Data tab, built-in Settings tab, Grid Visualizer, and
+Points Visualizer use UI Toolkit.
+Viewer-local styling lives in <code>Editor/Resources/AttributeDomainViewerWindow.uss</code> under
+<code>ad-viewer__*</code> classes. Shared chrome and controls continue to use <code>gb-window__*</code>.</p>
+<p>Contribution tabs may provide native UI Toolkit content through <code>IAttributeDomainViewerToolkitTab</code>.
+The legacy <code>IAttributeDomainViewerTab.Draw</code> and contribution <code>DrawSettings</code> paths still use
+<code>IMGUIContainer</code> compatibility fallbacks, but the Attribute Domain Viewer has no live visualizer
+or settings consumers of those fallbacks. Core Attributes Editor must not reference Grid or Points
+domain types.</p>
+<p>Deferred work includes <code>IAttributeDomainViewerToolkitSettings</code> when a native contribution settings
+consumer exists, domain-specific CSV export augmentation such as round-trip <code>#GRID_METADATA</code>,
+shared table primitives, and token and <code>gb-window</code>/<code>gb-inspector</code> unification.</p>
+<h2 id="attribute-processing">Attribute Processing</h2>
+<p>Runtime attribute operations are split between Core and owner modules:</p>
+<ul>
+<li><code>AttributeProcessingOperation</code> stores the generic operation definition: source attribute, optional operand, operation type, numeric ranges, and result attribute.</li>
+<li><code>AttributeDomainProcessor</code> executes an <code>AttributeProcessingOperation</code> against an <code>AttributeDomain&lt;TKey&gt;</code> using selected domain indices.</li>
+<li>Owner modules keep selection adapters. For example, Grids owns <code>GridAttributeProcessingEntry</code> because it adds <code>ICellsProvider</code> selection, then passes resolved row indices to <code>AttributeDomainProcessor</code>.</li>
+</ul>
+<p>Core processing code must stay independent from owner key types. It should not reference <code>Cell</code>, <code>GridComponent</code>, <code>Sylves</code>, or any module-specific provider.</p>
+<h2 id="registering-a-module-contribution">Registering A Module Contribution</h2>
+<p>Register from the module editor assembly with <code>[InitializeOnLoad]</code>.</p>
+<pre><code class="lang-csharp">using UnityEditor;
+
+[InitializeOnLoad]
+public static class MyModuleAttributeDomainViewerBridge
+{
+    static MyModuleAttributeDomainViewerBridge()
+    {
+        AttributeDomainViewerRegistry.Register&lt;MyOwnerComponent&gt;(owner =&gt; new MyOwnerAttributeDomainViewerContribution(owner));
+    }
+}
+</code></pre>
+<p>Required assembly references for the module editor asmdef:</p>
+<ul>
+<li>module runtime assembly that owns <code>MyOwnerComponent</code></li>
+<li><code>Gbros.Core.Attributes</code></li>
+<li><code>Gbros.Core.Attributes.Editor</code></li>
+<li><code>UnityEditor</code></li>
+</ul>
+<p>Do not add feature-module references to <code>Gbros.Core.Attributes.Editor</code>.</p>
+<h2 id="contribution-lifecycle">Contribution Lifecycle</h2>
+<p>Use <code>AttributeDomainViewerContributionBase</code> unless the contribution needs full manual control.</p>
+<pre><code class="lang-csharp">using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public sealed class MyOwnerAttributeDomainViewerContribution : AttributeDomainViewerContributionBase
+{
+    private readonly MyOwnerComponent ownerComponent;
+
+    public MyOwnerAttributeDomainViewerContribution(MyOwnerComponent ownerComponent)
+        : base(ownerComponent)
+    {
+        this.ownerComponent = ownerComponent;
+    }
+
+    public override void Attach(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void Detach(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void PopulateTabs(List&lt;IAttributeDomainViewerTab&gt; tabs)
+    {
+        tabs.Add(new AttributeDomainViewerTab(&quot;My Tab&quot;, 100, DrawMyTab));
+    }
+
+    public override void OnOwnerChanged(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void OnActiveDomainChanged(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void OnSelectionChanged(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void DrawSettings(AttributeDomainViewerContext context)
+    {
+    }
+
+    public override void DrawSceneGUI(AttributeDomainViewerContext context, SceneView sceneView)
+    {
+    }
+
+    private void DrawMyTab(AttributeDomainViewerContext context)
+    {
+        var domain = context.ActiveDomain;
+        if (domain == null) return;
+
+        EditorGUILayout.LabelField(domain.Name);
+    }
+}
+</code></pre>
+<p>Hook meaning:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Attach</code></td>
+<td>Load editor assets, initialize caches, subscribe to context events if needed.</td>
+</tr>
+<tr>
+<td><code>Detach</code></td>
+<td>Dispose temporary state and unsubscribe.</td>
+</tr>
+<tr>
+<td><code>PopulateTabs</code></td>
+<td>Add owner-specific tabs. Lower <code>Order</code> appears earlier.</td>
+</tr>
+<tr>
+<td><code>OnOwnerChanged</code></td>
+<td>Rebuild owner-level caches after target refresh or selection change.</td>
+</tr>
+<tr>
+<td><code>OnActiveDomainChanged</code></td>
+<td>Rebuild data tied to the active domain.</td>
+</tr>
+<tr>
+<td><code>OnSelectionChanged</code></td>
+<td>React to row selection, multi-selection, clear selection, or selected domain changes.</td>
+</tr>
+<tr>
+<td><code>DrawSettings</code></td>
+<td>Add owner-specific settings below generic Core settings.</td>
+</tr>
+<tr>
+<td><code>DrawSceneGUI</code></td>
+<td>Draw owner-specific SceneView overlays.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="context-api">Context API</h2>
+<p><code>AttributeDomainViewerContext</code> is the only state object contributions should use.</p>
+<p>Important properties:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TargetObject</code></td>
+<td>Current GameObject being viewed.</td>
+</tr>
+<tr>
+<td><code>IsLocked</code></td>
+<td>Viewer is locked to <code>TargetObject</code> instead of following Unity selection.</td>
+</tr>
+<tr>
+<td><code>Domains</code></td>
+<td>All discovered domains on the target object.</td>
+</tr>
+<tr>
+<td><code>ActiveDomain</code></td>
+<td>Domain currently shown in the default table.</td>
+</tr>
+<tr>
+<td><code>SelectedDomain</code></td>
+<td>Domain that owns the selected rows.</td>
+</tr>
+<tr>
+<td><code>SelectedRows</code></td>
+<td>Selected row indices in <code>SelectedDomain</code>.</td>
+</tr>
+<tr>
+<td><code>SelectedKeys</code></td>
+<td>Selected row index to key object map.</td>
+</tr>
+<tr>
+<td><code>ShowGizmos</code></td>
+<td>Global viewer SceneView toggle.</td>
+</tr>
+<tr>
+<td><code>SelectionColor</code></td>
+<td>Generic selection overlay color.</td>
+</tr>
+<tr>
+<td><code>SelectionSize</code></td>
+<td>Generic selection overlay size hint.</td>
+</tr>
+</tbody>
+</table>
+<p>Useful methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ClearSelection()</code></td>
+<td>Clears viewer selection and repaints SceneView.</td>
+</tr>
+<tr>
+<td><code>ClearFilters()</code></td>
+<td>Clears table filters.</td>
+</tr>
+<tr>
+<td><code>Refresh()</code></td>
+<td>Re-scans domains and rebuilds contributions.</td>
+</tr>
+<tr>
+<td><code>Repaint()</code></td>
+<td>Repaints the editor window.</td>
+</tr>
+<tr>
+<td><code>RepaintScene()</code></td>
+<td>Repaints SceneView.</td>
+</tr>
+</tbody>
+</table>
+<p>The context also exposes events:</p>
+<ul>
+<li><code>OwnerChanged</code></li>
+<li><code>ActiveDomainChanged</code></li>
+<li><code>SelectionChanged</code></li>
+</ul>
+<p>Override contribution hooks for most cases. Subscribe to events only when a helper object inside the contribution needs event-style notification.</p>
+<h2 id="reading-domain-data">Reading Domain Data</h2>
+<p><code>AttributeDomainViewerDomain</code> is the generic editor representation of one runtime domain.</p>
+<p>Important members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>Stable display name such as <code>GridComponent.Data</code>.</td>
+</tr>
+<tr>
+<td><code>Identity</code></td>
+<td>Internal deduplication identity.</td>
+</tr>
+<tr>
+<td><code>Owner</code></td>
+<td>Component that owns the domain.</td>
+</tr>
+<tr>
+<td><code>DomainInstance</code></td>
+<td>Boxed <code>AttributeDomain&lt;TKey&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>KeyType</code></td>
+<td>Runtime key type, such as <code>Cell</code>.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>Row count.</td>
+</tr>
+<tr>
+<td><code>Columns</code></td>
+<td>Attribute columns discovered in the domain.</td>
+</tr>
+<tr>
+<td><code>GetKey(rowIndex)</code></td>
+<td>Reads the key object for a row.</td>
+</tr>
+<tr>
+<td><code>GetFormattedKey(rowIndex)</code></td>
+<td>Reads the display string for a row key.</td>
+</tr>
+<tr>
+<td><code>FindColumn(attributeName)</code></td>
+<td>Finds an attribute column by name.</td>
+</tr>
+</tbody>
+</table>
+<p><code>AttributeDomainViewerColumn</code> exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td>Attribute name.</td>
+</tr>
+<tr>
+<td><code>ValueType</code></td>
+<td>Stored primitive/vector type.</td>
+</tr>
+<tr>
+<td><code>EnumType</code></td>
+<td>Enum display type when stored values represent an enum.</td>
+</tr>
+<tr>
+<td><code>Values</code></td>
+<td>Managed snapshot of the NativeArray values.</td>
+</tr>
+<tr>
+<td><code>CachedFormattedValues</code></td>
+<td>Display strings for the default table.</td>
+</tr>
+<tr>
+<td><code>HeaderText</code></td>
+<td>Preformatted table header.</td>
+</tr>
+</tbody>
+</table>
+<p>Owner-specific code may cast keys when it owns the key type:</p>
+<pre><code class="lang-csharp">if (context.SelectedDomain?.KeyType != typeof(MyKey)) return;
+
+var selectedKeys = new List&lt;object&gt;(context.SelectedKeys.Values);
+for (var index = 0; index &lt; selectedKeys.Count; index++)
+{
+    if (selectedKeys[index] is not MyKey key) continue;
+
+    DrawMyKey(key);
+}
+</code></pre>
+<h2 id="adding-custom-tabs">Adding Custom Tabs</h2>
+<p>For native UI Toolkit tabs, use <code>AttributeDomainViewerToolkitTab</code>.</p>
+<pre><code class="lang-csharp">public override void PopulateTabs(List&lt;IAttributeDomainViewerTab&gt; tabs)
+{
+    tabs.Add(new AttributeDomainViewerToolkitTab(&quot;Visualization&quot;, 100, CreateVisualizationTab));
+}
+
+private VisualElement CreateVisualizationTab(AttributeDomainViewerContext context)
+{
+    var domain = context.ActiveDomain;
+    var content = new VisualElement();
+    content.Add(new Label(domain != null ? $&quot;Rows: {domain.Count}&quot; : &quot;No active domain.&quot;));
+    return content;
+}
+</code></pre>
+<p>For stateful tabs, keep one <code>VisualElement</code> view in the contribution and return it from the holder.
+Implement <code>IAttributeDomainViewerToolkitTab</code> directly when the holder is not sufficient.</p>
+<p>The legacy <code>AttributeDomainViewerTab</code> remains available for backward-compatible IMGUI tabs.
+Keep tab state in the contribution or tab view, not in <code>AttributeDomainViewerWindow</code>.</p>
+<p>Recommended tab ordering:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Order range</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>&lt; 0</code></td>
+<td>Rare owner-specific tabs before the default table.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>0</code></td>
+<td>Core default <code>Data</code> tab.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>100-999</code></td>
+<td>Visualization, analysis, and owner-specific tools.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>10000</code></td>
+<td>Core default <code>Settings</code> tab.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="selection-and-scene-overlays">Selection And Scene Overlays</h2>
+<p>The Core viewer owns row selection. Contributions should not mutate selection collections directly.</p>
+<p>Selection behavior provided by Core:</p>
+<ul>
+<li>single click selects one row</li>
+<li>Ctrl or Cmd toggles a row</li>
+<li>Shift selects a range</li>
+<li>selection is scoped to one domain at a time</li>
+<li>SceneView repaints after selection changes</li>
+</ul>
+<p>Use <code>OnSelectionChanged</code> to rebuild selection-dependent caches. Use <code>DrawSceneGUI</code> to draw overlays.</p>
+<pre><code class="lang-csharp">public override void OnSelectionChanged(AttributeDomainViewerContext context)
+{
+    RebuildSelectedKeys(context);
+}
+
+public override void DrawSceneGUI(AttributeDomainViewerContext context, SceneView sceneView)
+{
+    if (!context.ShowGizmos) return;
+    if (context.SelectedDomain?.Owner != ownerComponent) return;
+
+    DrawSelectionOverlay(context);
+}
+</code></pre>
+<p>Scene overlay rules:</p>
+<ul>
+<li>check <code>context.ShowGizmos</code></li>
+<li>check domain ownership before drawing</li>
+<li>check key type before casting keys</li>
+<li>allocate temporary buffers carefully and dispose them in the same frame</li>
+<li>keep expensive cache rebuilds in lifecycle hooks, not in every <code>DrawSceneGUI</code></li>
+</ul>
+<h2 id="settings-sections">Settings Sections</h2>
+<p>The Core <code>Settings</code> tab always draws generic viewer settings and the Core-hosted CSV section.
+Generic export works for every active domain. Import is enabled when
+<code>AttributeDomainCsvAdapterRegistry</code> resolves an adapter for the active domain owner and
+<code>CanImport</code> returns true.</p>
+<p>Core owns the CSV controls, status display, file dialogs, generic export, refresh, and repaint flow.
+Grid owns <code>GridAttributeDomainCsvAdapter</code> and <code>GridAttributeDomainCsvUtility</code> because import knows
+<code>GridSettings</code>, <code>Cell</code>, and <code>AttributeDomain&lt;Cell&gt;</code>.</p>
+<p>Contributions may still override <code>DrawSettings</code> for backward-compatible IMGUI settings. No current
+Attribute Domain Viewer contribution uses that fallback. A native
+<code>IAttributeDomainViewerToolkitSettings</code> seam is deferred until there is a consumer.</p>
+<h2 id="architecture-rules">Architecture Rules</h2>
+<ul>
+<li>Runtime modules must not reference editor assemblies.</li>
+<li><code>Gbros.Core.Attributes.Editor</code> must not reference feature modules.</li>
+<li>Feature editor assemblies may reference <code>Gbros.Core.Attributes.Editor</code>.</li>
+<li>Registration is editor-only and keyed by owner component type.</li>
+<li>Runtime marker attributes are not part of this API.</li>
+<li>Custom tabs and overlays should be added through contributions, not by editing <code>AttributeDomainViewerWindow</code>.</li>
+<li>If a contribution needs an owner-specific cache, rebuild it from <code>Attach</code>, <code>OnOwnerChanged</code>, <code>OnActiveDomainChanged</code>, or <code>OnSelectionChanged</code>.</li>
+</ul>
+<h2 id="existing-example">Existing Example</h2>
+<p><code>Gbros.Grids.Editor</code> registers <code>GridComponent</code> and its CSV adapter in
+<code>GridAttributeDomainViewerBridge</code> and provides:</p>
+<ul>
+<li>a native UI Toolkit visualizer tab</li>
+<li>selected-cell SceneView overlay</li>
+<li>grid outline overlay</li>
+<li>a registered Grid CSV import adapter</li>
+<li>profile-backed visualization state</li>
+</ul>
+<p><code>Gbros.Core.Points.Editor</code> provides the native UI Toolkit Points Visualizer and its SceneView
+preview and selection overlays. Use these modules as reference implementations for native
+contribution tabs and owner-specific viewer integration.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
