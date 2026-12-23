@@ -24,6 +24,7 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
         <span class="btn btn--disabled" aria-disabled="true">Asset Store — Soon</span>
       {% endif %}
       {% if site.data.toolkit_docs.releases.size > 0 %}<a class="btn btn--secondary" href="{{ '/toolkit/docs/' | relative_url }}">Documentation</a>{% endif %}
+      {% if t.ai_skills.url != "" %}<a class="btn btn--secondary" href="{{ t.ai_skills.url }}" rel="noopener">AI Skills</a>{% endif %}
     </div>
     <p class="specs">{% for s in t.specs %}<span class="stamp">{{ s }}</span>{% endfor %}</p>
   </div>
@@ -32,7 +33,7 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
 <section class="section wrap">
   <div class="video">
     {% if t.video_youtube_id != "" %}
-      <iframe src="https://www.youtube-nocookie.com/embed/{{ t.video_youtube_id }}" title="{{ t.name }} trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ t.video_youtube_id }}" title="{{ t.video_title }}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
     {% else %}
       <div class="video__placeholder">
         <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -112,6 +113,28 @@ description: Procedural splines, meshes, foliage and surfaces for Unity 6, built
     {% endfor %}
   </div>
 </section>
+
+{% if t.ai_skills.url != "" %}
+<section class="section wrap split split--top" id="ai-skills">
+  <div class="split__main">
+    <p class="eyebrow">AI skills</p>
+    <h2 class="display-3">{{ t.ai_skills.title }}</h2>
+    <p class="body-lg muted">{{ t.ai_skills.intro }}</p>
+    <ul class="feature-list">
+      {% for s in t.ai_skills.items %}<li><span class="feature-list__k">{{ s.name }}</span> {{ s.body }}</li>{% endfor %}
+    </ul>
+  </div>
+  <aside class="card split__aside">
+    <span class="label">{{ t.ai_skills.notes_title }}</span>
+    <ul class="ticks ticks--sm">
+      {% for n in t.ai_skills.notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <div class="actions">
+      <a class="btn btn--secondary" href="{{ t.ai_skills.url }}" rel="noopener">{{ t.ai_skills.link_label }}</a>
+    </div>
+  </aside>
+</section>
+{% endif %}
 
 {% include gb-divider.html class="wrap" %}
 

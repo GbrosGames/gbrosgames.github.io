@@ -30,8 +30,37 @@ specs:
 # Asset Store link. Leave empty until the store page is live.
 store_url: ""
 
-# Promo video. Set to a YouTube video id (e.g. dQw4w9WgXcQ) to replace the placeholder.
-video_youtube_id: ""
+# Promo video: YouTube video id and title. An empty id shows the placeholder.
+video_youtube_id: "r3DjojAWssA"
+video_title: "Gbros Toolkit for Unity 6: From spline to scene"
+
+# Free agent skills marketplace. Drives the AI Skills button and section. Source: the README of the
+# repository at url. An empty url hides both.
+ai_skills:
+  url: https://github.com/GbrosGames/gbros-toolkit-skills
+  title: Teach your agent the Toolkit
+  intro: >-
+    Five free skills for Claude Code and Codex, published as an open marketplace on GitHub. They give
+    your agent instructions and worked examples for building with Gbros Toolkit, so it reaches for the
+    components you have installed and leaves you a scene you can still edit by hand.
+  items:
+    - name: Toolkit workflow
+      body: Discover components, connect generators and expose the controls you want to steer.
+    - name: Spline surfaces
+      body: Fit a fill and its edge to one editable outline, from paths to rivers and roofs.
+    - name: Scatter
+      body: Place objects along a route and keep the space around it clear.
+    - name: Foliage
+      body: Grow grass and flowers along a spline or on painted ground.
+    - name: Scene diagnostics
+      body: Trace stale, missing or expensive output back to its cause.
+  notes_title: Before you begin
+  notes:
+    - Free and open under the Apache License 2.0
+    - Works with Claude Code and Codex
+    - Needs Gbros Toolkit installed in your Unity project
+    - First public preview, tested on Windows
+  link_label: Get The Skills On GitHub
 
 # The four modules, in the order a scene is built. One Core runs them all.
 modules:
