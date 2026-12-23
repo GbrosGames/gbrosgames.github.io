@@ -1,0 +1,207 @@
+{
+  "schema": "gbros.toolkit-docs-release/1",
+  "product": "Gbros Toolkit",
+  "status": "release",
+  "toolkitRelease": "1.0.0",
+  "missingInputs": [],
+  "slot": "1.0.0",
+  "label": "Toolkit 1.0.0",
+  "path": "/toolkit/docs/1.0.0/",
+  "sourceCommit": "a12ed2c1b7e72d001fad298f1bd614aab46c559a",
+  "archive": {
+    "file": "GbrosToolkit-2026-22-12--16-38-15.unitypackage",
+    "sha256": "EC77B5CB4BC8432234B871FFCB2DA1B8EB111B5F70F4634B3505508FEAD86CE0",
+    "exportedAt": "2026-12-22T15:42:46.337740+00:00",
+    "unityVersion": "6000.7.0f1",
+    "exporter": "Asset Store Publishing Tools UI Export",
+    "exporterTool": "com.unity.upm-publishing-tools",
+    "exporterToolVersion": "0.3.3"
+  },
+  "candidate": {
+    "candidateId": "149F455789D79A35B467CC977DEEFD972D1B9AD8504B30348ACBD74D0CA72067",
+    "payloadSha256": "110EE7A62D510F4647648526C77D1ADD6D04886A818B8C2D62C5B8755FAA485A"
+  },
+  "products": [
+    {
+      "name": "com.gbros.core",
+      "displayName": "Gbros Core",
+      "version": "0.5.0",
+      "role": "dependency",
+      "overview": "core/index.html",
+      "changelog": "core/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.foliage",
+      "displayName": "Gbros Foliage",
+      "version": "0.1.0",
+      "role": "release",
+      "overview": "foliage/index.html",
+      "changelog": "foliage/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.introhub",
+      "displayName": "Gbros Intro Hub",
+      "version": "0.1.0",
+      "role": "release",
+      "overview": "introhub/index.html",
+      "changelog": "introhub/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.meshes",
+      "displayName": "Gbros Meshes",
+      "version": "0.2.0",
+      "role": "release",
+      "overview": "meshes/index.html",
+      "changelog": "meshes/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.meshes.spline-adapters",
+      "displayName": "Gbros Meshes Spline Adapters",
+      "version": "0.1.0",
+      "role": "release",
+      "overview": "meshes/spline-adapters/index.html",
+      "changelog": "meshes/SplineAdapters/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.splines",
+      "displayName": "Gbros Splines",
+      "version": "0.5.0",
+      "role": "release",
+      "overview": "splines/index.html",
+      "changelog": "splines/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.splines.mesh-adapters",
+      "displayName": "Gbros Splines Mesh Adapters",
+      "version": "0.1.0",
+      "role": "release",
+      "overview": "splines/mesh-adapters/index.html",
+      "changelog": "splines/mesh-adapters/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.surface-layers",
+      "displayName": "Gbros Surface Layers",
+      "version": "0.2.0",
+      "role": "release",
+      "overview": "surfacelayers/index.html",
+      "changelog": "surfacelayers/CHANGELOG.html"
+    },
+    {
+      "name": "com.gbros.textures",
+      "displayName": "Gbros Textures",
+      "version": "0.1.0",
+      "role": "release",
+      "overview": "textures/index.html",
+      "changelog": "textures/CHANGELOG.html"
+    }
+  ],
+  "api": {
+    "documented": [
+      "Gbros.Core",
+      "Gbros.Core.Attributes",
+      "Gbros.Core.ChangeDetection",
+      "Gbros.Core.Commands",
+      "Gbros.Core.Commands.MotionAdapters",
+      "Gbros.Core.Diagnostics",
+      "Gbros.Core.Execution",
+      "Gbros.Core.Execution.ChangeDetectionAdapters",
+      "Gbros.Core.Execution.MotionAdapters",
+      "Gbros.Core.Inspector",
+      "Gbros.Core.Motion",
+      "Gbros.Core.Motion.Timeline",
+      "Gbros.Core.Points",
+      "Gbros.Core.Predicates",
+      "Gbros.Core.Providers",
+      "Gbros.Core.Rng",
+      "Gbros.Foliage",
+      "Gbros.Meshes",
+      "Gbros.Meshes.ChangeDetectionAdapters",
+      "Gbros.Meshes.Manifold",
+      "Gbros.Meshes.SplineAdapters",
+      "Gbros.Splines",
+      "Gbros.Splines.MeshAdapters",
+      "Gbros.SurfaceLayers",
+      "Gbros.Textures",
+      "Gbros.TypePicker",
+      "Gbros.TypePicker.Editor"
+    ],
+    "shippedNotListed": [
+      "Gbros.Core.Attributes.Editor",
+      "Gbros.Core.ChangeDetection.Editor",
+      "Gbros.Core.Commands.Editor",
+      "Gbros.Core.Diagnostics.Editor",
+      "Gbros.Core.Execution.Diagnostics.Editor",
+      "Gbros.Core.Execution.Editor",
+      "Gbros.Core.Execution.GeometryAdapters",
+      "Gbros.Core.Inspector.Editor",
+      "Gbros.Core.Points.Editor",
+      "Gbros.IntroHub.Editor",
+      "Gbros.Meshes.Editor",
+      "Gbros.Samples",
+      "Gbros.Samples.TimelineAdapters",
+      "Gbros.Splines.Editor",
+      "Gbros.Splines.MeshAdapters.Editor",
+      "Gbros.Splines.MotionAdapters",
+      "Gbros.SurfaceLayers.Editor",
+      "Gbros.Textures.Editor"
+    ],
+    "shippedNotCompiled": [
+      "Gbros.Core.Inspector.Odin.Editor",
+      "Gbros.Core.Inspector.TypePicker.Editor"
+    ],
+    "listedNotShipped": [
+      "Gbros.Graph",
+      "Gbros.Graph.GridAdapters",
+      "Gbros.Grids",
+      "Gbros.Grids.SplineAdapters",
+      "Gbros.Map",
+      "Gbros.Map.GraphAdapters",
+      "Gbros.Map.SplineAdapters",
+      "Gbros.SampleLab",
+      "Gbros.Samples.Examples",
+      "Gbros.Splines.GridAdapters"
+    ],
+    "source": "Assemblies Unity 6000.7.0f1 compiled after a clean import of the archive"
+  },
+  "site": {
+    "mount": "/toolkit/docs/",
+    "toolkitUrl": "../../",
+    "versionCatalogUrl": "../versions.json",
+    "brandStylesheetUrl": "../brand.css"
+  },
+  "build": {
+    "tool": "Tools/PublicDocs/public_docs.py",
+    "toolCommit": {
+      "commit": "272b725978efec04b9d2b2e3b29c29090c949f7f",
+      "uncommittedChanges": false
+    },
+    "docfx": {
+      "version": "2.78.5",
+      "warningsAsErrors": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "builtAt": "2026-12-23T06:11:45+00:00"
+  },
+  "checks": {
+    "passed": true,
+    "pages": 1464,
+    "uids": 12889,
+    "searchEntries": 1457,
+    "privateText": 0,
+    "brokenLinks": 0,
+    "escapingLinks": 0,
+    "rootAbsoluteLinks": 0,
+    "internalApi": 0,
+    "excludedContent": [
+      "graph",
+      "grids",
+      "map",
+      "samplelab",
+      "samples"
+    ],
+    "excludedFolders": 0,
+    "excludedSearchEntries": 0,
+    "pagesMentioningInternalModules": 6
+  }
+}

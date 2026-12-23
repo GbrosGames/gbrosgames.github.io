@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Performance and troubleshooting | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Performance and troubleshooting | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.mesh-adapters.manual.performance-troubleshooting">
+<h1 id="performance-and-troubleshooting">Performance and troubleshooting</h1>
+
+<p>Mesh adapter cost is driven by input size and quality settings. Spline length,
+sample precision, polygon count, refinement spacing, profile resolution, mesh
+segment count, volume cell size, collider resolution and material processing
+all contribute to the total work. A setting that improves visual quality does
+not promise a fixed frame time across machines.</p>
+<h2 id="measure-a-workflow">Measure a workflow</h2>
+<p>Use Executable Diagnostics around the complete root execution. Compare warm
+repeated executions after Burst compilation, and include mesh generation,
+post-processing, collider refresh and material assignment in the measurement.
+Keep preview quality lower while authoring, then raise one quality setting at a
+time and compare both output counts and elapsed work.</p>
+<p>Generated output reuses or releases native buffers according to its owning
+component. <code>GeneratedMeshOutput</code> and <code>GeneratedMeshColliderOutput</code> detach and
+destroy meshes they created when released; their target renderer and collider
+components remain. Temporary sampling, triangulation, raycast and contour
+buffers are released when the operation completes. Do not treat a generated mesh
+as a caller-owned source asset unless the component explicitly receives it
+through a provider.</p>
+<h2 id="common-symptoms">Common symptoms</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No mesh is generated</td>
+<td>Confirm provider assignments, closed source paths, non-degenerate geometry and a writable output target.</td>
+</tr>
+<tr>
+<td>Output is displaced</td>
+<td>Compare source/output transforms, non-uniform scale, pivot offsets and world/local conversion.</td>
+</tr>
+<tr>
+<td>A hole or opening is missing</td>
+<td>Check closed state, winding, polygon operation order and whether the cutter executes after the source mesh.</td>
+</tr>
+<tr>
+<td>Surface alignment is empty</td>
+<td>Check target collider, layer mask, physics scene and ray distance.</td>
+</tr>
+<tr>
+<td>Shrink-wrap loses detail</td>
+<td>Use the detailed contour strategy and verify mesh read access and the selected normalized height.</td>
+</tr>
+<tr>
+<td>Decal projector is invisible</td>
+<td>Follow the <a href="urp-setup.html">URP setup guide</a>, then check material, layer, culling and projection offset.</td>
+</tr>
+<tr>
+<td>Collider differs from the render mesh</td>
+<td>Inspect the selected output handle and collider mode; a separate low-resolution collider may be intentional.</td>
+</tr>
+<tr>
+<td>Runtime execution is slow</td>
+<td>Reduce sampling/refinement/volume quality, reuse output objects and profile the complete workflow.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reactive-execution">Reactive execution</h2>
+<p>Use one workflow root with one change detector for authored inputs. Exclude
+generated output, camera anchors and camera or UI controls. If changing one knot
+causes repeated execution, inspect detector scope and debounce settings before
+raising quality thresholds. If a downstream component sees stale geometry, give
+it an execution order after the component that writes the mesh or spline it
+consumes.</p>
+<h2 id="known-limits">Known limits</h2>
+<p>Open and closed splines have different endpoint behavior. Degenerate or
+self-intersecting polygons can produce empty or simplified output. A physics
+projection needs a collider that can be queried in the active scene. URP decal
+visibility depends on the target project's pipeline and renderer setup. Mesh
+boolean runtime support and solid-input requirements are owned by the Meshes
+package.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

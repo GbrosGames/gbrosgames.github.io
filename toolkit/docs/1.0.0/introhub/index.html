@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros Intro Hub | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros Intro Hub | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.introhub">
+<h1 id="gbros-intro-hub">Gbros Intro Hub</h1>
+
+<p>Intro Hub inspects installed Gbros products and configures scripting define symbols for selected
+build targets. The window and command line share inspection, planning, execution and policy enforcement.</p>
+<h2 id="full-assets-installation">Full Assets installation</h2>
+<p>Resolve the exact prerequisites in the artifact's pre-import <code>Installation.md</code> before importing all
+assets. Open <strong>Tools &gt; Gbros &gt; Intro Hub &gt; Open Intro Hub</strong>, inspect readiness, select build targets,
+and review the define plan. The generated catalog supplies current product versions and local
+documentation and sample links. <code>Distribution.json</code> and each <code>Product.json</code> identify Assets products;
+they are not Package Manager registrations.</p>
+<p>The shipped Store policy allows inspection, onboarding and the supported first-party setup symbols.
+It rejects package and scoped-registry writes in both UI and CLI, through catalog overrides and after
+operation reload. External prerequisites remain manual. Missing prerequisites that break compilation
+must be resolved through Unity's tools and the pre-import guide.</p>
+<p>Ready requires complete identity metadata, matching versions, prerequisites and compiled assemblies,
+a valid define profile, settled import and successful compilation. Remove overlapping UPM products
+before importing; preserve a backup of customer content until the migration is verified.</p>
+<p>The package is <code>com.gbros.introhub</code>. Its version and supported Unity version are declared in
+<code>package.json</code>, which the Asset Store version ships as <code>Product.json</code>. It is Editor-only and depends
+only on the built-in UI Toolkit module.</p>
+<h2 id="internal-upm-workflow">Internal UPM workflow</h2>
+<p>Every change follows the same path:</p>
+<ol>
+<li><strong>Catalog</strong> — the versioned module catalog is loaded and validated. Unknown fields, missing
+references, dependency cycles, credentials in URLs and invalid define rules reject the catalog.</li>
+<li><strong>Inspection</strong> — installed packages, scoped registries, define symbols, the active build target,
+compilation state and the Git executable are read without contacting any service.</li>
+<li><strong>Plan</strong> — the selected modules' dependency closure is resolved. Every item shows why it is needed
+and which modules require it. Installed packages that satisfy a requirement are kept as they are,
+including their source.</li>
+<li><strong>Apply</strong> — the plan is computed again; if its hash differs from the reviewed plan, nothing is
+applied. Scoped registries are written first, then all packages are added in one Package Manager
+request, then define symbols are written for the selected targets.</li>
+<li><strong>Verify</strong> — after resolution, script reload and compilation, Intro Hub checks package versions,
+sources and Git revisions, the dependency closure, the define profile on each target and the
+compilation result. Package Manager success alone is not reported as Ready.</li>
+</ol>
+<h2 id="module-states">Module states</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not Installed</td>
+<td>The module can be installed from its configured source.</td>
+<td>Install Module</td>
+</tr>
+<tr>
+<td>Ready</td>
+<td>Installed, prerequisites satisfied, a define profile is active and the project compiles.</td>
+<td>Run Checks</td>
+</tr>
+<tr>
+<td>Needs Setup</td>
+<td>Installed, but no define profile is active on the active build target.</td>
+<td>Review Define Changes</td>
+</tr>
+<tr>
+<td>Needs Repair</td>
+<td>A prerequisite is missing or conflicts, or the project does not compile.</td>
+<td>Check and Repair</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>A conflict prevents installation.</td>
+<td>Review Problems</td>
+</tr>
+<tr>
+<td>Unavailable</td>
+<td>No installable source is configured, the module is planned, or the Editor is too old.</td>
+<td>None; the module cannot be checked</td>
+</tr>
+</tbody>
+</table>
+<h2 id="keyboard">Keyboard</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+F (Cmd+F on macOS)</td>
+<td>Focus the module search</td>
+</tr>
+<tr>
+<td>Down, in the search field</td>
+<td>Move to the module list</td>
+</tr>
+<tr>
+<td>Space, in the module list</td>
+<td>Check or clear the selected module for <strong>Install Selected</strong></td>
+</tr>
+<tr>
+<td>Esc, in the search field</td>
+<td>Clear the filter</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Inspect the project again</td>
+</tr>
+</tbody>
+</table>
+<p>Ctrl+F and F5 work whenever the Intro Hub window has focus. Both are listed under <strong>Intro Hub</strong> in
+<strong>Edit &gt; Shortcuts</strong>, where they can be rebound.</p>
+<h2 id="define-symbols">Define symbols</h2>
+<p>The catalog declares which symbols Gbros owns, which belong to vendors, and which renderer symbols are
+exclusive. A define plan:</p>
+<ul>
+<li>changes only the build targets you check;</li>
+<li>adds the profile's Gbros symbols when their prerequisites are installed;</li>
+<li>removes Gbros symbols the profile excludes, or whose prerequisites are missing, and lists each removal;</li>
+<li>keeps every symbol it does not own, in its original order;</li>
+<li>never adds or removes vendor symbols. A profile that needs <code>ODIN_INSPECTOR</code> is blocked until Odin
+Inspector provides it.</li>
+</ul>
+<p>Detecting Odin never switches the renderer by itself; switching profiles always appears in a change summary.</p>
+<h2 id="operations-and-recovery">Operations and recovery</h2>
+<p>Operation records are written to <code>Library/Gbros/IntroHub/Operations</code> after every step, so closing the
+window or a script reload does not lose progress. If the Editor exits or restarts during an operation,
+the next Intro Hub request or window refresh marks the record <strong>Interrupted</strong> with the changes that
+were already present; nothing is replayed. Prepare a new plan for any remaining work. <strong>Cancel</strong> stops
+future steps; a Package Manager request that was already submitted still completes, and nothing is
+rolled back.</p>
+<h2 id="catalog-and-links">Catalog and links</h2>
+<p>The built-in catalog ships with the package. The About tab can switch to a complete local catalog
+file for internal consumers and tests; see <a href="manual/catalog.html">Catalog</a>. Documentation, website,
+support and store links come from the catalog. Links without a configured address show <strong>Not
+Configured</strong>; configured links open only when you click <strong>Open</strong>.</p>
+<h2 id="command-line">Command line</h2>
+<p>See <a href="manual/command-line.html">Command line</a> for the request and result formats, batch invocation and
+exit codes.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

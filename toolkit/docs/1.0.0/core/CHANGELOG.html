@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Changelog | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Changelog | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="changelog">Changelog</h1>
+
+<h2 id="050">[0.5.0]</h2>
+<h3 id="breaking-changes">Breaking Changes</h3>
+<ul>
+<li>Remove the private <code>BoxedValueContainer&lt;T&gt;</code> helper from <code>TypePickerAssignmentUtility</code> in <code>Gbros.TypePicker.Editor</code>.
+It only held values in memory while the TypePicker copied them and was never written to assets.</li>
+</ul>
+<h3 id="upgrade-guide">Upgrade Guide</h3>
+<ul>
+<li>No action is needed. No asset, prefab or project setting refers to the removed helper.</li>
+</ul>
+<h2 id="043">[0.4.3]</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Add Burst-compatible spatial overlap tests for bounded queries and target radii.</li>
+<li>Add <code>Random64</code>, a SplitMix64 generator with caller-owned 64-bit state that also runs in Burst, and
+<code>RandomSource.CreateRandom64()</code>, which starts it from the source's <code>Seed</code>. Existing 32-bit <code>CreateRandom()</code>
+sequences are unchanged. The SplitMix64 notice is in Third Party Notices.</li>
+<li>Add <code>ExecuteProvidedCommand&lt;TContext&gt;</code>, which runs the command its <code>Command</code> provider supplies for the current
+context and does nothing when the provider supplies none.</li>
+<li>Add <code>ExecuteTransformCommand&lt;TContext&gt;</code>, which runs the target's <code>TransformCommandComponent</code>. The TypePicker lists
+it as <strong>Unity/Commands &gt; Execute Command</strong>.</li>
+<li>Add <code>SwitchContextCommand&lt;TSourceContext, TTargetContext&gt;.OnContextUnavailable</code>, which derived commands override
+to act when the target context does not resolve.</li>
+<li>Add <code>ComponentProvider&lt;T&gt;.CacheResult</code>, on by default. Turn it off to search again on every call.</li>
+<li>Add <code>ViewFade</code>, a reversible opacity fade for UI Toolkit views that restores the view's original style when
+disposed.</li>
+<li>Add <code>TypePickerTypeAttribute.OfferChoicesFrom</code>. It names a <code>[SerializeReference]</code> field of the wrapper type, and
+the picker offers that field's choices next to the wrapper. Choosing one creates the wrapper with the choice
+assigned. Editor code reaches the same choices through <code>TypePickerCandidateService.GetSelectionCandidates</code>,
+<code>TypePickerCandidate.ChoiceType</code>, <code>TypePickerAssignmentUtility.AssignManagedReferenceCandidate</code> and
+<code>TypePickerAssignmentUtility.AddManagedReferenceCollectionCandidate</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Require Unity <code>6000.7</code> with <code>com.unity.cinemachine</code> <code>6.7.0</code>, <code>com.unity.timeline</code> <code>6.7.0</code> and <code>com.unity.collections</code> <code>6.7.0</code>.</li>
+<li>A parallel <code>CommandGroup</code> now cancels the remaining children when one fails, waits for all of them to finish, and
+then rethrows the first failure.</li>
+<li>TypePicker collection, managed-reference and nested-object controls share one header and alignment layout, with
+updated styles.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>RngManager</code> returns to its default master seed and stream registry when Play Mode starts, so RNG stream
+providers repeat the same sequences across play sessions with Domain Reload disabled, as they do with it enabled.</li>
+<li>Inspector and TypePicker lists no longer crash the Unity 6.7 Editor when an element that holds nested
+<code>[SerializeReference]</code> values is added, duplicated, pasted or created through the size field. Fields of one
+element that shared a reference keep sharing one copy.</li>
+<li>The TypePicker no longer crashes the Unity 6.7 Editor when it pastes a value that holds nested
+<code>[SerializeReference]</code> values, or when it draws a list whose elements share them.</li>
+<li>The shared sample surface shader follows URP 17.7 pre-exposure, so sample surfaces match other lit objects when
+exposure is enabled.</li>
+<li>Sample surfaces keep their lit look when the Unity Editor runs on Vulkan. URP projects drew them in magenta there,
+and players built from such an Editor left them out.</li>
+</ul>
+<h2 id="042">0.4.2</h2>
+<h3 id="added-1">Added</h3>
+<ul>
+<li>Add an inclusive point-in-polygon path that evaluates crossing determinants only on edges that straddle the point. Zero-radius circle queries use the same path.</li>
+</ul>
+<h2 id="041">0.4.1</h2>
+<h3 id="added-2">Added</h3>
+<ul>
+<li>Add a Burst-compatible polygon contact test for points and circles, including contours with holes and contact at the boundary.</li>
+</ul>
+<h2 id="040">0.4.0</h2>
+<h3 id="breaking-changes-1">Breaking Changes</h3>
+<ul>
+<li>Replace scene-mutating <code>InstantiateComponentProvider&lt;T&gt;</code> with explicit component
+instantiation commands. Provider evaluation no longer creates objects or deletes children.</li>
+<li>Make <code>ValueProviderUtility.GetValue</code> throw <code>InvalidOperationException</code> when a provider supplies no value. The
+<code>Value</code> properties that read through it, such as <code>ComponentProvider&lt;T&gt;.Value</code> and <code>InstanceIDValueProvider.Value</code>,
+throw in that case too. Null, zero, false and default results are successful values, not failures.</li>
+<li>Make <code>IValueProvider&lt;T&gt;</code> invariant and add a default <code>TryGetValue(out T)</code> member that reads <code>Value</code>. Code that
+uses an <code>IValueProvider&lt;Derived&gt;</code> as an <code>IValueProvider&lt;Base&gt;</code> no longer compiles.</li>
+<li>Replace the <code>FallbackValue</code> field of <code>FallbackValueProvider&lt;T&gt;</code> and <code>FallbackValueProvider&lt;TIn, TOut&gt;</code> with a
+<code>Fallback</code> provider, and remove the <code>class</code> constraint from <code>FallbackValueProvider&lt;T&gt;</code>. <code>Fallback</code> runs only when
+<code>Source</code> is missing or reports false, so a successful null result no longer selects it.</li>
+<li>Remove <code>IContextualValueProvider&lt;TFirst, TValue&gt;</code>, and replace <code>ValueProviderUtility.TryResolveWithContext</code> with a
+<code>TryResolve&lt;TFirst, TSecond, TValue&gt;</code> overload.</li>
+<li>Derive the non-generic arithmetic providers (<code>SumIntValueProvider</code>, <code>SubtractIntValueProvider</code>,
+<code>MultiplyIntValueProvider</code>, <code>DivideIntValueProvider</code> and their float versions) from their generic versions. Their
+<code>ValueA</code> and <code>ValueB</code> fields and <code>TryGetValue</code> keep their names but are now declared by the generic base class.</li>
+<li>Rename the <code>IValueProvider&lt;T1, T2, TOut&gt;.TryGetValue</code> parameters to <code>first</code> and <code>second</code>, and the
+<code>FallbackValueProvider&lt;TIn, TOut&gt;.TryGetValue</code> input parameter to <code>context</code>.</li>
+<li>Mark <code>InstanceIDValueProvider</code> <code>[Serializable]</code>. An unresolved object now makes its <code>TryGetValue</code> report false
+instead of <code>Value</code> returning <code>-1</code> or <code>null</code>.</li>
+</ul>
+<h3 id="upgrade-guide-1">Upgrade Guide</h3>
+<ul>
+<li>Invoke <code>InstantiateComponentCommand&lt;TContext, TComponent&gt;</code> through a command entry point.
+Supply a component prefab and parent target, and use its initialization command to configure
+the new component. Repeated invocations create separate instances and preserve existing children.</li>
+<li>Assign the <code>Fallback</code> input of every <code>FallbackValueProvider</code> again: values saved in <code>FallbackValue</code> are not loaded.
+For <code>FallbackValueProvider&lt;TIn, TOut&gt;</code>, move the former fixed value into a provider such as a flat value provider.</li>
+<li>Read optional values through <code>TryGetValue</code> or <code>ValueProviderUtility.TryResolve</code>, and keep <code>GetValue</code> and <code>Value</code>
+for values that must resolve. Configure <code>FallbackValueProvider</code> where an alternative value is intended.</li>
+<li>Implement <code>IValueProvider&lt;TFirst, TValue&gt;</code> instead of <code>IContextualValueProvider&lt;TFirst, TValue&gt;</code>, and call the
+<code>ValueProviderUtility.TryResolve</code> overload instead of <code>TryResolveWithContext</code>.</li>
+<li>Rebuild code compiled against an earlier version, and update calls that pass the renamed <code>TryGetValue</code> parameters
+by name.</li>
+</ul>
+<h3 id="added-3">Added</h3>
+<ul>
+<li>Add explicit component instantiation with typed initialization and cleanup after initialization
+failure or cancellation.</li>
+<li>Add <code>TryGetValue(out T)</code> to context-free providers whose value can be unavailable, including
+<code>ComponentProvider&lt;T&gt;</code>, <code>FallbackValueProvider&lt;T&gt;</code>, <code>SequenceValueProvider&lt;T&gt;</code>, the flat, position and transform
+providers, the multi-value arithmetic providers, the random position providers and
+<code>RngIntRangeWithProvidersValueProvider</code>.</li>
+<li>Add <code>ValueProviderUtility.TryResolve&lt;TValue&gt;</code>, <code>TryResolveRequired</code> and <code>RequiredValueError</code>, a
+<code>ValueProviderCollectionUtility.TryCollectValues</code> overload with a second context, and <code>ProviderFailureState</code>, which
+reports each distinct resolution error once.</li>
+<li>Add <code>DirectedHeightProviderSettings&lt;TContext, TElementContext&gt;.TryResolve</code>, which returns the resolved settings or an
+error.</li>
+<li>Record provider resolution results in diagnostics through <code>Diagnostic.ProviderResult</code> and
+<code>DiagnosticProviderScope.Complete</code>, and show resolved and unresolved call counts in the Diagnostics window.</li>
+<li>Add <code>PooledPathsScope</code>, which releases pooled Clipper paths and their nested paths when disposed.</li>
+<li>Let other assemblies supply the editor for a managed-reference field through
+<code>TypePickerPropertyElementFactory.RegisterManagedReferenceElementProvider</code>, <code>UnregisterManagedReferenceElementProvider</code>
+and <code>CreateSettingsElement</code>, with <code>TypePickerManagedReferenceElement.SetLabel</code> and
+<code>GbInspectorElementFactory.ManagedReferenceSettingsElementProvider</code>.</li>
+<li>Ship the Core adapter assemblies <code>Gbros.Core.Commands.MotionAdapters</code>, <code>Gbros.Core.Execution.MotionAdapters</code>,
+<code>Gbros.Core.Execution.ChangeDetectionAdapters</code> and <code>Gbros.Core.Inspector.Odin.Editor</code>. They provide
+<code>MotionCommand&lt;TContext&gt;</code> with <code>BuiltInMotionDriver</code>, <code>ExecutableFloatPropertyMotionBinding</code> and
+<code>ExecutableIntPropertyMotionBinding</code> for animating generator inputs, <code>GenerationOutputChangeDetector</code>, and the
+optional Odin Inspector bridge, which compiles only when the project defines <code>GBROS_ODIN_BRIDGE</code>.</li>
+</ul>
+<h2 id="030">0.3.0</h2>
+<h3 id="breaking-changes-2">Breaking Changes</h3>
+<ul>
+<li>Rename serialized provider inputs after the value or role they supply, dropping the <code>Provider</code> and
+<code>Providers</code> suffixes. The Upgrade Guide lists every renamed field.</li>
+<li>Add the optional <code>ownsStatus</code> parameter to the <code>GeometryResult&lt;TData&gt;</code> constructor, and the optional
+<code>offset</code> and <code>radiusMode</code> parameters to <code>PolylineInfluencePreparationUtility.ResolveClosedFillContours</code>.
+Existing calls remain valid when rebuilt; previously compiled callers need rebuilding.</li>
+<li>Store <code>DiagnosticsNode.gcAllocatedBefore</code> as a <code>ManagedAllocationSnapshot</code> instead of a byte count.</li>
+</ul>
+<h3 id="upgrade-guide-2">Upgrade Guide</h3>
+<ul>
+<li>Retain a backup of authored assets before upgrading. Values saved under a previous field name are not
+loaded: the renamed field starts from its default, so assign it again in scenes, prefabs and assets.</li>
+<li>Rename these fields in scripts and saved content:
+<ul>
+<li><code>RandomProvider</code> to <code>Random</code> on <code>ScatterComponent</code>, <code>GridPointsProvider</code>, <code>JitteredSquarePointsProvider</code>,
+<code>PoissonDiskSamplerCirclePointsProvider</code>, <code>PoissonDiskSamplerRectanglePointsProvider</code>, <code>RngStreamComponent</code>,
+<code>RandomElementValueProvider&lt;T&gt;</code>, <code>RngBoolValueProvider</code>, <code>RngFloatRangeValueProvider</code>,
+<code>RngFloat3RangeValueProvider</code>, <code>RngIntRangeValueProvider</code>, <code>RngIntRangeWithProvidersValueProvider</code>,
+<code>RngUIntRangeValueProvider</code>, <code>RngCirclePositionValueProvider</code>, <code>RngMultiPositionValueProvider</code>,
+<code>RngNavMeshSafePositionValueProvider</code>, <code>RngPositionBehindDonutValueProvider&lt;T&gt;</code>,
+<code>RngPositionInDonutValueProvider</code>, <code>RngPositionInDonutValueProvider&lt;T&gt;</code>, <code>RngPositionInSphereValueProvider</code>,
+<code>RngRotationProvider</code> and <code>WeightedCollectionValueProvider&lt;TInput, TValue&gt;</code>.</li>
+<li><code>RotationProvider</code> to <code>Rotation</code> on <code>ScatterComponent</code>.</li>
+<li><code>ValueProvider</code> to <code>Source</code> on <code>FallbackValueProvider&lt;T&gt;</code>, <code>FallbackValueProvider&lt;TIn, TOut&gt;</code>,
+<code>FlatValueProvider&lt;TContext, TValue&gt;</code>, <code>FlatUIntValueProvider&lt;TContext&gt;</code> and
+<code>SwitchContextValueProvider&lt;TSourceContext, TTargetContext, TValue&gt;</code>.</li>
+<li><code>Provider</code> to <code>Source</code> on <code>PositionFromGameObjectValueProvider</code>, <code>PositionFromTransformValueProvider</code>,
+<code>TransformFromGameObjectValueProvider</code> and <code>WeightedProvider&lt;TInput, TValue&gt;</code>.</li>
+<li><code>Providers</code> to <code>Sources</code> on <code>MultipleComponentsProvider&lt;T&gt;</code>.</li>
+<li><code>ValueProviders</code> to <code>Values</code> on <code>StringFormatValueProvider</code> and <code>StringJoinValueProvider</code>.</li>
+<li><code>ContextProvider</code> to <code>Context</code> on <code>SwitchContextValueProvider&lt;TSourceContext, TTargetContext, TValue&gt;</code> and
+<code>SwitchContextCommand&lt;TSourceContext, TTargetContext&gt;</code>.</li>
+<li><code>MinProvider</code> and <code>MaxProvider</code> to <code>Min</code> and <code>Max</code> on <code>RngIntRangeWithProvidersValueProvider</code>.</li>
+<li><code>PositionProviders</code> to <code>Positions</code> on <code>RngMultiPositionValueProvider</code>.</li>
+<li><code>ParentRandomProvider</code> to <code>ParentRandom</code> on <code>ForkRngStreamProvider</code>.</li>
+<li><code>StreamIdProvider</code> and <code>ParentStreamIdProvider</code> to <code>StreamId</code> and <code>ParentStreamId</code> on
+<code>RngStreamByIdProvider</code> and <code>RngStreamRandomProvider</code>.</li>
+<li><code>ComponentProvider</code> to <code>Component</code> on <code>RngStreamFromComponentProvider</code>, <code>StreamIdFromComponentProvider</code>
+and <code>ParentStreamIdFromComponentProvider</code>.</li>
+</ul>
+</li>
+<li>Rebuild code that calls the <code>GeometryResult&lt;TData&gt;</code> constructor or <code>ResolveClosedFillContours</code>, and read
+diagnostics allocation values through <code>ManagedAllocationSnapshot</code>.</li>
+</ul>
+<h3 id="added-4">Added</h3>
+<ul>
+<li>Add the shared <code>FacingPreset</code> and <code>UvAxis</code> mesh orientation enums.</li>
+<li>Bundle an isolated Clipper2 1.5.4 derivative with reusable contour compilation buffers,
+crediting Angus Johnson and Gbros in its file version information and retaining the original
+Clipper DLL and third-party license notices.</li>
+<li>Add <code>PolygonInfluenceSettings</code> and <code>PolygonInfluenceMask</code>, the polygon influence settings and helpers
+previously owned by base Splines.</li>
+<li>Add <code>Influence</code> settings to <code>PolygonSpatialInfluenceProvider</code> for radius, offset, inside fill, falloff and an
+influence range. The defaults leave weights unchanged.</li>
+<li>Add the static <code>ExecutableComponent.ExecutionBatchStarting</code> and <code>ExecutionBatchFinished</code> events, raised around
+every execution batch.</li>
+<li>Add shared-output hooks to <code>GeometryResultComponent&lt;TRequest, TData&gt;</code> and resource retention to
+<code>GeometryResultResource</code>, so derived components can publish one native output to several readers and reuse
+released geometry channels.</li>
+<li>Add <code>ManagedAllocationCounter</code> and <code>ManagedAllocationSnapshot</code>. They measure managed allocations with the
+calling thread's counter, or with Unity's frame allocation counter when the thread counter does not report a
+calibration allocation.</li>
+<li>Add <code>SampleTimelinePlaybackComponent.RefreshCameraFraming</code>, which refits an auto-fit sample camera to its
+current focus target.</li>
+<li>Add the polygon helpers <code>InfluenceRangeUtility</code>, <code>TriangleGeometryUtility</code>, <code>PolygonPathUtility.PointInPolygon</code>,
+<code>PolylineInfluencePreparationUtility.AppendSamples</code> and <code>PrepareFillMetrics</code>, and influence range fields on
+<code>PolylineInfluenceUtility.Data</code>.</li>
+</ul>
+<h3 id="changed-1">Changed</h3>
+<ul>
+<li>Reevaluate <code>ChangeDetectionListenerComponent</code> detector sources every 0.25 seconds in Edit Mode and Play Mode
+while <code>RefreshOnHierarchyChanged</code> is enabled, in addition to hierarchy events.</li>
+<li>Prepare closed influence fill contours with Burst and native buffers instead of managed polygon unions, and
+test polygon containment without managed allocations.</li>
+<li>Align button labels, foldout headers and help box content in Gbros Inspector controls.</li>
+</ul>
+<h3 id="fixed-1">Fixed</h3>
+<ul>
+<li>Preserve closed-fill intersection rounding and tiny-loop cleanup while avoiding warmed
+managed allocations in shared contour preparation.</li>
+<li>Add the missing .NET Foundation MIT and xxHash BSD 2-Clause notices for the <code>HashCode</code> code
+that both Clipper2 DLLs include.</li>
+<li>Draw <code>[Flags]</code> enum fields as flag masks in the Gbros Inspector so combined values are preserved.</li>
+<li>Keep TypePicker provider fields aligned when the Inspector panel resizes.</li>
+<li>Rebuild the <code>PlayableDirector</code> graph after <code>SampleTimelinePlaybackComponent</code> stops playback and restores
+its presentation.</li>
+</ul>
+<h2 id="020">0.2.0</h2>
+<h3 id="breaking-changes-3">Breaking Changes</h3>
+<ul>
+<li>Move <code>CurveValueProvider</code> authoring inputs and evaluation into its generic base,
+allowing curve evaluation with different key types.</li>
+<li>Add the optional <code>retainStaticsOnly</code> parameter to <code>ScatterOutput.ReleaseUnusedMeshes</code>.
+Existing one-argument calls remain valid when rebuilt; previously compiled callers need rebuilding.</li>
+</ul>
+<h3 id="upgrade-guide-3">Upgrade Guide</h3>
+<ul>
+<li>Rebuild code that references the changed callable signatures and use the inherited curve authoring inputs.</li>
+<li>Retain a backup of authored assets before upgrading. The retained <code>0.1.0</code> candidate already contains the
+current provider schema; testing that candidate does not establish compatibility with earlier development schemas.</li>
+</ul>
+<h2 id="010">0.1.0</h2>
+<h3 id="added-5">Added</h3>
+<ul>
+<li>Add the shared execution, provider, command, diagnostics, motion, change-detection, randomness,
+point-processing and sample-presentation foundations.</li>
+<li>Bundle TypePicker and its approved Inspector bridge inside Core.</li>
+<li>Bundle one approved Clipper2 1.5.4 binary and one approved ZLinq 1.5.2 binary with notices.</li>
+<li>Declare the UniTask 2.5.11 source-package contract for asynchronous commands and Unity 6000.6 compatibility.</li>
+<li>Add an authoritative Unity Package Manager manifest for consumer installation.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

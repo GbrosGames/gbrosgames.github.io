@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros.TypePicker | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros.TypePicker | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="gbrostypepicker">Gbros.TypePicker</h1>
+
+<p><code>Gbros.TypePicker</code> provides a type picker for Unity <code>[SerializeReference]</code> fields.</p>
+<h2 id="enable-typepicker">Enable TypePicker</h2>
+<p>Add this scripting define symbol to use the Gbros drawer:</p>
+<pre><code class="lang-text">GBROS_TYPEPICKER
+</code></pre>
+<p>When enabled, TypePicker draws visible <code>[SerializeReference]</code> fields and <code>[SerializeReference]</code> lists or arrays in the Inspector.</p>
+<p>When the symbol is not defined, TypePicker does not register its editor drawers. Your project keeps using the Inspector drawer stack it already has.</p>
+<h2 id="setup">Setup</h2>
+<p>Open <strong>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Scripting Define Symbols</strong> for the active build target. Add <code>GBROS_TYPEPICKER</code> and choose one Inspector owner: add <code>GBROS_INSPECTOR</code> for the Gbros renderer, or install Odin and let it provide <code>ODIN_INSPECTOR</code>. Leave <code>GBROS_ODIN_BRIDGE</code> undefined unless you hand rendering to Odin through Core's optional Odin bridge. Let Unity recompile scripts. The <a href="manual/typepicker.html">configuration guide</a> gives the complete setup matrix.</p>
+<h2 id="field-options">Field Options</h2>
+<p><code>[TypePicker]</code> is optional. Use it only when a field needs custom picker behavior.</p>
+<pre><code class="lang-csharp">[SerializeReference]
+[TypePicker(AllowNull = false, PreferInline = true)]
+public IShape Shape;
+</code></pre>
+<p>Available options:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th style="text-align: right;">Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AllowNull</code></td>
+<td style="text-align: right;"><code>true</code></td>
+<td>Allows the field value to be cleared.</td>
+</tr>
+<tr>
+<td><code>PreferInline</code></td>
+<td style="text-align: right;"><code>true</code></td>
+<td>Draws the selected value inline when possible.</td>
+</tr>
+<tr>
+<td><code>ShowConcreteAliases</code></td>
+<td style="text-align: right;"><code>false</code></td>
+<td>Shows generated and concrete collection aliases in the picker.</td>
+</tr>
+<tr>
+<td><code>AllowEditorTypes</code></td>
+<td style="text-align: right;"><code>false</code></td>
+<td>Includes compatible managed-reference types from editor assemblies for this field only.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>AllowEditorTypes</code> only for authoring data that is excluded from player builds. The
+option applies to the annotated field and does not propagate to managed-reference fields
+nested inside the selected value.</p>
+<h2 id="editor-element-extensions">Editor Element Extensions</h2>
+<p>Editor adapters can register a custom UI Toolkit element provider without adding a
+dependency from TypePicker back to the integrating module:</p>
+<pre><code class="lang-csharp">TypePickerPropertyElementFactory.RegisterCustomElementProvider(
+    TryCreateCustomElement);
+</code></pre>
+<p>Providers run in registration order and return <code>null</code> when the standard TypePicker
+element should be used. Call <code>UnregisterCustomElementProvider</code> when an integration
+has a shorter lifetime than the current editor domain. The Gbros Inspector adapter
+uses this seam to render attributed fields inside nested <code>SerializeReference</code> values.</p>
+<h2 id="type-labels">Type Labels</h2>
+<p>Use <code>[TypePickerType]</code> on selectable classes to customize how they appear in the picker.</p>
+<pre><code class="lang-csharp">[Serializable]
+[TypePickerType(&quot;Circle&quot;, Category = &quot;Shapes&quot;)]
+public sealed class CircleShape : IShape
+{
+    public float Radius;
+}
+</code></pre>
+<h2 id="assembly-references">Assembly References</h2>
+<p>Reference <code>Gbros.TypePicker</code> only when your code uses types from this package, such as <code>[TypePicker]</code>, <code>[TypePickerType]</code>, <code>TypePickerManagedReferenceList&lt;T&gt;</code>, or <code>TypePickerManagedReferenceArray&lt;T&gt;</code>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

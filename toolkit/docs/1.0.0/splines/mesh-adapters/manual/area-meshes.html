@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Area meshes and colliders | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Area meshes and colliders | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.mesh-adapters.manual.area-meshes">
+<h1 id="area-meshes-and-colliders">Area meshes and colliders</h1>
+
+<p>Use <code>MeshComponent</code> with <code>PolygonMeshProvider</code> when a polygon source should become a generated
+surface. Use <code>SplineColliderComponent</code> when the same boundary needs physics
+representation without using the render mesh as the collider. Both components
+read spline or polygon providers and write to an owned output target.</p>
+<h2 id="generate-a-surface">Generate a surface</h2>
+<ol>
+<li>Add a <code>SplineContainer</code> with at least one closed source spline.</li>
+<li>Add a target object with <code>MeshComponent</code> with <code>PolygonMeshProvider</code> and its required
+<code>MeshFilter</code>, <code>MeshRenderer</code> and <code>MeshCollider</code> components.</li>
+<li>Set <code>Source</code> to a <code>SplinesPolygonProvider</code> configured with a
+<code>SplineContainersGeometryProvider</code> source, or compose several sources with
+<code>CompositePolygonProvider</code>.</li>
+<li>Choose <code>refineMode</code> and <code>refineSpacing</code>. Lower spacing creates more vertices
+and increases generation cost. <code>smoothIterations</code> affects height blending
+after the surface has been built.</li>
+<li>Enable <code>generateBottomCap</code> when the result needs a bottom face. Configure
+post-processors in the order in which they should modify the generated mesh.</li>
+</ol>
+<p>The component clears and rewrites its generated output on each execution. An
+unresolved shape provider, an empty source or invalid polygon input produces no
+new surface. <code>GeneratedMeshOutput</code> owns a mesh it creates: on release it detaches
+and destroys that generated mesh while leaving the target <code>MeshFilter</code>,
+<code>MeshRenderer</code> and <code>MeshCollider</code> components in place. The component does not
+destroy the source <code>SplineContainer</code> or a mesh returned by an external provider.</p>
+<h2 id="offset-and-extrusion">Offset and extrusion</h2>
+<p>Use <code>SplineWallComponent</code> for a path or boundary that needs width and height.
+<code>wallWidth</code> controls the lateral wall thickness. <code>cornerJoin</code>, <code>endType</code>,
+<code>offsetPrecision</code>, <code>cornerArcTolerance</code> and <code>miterLimit</code> control the polygon
+offset stage. <code>alwaysClosed</code> is useful for area-like input; open paths retain
+their configured end behavior.</p>
+<p>The extrusion stage can use a fixed distance, a world-level target or a physics
+layer target. <code>segments</code> define the ordered profile from the outer boundary to
+the inner boundary. Side and top UV transforms are independent. Surface-layer
+settings assign generated material and attribute data; they do not alter the
+source spline.</p>
+<h2 id="colliders">Colliders</h2>
+<p><code>SplineColliderComponent</code> supports <code>Area</code> and <code>Walls</code> modes. Area mode turns a
+closed boundary into an extruded polygon collider and can use polygon offset and
+refinement settings. Walls mode creates perimeter wall geometry from sampled
+spline segments and can connect open splines when configured. Trigger wall mode
+uses one box trigger per sampled segment under a <code>WallTriggers</code> child, while
+non-trigger output uses the owned mesh collider.</p>
+<p>Keep the collider output at the same transform as the intended physics surface.
+For a separate lower-resolution collider, assign a distinct output target rather
+than relying on a renderer mesh that has been heavily refined.</p>
+<h2 id="holes-and-compound-inputs">Holes and compound inputs</h2>
+<p>Nested closed paths are interpreted as holes by the polygon source and collider
+area pipeline. Boolean composition is determined by the configured source
+operations; it is not inferred from object names. If a hole disappears, inspect
+the source winding, closed state, operation order and the <code>Source</code> graph.</p>
+<h2 id="performance-and-failure-behavior">Performance and failure behavior</h2>
+<p>Sampling precision, refinement spacing, polygon count and post-processors each
+contribute to the total cost. Use coarse refinement while authoring and profile
+the complete execution in Executable Diagnostics. Empty or unresolved providers
+return early. Non-finite settings, invalid transforms or degenerate paths can
+produce an empty output; correct the input before increasing quality settings.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

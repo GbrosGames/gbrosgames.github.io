@@ -1,0 +1,6 @@
+/* The DocFX modern template links public/main.css from every page head, so stylesheets imported here
+   block the first paint. gbros.css holds this template's own rules; the docs build appends an
+   @import of the website brand stylesheet (release.json site.brandStylesheetUrl) after it, so the
+   brand overrides apply before the page is shown instead of after the header script runs. */
+@import url("gbros.css");
+@import url("../../brand.css");

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Example: Mesh Boolean Workshop | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Example: Mesh Boolean Workshop | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.meshes.samples.boolean-workshop">
+<h1 id="mesh-boolean-workshop">Mesh Boolean Workshop</h1>
+
+<p>The <strong>Mesh Boolean Workshop</strong> sample compares four boolean workflows in one public scene:
+<code>Subtract and Cap</code>, <code>Union Volumes</code>, <code>Intersect Volumes</code>, and <code>BSP Subtraction</code>. The first
+three use Manifold operations on solid meshes. The fourth uses Binary Space Partitioning.
+The orange <code>Cap</code> material distinguishes newly exposed surfaces, and each generated result
+keeps its rendered mesh and collider synchronized.</p>
+<p>Manifold requires closed, watertight, consistently wound solids and a supported native
+plugin. BSP supports the sample's subtraction workflow on open/non-solid procedural
+surfaces. <code>MeshBooleanComponent</code> never silently switches methods; missing or invalid
+input follows the explicit method failure policy.</p>
+<h2 id="open">Open</h2>
+<p>The Asset Store package already includes this sample. With the UPM package, first import <strong>Mesh
+Boolean Workshop</strong> from the <strong>Samples</strong> tab of Gbros Meshes in Package Manager.</p>
+<p>Open <code>Scenes/Mesh Boolean Workshop.unity</code> and enter Play
+Mode. Select a demo from the presentation panel.</p>
+<h2 id="try-it">Try It</h2>
+<ol>
+<li>Use <code>Move operands</code> to select <code>Authoring</code>, then move or rotate its <code>Cutter</code> child.</li>
+<li>Use <code>Regenerate</code> to rebuild <code>Generated/Boolean Result</code> from the current operands.</li>
+<li>Use <code>Open settings</code> to select the exact <code>MeshBooleanComponent</code> that creates the result.</li>
+<li>Change the operation or cap settings and use <code>Regenerate</code> again.</li>
+<li>Compare how Manifold and BSP behave when <code>Source</code> and <code>Cutter</code> overlap or separate.</li>
+</ol>
+<p>The presentation has no playback Timeline. Each demo responds directly to its actions.</p>
+<h2 id="expected-result">Expected Result</h2>
+<p><code>Generated/Boolean Result</code> is replaced on each regeneration rather than accumulated. Its
+<code>MeshFilter</code>, <code>MeshRenderer</code>, and <code>MeshCollider</code> represent the same output, so the collider
+continues to match the visible mesh after the operands move.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

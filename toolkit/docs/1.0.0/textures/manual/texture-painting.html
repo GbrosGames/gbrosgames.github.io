@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Texture painting and spline masks | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Texture painting and spline masks | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.textures.manual.texture-painting">
+<h1 id="texture-painting-and-spline-masks">Texture painting and spline masks</h1>
+
+<h2 id="paint-a-renderer">Paint a renderer</h2>
+<p>Add <code>TextureMaskPainterComponent</code> to the object containing the target <code>MeshFilter</code>. The
+<code>mesh</code> provider resolves the mesh and <code>originalMaterial</code> supplies the source material. The
+component executes in the <code>Decorate</code> layer. Each <code>TexturePaintZone</code> contributes a polygon
+shape, a surface selection, a hardness value, a transition override, and an optional detail mask.
+The target renderer uses a Texture Painter compatible shader, such as
+<code>Shader Graphs/TexturePainter</code>, to consume the generated layer map.</p>
+<h2 id="use-one-surface-material">Use one surface material</h2>
+<p>Create <code>Assets &gt; Create &gt; Gbros &gt; Surface Layers Set Material</code> and define the complete
+ordered layer list, Base/Top/Bottom surfaces, Rendering, and Surface Boundary in its material
+Inspector. Assign that <code>.mat</code> once to the painter's Surface Material. Select Base Layer Index
+on the painter and Layer Index on each zone or Standalone paint source. Indices refer to the
+order saved in the material. Sources in Default mode still select a painter zone.</p>
+<p>The set must use Layered Surface. Its rendering, texture-array, boundary, and quality settings
+apply to the painter. Zone and source transition overrides remain available. Local Overrides
+on the painter address material layer indices and change only enabled provider values.
+Material Variants inherit the effective set. Advanced providers remain available for the
+material source and layer selections. See the
+<a class="xref" href="../../surfacelayers/manual/surface-layers.html">Surface Layers authoring guide</a> for set editing
+and inheritance.</p>
+<p>The painter compiles the selected base, zones, Standalone sources, and their Rim dependencies
+into a compact palette. Unused layer definitions are not evaluated or uploaded. A material
+with 30 layers can therefore use three runtime layers when only three are referenced.
+An invalid selection reports the material index and clears the generated output.</p>
+<p>With Surface Material empty, inline authoring remains available: <code>baseSurface</code> is logical
+layer zero and each zone or Standalone source supplies its own <code>SurfaceLayerSlot</code>.</p>
+<h2 id="layer-transitions">Layer transitions</h2>
+<p>The painter normalizes all active contributions into layer indices, weights, and per-channel
+height strengths. It uses the same Surface Layers transition contract as mesh producers:
+width, strength, alignment, profile, power, boundary offset, outside bleed, coordinate space,
+noise, height, and rim. Zone order and composition are preserved in the compiled layer map.
+The authored zone count is not limited to four, but each shader sample uses the selected
+<code>Top2</code> or <code>All4</code> sampling budget and the platform's texture-array capacity bounds the total
+runtime slots.</p>
+<p><code>maskResolution</code> is the requested square mask size in pixels. The active
+<code>SurfaceTransitionQualitySettings</code> can clamp it; the component reports the requested and
+achieved values once per distinct clamp. <code>TexturePaintLayerArraySettings</code> controls normalized
+GPU array resolution, mip maps, filter mode, and anisotropic level. Zero array resolution
+selects the largest compatible source texture.</p>
+<h2 id="static-and-dynamic-sources">Static and dynamic sources</h2>
+<p><code>TexturePaintSourceComponent</code> runs in <code>AfterDecorate</code> and registers its shape with a painter.
+In <code>Default</code> mode it paints into an existing painter zone selected by <code>targetZoneIndex</code>; in
+<code>Standalone</code> mode it supplies an inline slot or selects a layer from the painter's material. Its
+shape is evaluated against the target painter's resolution and can include a detail mask.
+Sources are batched by the painter and must reference a live target painter through the
+provider.</p>
+<p>When the compute backend is unavailable or fails capability validation, <code>Auto</code> and <code>Compute</code>
+fall back to Burst and log the reason. <code>Burst</code> is the deterministic CPU scheduling path for
+mask rasterization and metadata preparation; neither path uses source texture CPU readback for
+Surface Layers normalization. A missing mesh, source material, invalid surface-layer handle,
+empty zone set, capacity overflow, or invalid shape produces an empty or unpainted result and
+clears the runtime resources rather than leaving stale output.</p>
+<h2 id="standalone-geometry-masks">Standalone geometry masks</h2>
+<p><code>MaskTextureComponent</code> reads an <code>IMaskProvider</code> through <code>Source</code>, owns its published
+native result and uploads that result to <code>Texture</code>. Its <code>Mapping</code> describes the
+world footprint. <code>TransitionPolygonMaskProvider</code> is the default source and accepts
+an <code>IPolygonProvider</code>; <code>PolygonMaskProvider</code> supplies direct rasterization without
+the transition workflow. An explicit mask request supports independent width and
+height. Transition quality limits apply to automatic sizing, not an explicit size.</p>
+<p><code>ComponentMaskProvider</code> reads an already published result without generating it
+again. <code>MaskPreviewComponent</code> consumes the same mask contract, uses its mapping
+and preserves unrelated renderer property overrides. A shader with world mapping
+supports arbitrary orientation; other shaders need a mapping representable by UV
+scale and offset. Unsupported projections produce a diagnostic instead of a
+misaligned preview.</p>
+<p>The owning component releases its result and generated texture on disable or
+destroy. Independent retained native results follow the shared
+<a class="xref" href="../../core/manual/geometry-providers.html">geometry ownership contract</a>.</p>
+<h2 id="sample-painted-coverage">Sample painted coverage</h2>
+<p><code>TextureMaskPointsProvider</code> reads an <code>IMaskProvider</code> and samples its completed
+layer map. Its default <code>PainterLayerMaskProvider</code> adapts a <code>TextureMaskPainterComponent</code>. <code>FilterPoints</code> evaluates an existing <code>IPointsProvider</code>; <code>GenerateGrid</code> creates a
+regular world-XZ grid inside the mask bounds. <code>SurfaceLayerIndices</code> selects logical layers,
+<code>MinWeight</code> is the minimum normalized contribution, <code>Invert</code> reverses selection, <code>Spacing</code> is
+the grid distance in world units, and <code>JitterStrength</code> is a 0–1 fraction of grid spacing.
+<code>MaxGeneratedCandidates</code> caps grid candidates before scheduling. <code>-1</code> in the point request
+still means all output, as defined by Core point providers.</p>
+<p>Generated grid points use the input transform's world Y and rotation. The provider schedules
+Burst jobs with native lists/arrays, disposes temporary buffers through the returned job handle,
+and returns an owned <code>GeometryResult&lt;PointGeometryData&gt;</code> to the caller. It returns false when the painter or
+sampling data cannot be resolved; an unavailable source point provider yields an empty result.</p>
+<p><code>PainterLayerMaskProvider</code> exposes an existing painter result through <code>IMaskProvider</code>.
+Its <code>Source</code> and <code>LayerIndex</code> are value providers. The selected layer's weight becomes
+the RGB mask intensity, while the native result also retains all four layer IDs and
+weights, the base-layer ID and world mapping. The snapshot owns its buffers and remains
+valid if the painter regenerates or releases its own buffers. Request the existing
+resolution with <code>MaskProviderRequest.All</code>; a conflicting explicit size returns false.
+Creating a CPU snapshot may require the painter's CPU mirror of a compute result.
+When a material set is active, mask and point selections use the authored material indices,
+including the selected base layer; compact runtime indices remain internal to the painter.
+Inline point selections retain their existing zone numbering.</p>
+<h2 id="performance-and-memory">Performance and memory</h2>
+<p>Rasterization and detail masks are scheduled work; shader resources and texture arrays are
+owned by the painter and released on disable/destroy. Dynamic slots are capacity-limited by
+the platform's maximum texture-array slices and the effective layer-array settings. Increasing
+resolution increases mask pixels, metadata uploads, and GPU memory quadratically. Reuse a
+painter and its generated buffers for repeated updates instead of creating a new component
+for each paint source.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

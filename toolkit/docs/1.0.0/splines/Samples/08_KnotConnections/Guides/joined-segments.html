@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Joined Segments | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Joined Segments | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines.samples.joined-segments">
+<h1 id="joined-segments">Joined Segments</h1>
+
+<h2 id="summary">Summary</h2>
+<p>Connect endpoints from two separate spline containers. The orange path drives the teal follower through a knot constraint; a change detection listener keeps the connection updated.</p>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>Pause the driver animation.</li>
+<li>Use Edit Spline and move the last orange knot.</li>
+<li>Open Settings and adjust Position Offset.</li>
+</ol>
+<h2 id="expected-result">Expected result</h2>
+<p>The teal endpoint follows the orange endpoint. Rotation alignment keeps the target tangent lengths; it does not merge the containers or generate a junction mesh.</p>
+<h2 id="open-the-sample">Open the sample</h2>
+<p>The Asset Store package already includes this sample. With the UPM package, first import <strong>Spline
+Knot Connections</strong> from the <strong>Samples</strong> tab of Gbros Splines in Package Manager.</p>
+<p>Open <code>Spline Knot Connections.unity</code> and select <strong>Joined Segments</strong>. Use <strong>Edit Spline</strong> and <strong>Open Settings</strong> in the scene controls. In Play Mode, use <strong>Animate driver</strong> to pause or resume motion.</p>
+<h2 id="understand-the-setup">Understand the setup</h2>
+<p>The workflow root executes its children in layer order. Its listener observes <code>Authoring/Driver</code>; the follower is output and must not be added to the listener's source set. The source selector follows the last driver knot and the target selector identifies the follower endpoint.</p>
+<p>Read <a class="xref" href="../../../manual/knot-constraints.html">Connecting spline knots</a> in the documentation site for coordinate spaces, selection, tangent requirements, ownership and limitations. See the <a class="xref" href="../../../../api/Gbros.Splines.SplineKnotConstraintComponent.html">API reference</a> for the current public fields and signatures.</p>
+<p>Use <strong>Open Documentation</strong> in the scene's guide controls to open this guide. It is
+also available from the Splines documentation site.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

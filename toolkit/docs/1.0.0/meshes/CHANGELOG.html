@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Changelog | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Changelog | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="changelog">Changelog</h1>
+
+<h2 id="020">0.2.0</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Ship the Procedural Mesh Providers, Metaball Mesh, Scatter Workflow and Mesh Boolean Workshop samples as importable package samples.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Require Unity <code>6000.7</code> with <code>com.unity.render-pipelines.core</code> <code>17.7.0</code>, <code>com.unity.render-pipelines.universal</code> <code>17.7.0</code> and <code>com.unity.collections</code> <code>6.7.0</code>.</li>
+<li>Move every type into the <code>Gbros.Meshes</code>, <code>Gbros.Meshes.Editor</code> and <code>Gbros.Meshes.ChangeDetectionAdapters</code> namespaces that match their assemblies. Code that referenced Meshes types from the global namespace needs the matching <code>using</code> directive.</li>
+<li>Rewrite cross-package shader includes to package paths when the package is built.</li>
+<li>Require <code>com.gbros.core</code> <code>0.5.0</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Follow URP 17.7 pre-exposure in the Procedural Crystal and Gradient Sky sample shaders, and reflection probe rotation in the stylized water shader.</li>
+</ul>
+<h2 id="012">0.1.2</h2>
+<h3 id="added-1">Added</h3>
+<ul>
+<li>Sample the dominant source albedo at a Metaball collider contact. Combine the published layer weights with the compiled directional top and bottom materials, and retain the existing logical layer identity for gameplay queries.</li>
+</ul>
+<h2 id="011">0.1.1</h2>
+<h3 id="added-2">Added</h3>
+<ul>
+<li>Publish optional Surface Layer contacts for non-convex Metaball colliders. Read a hit's dominant layer by name identity and check its collision revision before using a retained contact.</li>
+<li>Generate the contact data on the collision topology for SeparateMesh, including coarse chunk colliders and sculpted surfaces.</li>
+</ul>
+<h2 id="010">0.1.0</h2>
+<h3 id="added-3">Added</h3>
+<ul>
+<li>Add procedural mesh providers, mesh components and Burst jobs for generation, editing, subdivision
+and deformation.</li>
+<li>Add metaball meshes with scene sources, provider-driven configuration, runtime sculpting,
+chunked rebuilds and independent colliders.</li>
+<li>Add provider-driven scattering across grids, splines, surface layers, exclusion zones and GPU fields.</li>
+<li>Add Surface Layers output for metaball and extrude producers, with faceted, smooth and
+bevel-weighted normal modes.</li>
+<li>Added Manifold-backed boolean execution for solid mesh operations.</li>
+<li>Added explicit <code>Binary Space Partition</code> and <code>Manifold</code> method selection.</li>
+<li>Added native Manifold plugin build pipeline for Windows x64, macOS universal, Linux x64, and Android ARM64.</li>
+<li>Added native Manifold plugin binaries for Windows x64, macOS universal, Linux x64, and Android ARM64.</li>
+<li>Added Unity plugin import validation for Manifold native libraries.</li>
+<li>Added explicit unsupported-platform behavior for iOS and WebGL Manifold runtime.</li>
+<li>Added inspector warning when <code>Manifold</code> is selected for an unsupported build target or a missing native plugin.</li>
+<li>Added user documentation for choosing between Manifold and Binary Space Partition.</li>
+<li>Added local third-party license files for Manifold and oneTBB.</li>
+</ul>
+<h3 id="changed-1">Changed</h3>
+<ul>
+<li>Package the editor and runtime assemblies for Unity 6000.6, with a package-qualified Surface Layers include in the exported volume compute shader. The development sample scenes stay in Generators.</li>
+<li>Manifold boolean execution fails explicitly when the native plugin is missing, the platform is unsupported, or an input mesh is not a valid solid.</li>
+</ul>
+<h3 id="known-limitations">Known Limitations</h3>
+<ul>
+<li>iOS and WebGL are editor-bake only for Manifold in v1.</li>
+<li>Manifold requires closed, watertight, manifold input meshes.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

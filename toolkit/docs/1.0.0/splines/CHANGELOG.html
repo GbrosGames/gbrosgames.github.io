@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Changelog | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Changelog | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="changelog">Changelog</h1>
+
+<h2 id="050">0.5.0</h2>
+<h3 id="breaking-changes">Breaking Changes</h3>
+<ul>
+<li>Replace <code>InstantiateSplineContainerProvider</code> with <code>InstantiateSplineContainerCommand&lt;TContext&gt;</code>.</li>
+<li>Require Core <code>0.5.0</code>.</li>
+</ul>
+<h3 id="upgrade-guide">Upgrade Guide</h3>
+<ul>
+<li>Create spline-container instances through an explicit command invocation, then select existing
+containers through providers. The instantiation command preserves existing children and creates
+an independent instance on each invocation.</li>
+<li>Follow the Core <code>0.4.0</code> upgrade guide for the Core inputs used by Splines components.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>Add a <code>MaximumSampleCount</code> input to <code>AlongSplinePointsProvider</code>, which caps the candidate points one evaluation
+generates, and the <code>SplineSamplingExtensions.MaximumSamplePointCount</code> limit.</li>
+<li>Add <code>SplineSamplingUtility.Sample</code> and <code>SplineSamplingExtensions.SampleTransformedPoints</code>, which sample a spline in
+a target space into native arrays, and <code>SplineGeometryNativeUtility.TrySamplePoints</code>.</li>
+<li>Add <code>SplineChain</code>, <code>SplineGeometryContainerUtility.AppendChains</code> and <code>CreateSpline</code> overloads for native points and
+knot arrays, which write sampled chains back into spline containers.</li>
+<li>Add <code>SplineGeometryCurveUtility.EvaluateDirection</code> and <code>IsFinite</code>, and <code>StraightSkeletonNativeResult.Allocator</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Require Unity <code>6000.7</code> with <code>com.unity.collections</code> <code>6.7.0</code> and <code>com.unity.splines</code> <code>2.9.2</code>.</li>
+<li>Plan and sample curves through shared Burst jobs, distributing work in bounded sample batches
+across workers even when a single curve dominates the source.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Bound along-spline candidate generation before allocation and preserve source frames under
+nonuniform or reflected transforms and cleaned lateral outlines.</li>
+<li>Preserve generated knot tangent modes and auto-smooth tension through the shared spline writer.</li>
+<li>Preserve empty padded regions and reject impossible anchored rectangular-grid cell limits.</li>
+<li>Apply radial source rotation exactly once.</li>
+</ul>
+<h2 id="040">0.4.0</h2>
+<h3 id="breaking-changes-1">Breaking Changes</h3>
+<ul>
+<li>Rename <code>RandomProvider</code> to <code>Random</code> on <code>AlongSplinePointsProvider</code>, <code>InsideSplineJitteredGridPointsProvider</code>,
+<code>RandomizeSplineShapeComponent</code>, <code>SimplePolygonNativeArrayProvider</code>, <code>SplineBridgeComponent</code>,
+<code>SplineRandomizeKnotsComponent</code> and <code>UniformPoissonDiskSamplerSampleCircleNativeArrayProvider</code>, and
+<code>randomProvider</code> to <code>random</code> on <code>SplineDistributionComponent</code>.</li>
+<li>Rename <code>SplineSpatialInfluenceProvider.SampleSpacing</code> to <code>Precision</code>.</li>
+<li>Move <code>SplineInfluenceSettings</code> to Core as <code>PolygonInfluenceSettings</code>, which
+<code>InsideSplineJitteredGridPointsProvider.Influence</code> now uses with the same field and setting names.</li>
+<li>Remove <code>SplineInfluenceMask</code>. Its spline preparation members move to <code>SplineInfluencePreparationUtility</code>
+and its polygon helpers to Core's <code>PolygonInfluenceMask</code>, whose falloff curves are <code>NativeArray&lt;float&gt;</code> samples.
+<code>GetInfoCapacity</code> is removed.</li>
+<li>Require Core <code>0.3.0</code>.</li>
+</ul>
+<h3 id="upgrade-guide-1">Upgrade Guide</h3>
+<ul>
+<li>Retain a backup of authored assets before upgrading. Values saved under a previous field name are not
+loaded: the renamed field starts from its default, so assign it again in scenes, prefabs and assets.</li>
+<li>Replace <code>SplineInfluenceSettings</code> with <code>Gbros.Core.PolygonInfluenceSettings</code>. Call
+<code>SplineInfluencePreparationUtility</code> for <code>DefaultSamplePrecision</code>, <code>NormalizeSamplePrecision</code>, <code>CreateData</code> and
+<code>TryCreateData</code>, <code>Gbros.Core.PolygonInfluenceMask</code> for the bounds, curve and job data helpers, and use
+<code>Gbros.Core.PolylineInfluenceUtility.Epsilon</code> in place of <code>SplineInfluenceMask.Epsilon</code>.</li>
+<li>Follow the Core <code>0.3.0</code> upgrade guide for the Core inputs used by Splines components.</li>
+</ul>
+<h3 id="added-1">Added</h3>
+<ul>
+<li>Add the <code>MinInfluence</code> and <code>MaxInfluence</code> range to <code>SplineSpatialInfluenceProvider</code>. Weights outside the
+range become zero; the defaults keep every weight.</li>
+</ul>
+<h3 id="changed-1">Changed</h3>
+<ul>
+<li>Collect spline containers through pooled buffers to avoid iterator allocations during repeated
+geometry compilation.</li>
+</ul>
+<h3 id="fixed-1">Fixed</h3>
+<ul>
+<li>Mark <code>EndKnotPredicate</code> as <code>[Serializable]</code> so Unity no longer warns when a <code>[SerializeReference]</code> predicate
+field holds it.</li>
+</ul>
+<h2 id="030">0.3.0</h2>
+<h3 id="breaking-changes-2">Breaking Changes</h3>
+<ul>
+<li>Replace <code>SplineInfluenceFalloffMode</code>, <code>SplineInfluenceRadiusMode</code> and
+<code>SplineRandomizeKnotsComponent.RotationAxis</code> with Core's <code>PolylineInfluenceFalloffMode</code>,
+<code>PolylineInfluenceRadiusMode</code> and <code>Axis</code>. <code>SplineInfluenceSettings</code>, <code>SplineSpatialInfluenceProvider</code>,
+<code>SplineInfluenceMask.CreateFalloffCurve</code> and <code>SplineRandomizeKnotsComponent.rotationAxis</code> now use the
+Core types.</li>
+</ul>
+<h3 id="upgrade-guide-2">Upgrade Guide</h3>
+<ul>
+<li>Replace references to the removed enums with <code>Gbros.Core.PolylineInfluenceFalloffMode</code>,
+<code>Gbros.Core.PolylineInfluenceRadiusMode</code> and <code>Gbros.Core.Axis</code>. Member names and numeric values are
+unchanged.</li>
+<li>Saved assets keep the same field names and enum values. Upgrading assets saved by <code>0.2.0</code> has not been
+qualified; retain a backup of existing authored assets before upgrading.</li>
+</ul>
+<h3 id="added-2">Added</h3>
+<ul>
+<li>Add <code>SplineExtensions.TryGetRandomPointInBoundary</code>, which samples a random point inside a closed
+spline boundary and falls back to the boundary's triangulation when bounding-box sampling finds none.</li>
+</ul>
+<h3 id="changed-2">Changed</h3>
+<ul>
+<li>Filter overlapping lane points in <code>AlongSplinePointsProvider</code> with Burst jobs instead of managed
+polygon masks.</li>
+</ul>
+<h3 id="fixed-2">Fixed</h3>
+<ul>
+<li>Return every component inside the spline from <code>GetComponentsInsideSpline</code> when the overlap query fills
+its initial buffer.</li>
+<li>Sample from the boundary's triangulation in <code>GetRandomPointInBoundary</code> when bounding-box sampling misses,
+instead of returning the bounds center, which can lie outside a concave boundary.</li>
+<li>Offset compound closed shapes as polygons regardless of the configured end type.</li>
+<li>Release pooled and native buffers on every exit path of boundary queries and path-to-spline conversion.</li>
+<li>Recapture the initial knot state in <code>SplineRandomizeKnotsComponent</code> when its spline source changes,
+instead of restoring positions captured from another spline.</li>
+</ul>
+<h2 id="020">0.2.0</h2>
+<h3 id="breaking-changes-3">Breaking Changes</h3>
+<ul>
+<li>Convert spline sampling, boolean, bridge, offset, obstacle-avoidance and randomization
+authoring inputs from direct values, settings and lists to value or collection providers.</li>
+<li>Require Core <code>0.2.0</code>.</li>
+</ul>
+<h3 id="upgrade-guide-3">Upgrade Guide</h3>
+<ul>
+<li>Update scripts assigning converted fields to supply providers instead of direct values or lists.</li>
+<li>Compatibility with assets saved before these conversions has not been qualified.
+Retain a backup of existing authored assets before upgrading.</li>
+</ul>
+<h2 id="010">0.1.0</h2>
+<h3 id="added-3">Added</h3>
+<ul>
+<li>Add spline components for creating, offsetting, combining, distributing,
+selecting, splitting and resizing authored paths and boundaries.</li>
+<li>Add provider-driven spline inputs, knot predicates, deterministic path
+modifiers and reactive change-detection workflows.</li>
+<li>Add Burst and native geometry processing for sampling, polygon operations,
+distribution and knot updates.</li>
+<li>Add authored manual pages and sample guides for the base Splines package.</li>
+<li>Add eight curated importable workflow samples, with SampleLab retained as their active authoring
+source.</li>
+<li>Include <code>Gbros.Splines.MotionAdapters</code> knot motion bindings used by sample timelines.</li>
+</ul>
+<h3 id="changed-3">Changed</h3>
+<ul>
+<li>Keep Grid and Mesh integrations in their optional adapter package boundaries so
+the base Splines package remains independent of those domains.</li>
+<li>Keep package samples as qualified copies of the authoring source so later versions can add or
+replace workflow packs.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

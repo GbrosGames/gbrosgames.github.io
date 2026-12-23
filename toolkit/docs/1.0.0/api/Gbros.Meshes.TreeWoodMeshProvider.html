@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class TreeWoodMeshProvider | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class TreeWoodMeshProvider | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.TreeWoodMeshProvider">
+
+
+
+  <h1 id="Gbros_Meshes_TreeWoodMeshProvider" data-uid="Gbros.Meshes.TreeWoodMeshProvider" class="text-break">
+Class TreeWoodMeshProvider  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class TreeWoodMeshProvider : IMeshProvider, IGeometryProvider&lt;MeshProviderRequest, GeometryResult&lt;MeshGeometryData&gt;&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">TreeWoodMeshProvider</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Gbros.Meshes.IMeshProvider.html">IMeshProvider</a></div>
+      <div><a class="xref" href="Gbros.Core.IGeometryProvider-2.html">IGeometryProvider</a>&lt;<a class="xref" href="Gbros.Meshes.MeshProviderRequest.html">MeshProviderRequest</a>, <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a>&gt;&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Meshes_TreeWoodMeshProvider__ctor_" data-uid="Gbros.Meshes.TreeWoodMeshProvider.#ctor*"></a>
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider__ctor" data-uid="Gbros.Meshes.TreeWoodMeshProvider.#ctor">
+  TreeWoodMeshProvider()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TreeWoodMeshProvider()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BarkUvTiling" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BarkUvTiling">
+  BarkUvTiling
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; BarkUvTiling</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BaseRadius" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BaseRadius">
+  BaseRadius
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; BaseRadius</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BottomTint" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BottomTint">
+  BottomTint
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Color&gt; BottomTint</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Color</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchBaseRadiusRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchBaseRadiusRange">
+  BranchBaseRadiusRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; BranchBaseRadiusRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchCount" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchCount">
+  BranchCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; BranchCount</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchHeightRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchHeightRange">
+  BranchHeightRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; BranchHeightRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchLengthRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchLengthRange">
+  BranchLengthRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; BranchLengthRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchRings" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchRings">
+  BranchRings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; BranchRings</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchSpread" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchSpread">
+  BranchSpread
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; BranchSpread</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchTipRadiusMultiplier" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchTipRadiusMultiplier">
+  BranchTipRadiusMultiplier
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; BranchTipRadiusMultiplier</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchTipWind" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchTipWind">
+  BranchTipWind
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; BranchTipWind</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchUpAngleRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchUpAngleRange">
+  BranchUpAngleRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; BranchUpAngleRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_BranchWaviness" data-uid="Gbros.Meshes.TreeWoodMeshProvider.BranchWaviness">
+  BranchWaviness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; BranchWaviness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_Height" data-uid="Gbros.Meshes.TreeWoodMeshProvider.Height">
+  Height
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; Height</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_Random" data-uid="Gbros.Meshes.TreeWoodMeshProvider.Random">
+  Random
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IRandom Random</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Rng.IRandom.html">IRandom</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootBaseRadiusRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootBaseRadiusRange">
+  RootBaseRadiusRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; RootBaseRadiusRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootCount" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootCount">
+  RootCount
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; RootCount</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootDownSlope" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootDownSlope">
+  RootDownSlope
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; RootDownSlope</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootLengthRange" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootLengthRange">
+  RootLengthRange
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; RootLengthRange</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootRings" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootRings">
+  RootRings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; RootRings</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootSpread" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootSpread">
+  RootSpread
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; RootSpread</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootTipRadiusMultiplier" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootTipRadiusMultiplier">
+  RootTipRadiusMultiplier
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; RootTipRadiusMultiplier</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootTipWind" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootTipWind">
+  RootTipWind
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; RootTipWind</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_RootWaviness" data-uid="Gbros.Meshes.TreeWoodMeshProvider.RootWaviness">
+  RootWaviness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; RootWaviness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_SeedOffset" data-uid="Gbros.Meshes.TreeWoodMeshProvider.SeedOffset">
+  SeedOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; SeedOffset</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TopRadius" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TopRadius">
+  TopRadius
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; TopRadius</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TopTint" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TopTint">
+  TopTint
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Color&gt; TopTint</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Color</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkLean" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkLean">
+  TrunkLean
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, Vector2&gt; TrunkLean</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkRadiusByHeight" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkRadiusByHeight">
+  TrunkRadiusByHeight
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, AnimationCurve&gt; TrunkRadiusByHeight</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">AnimationCurve</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkRings" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkRings">
+  TrunkRings
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; TrunkRings</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkSegments" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkSegments">
+  TrunkSegments
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, int&gt; TrunkSegments</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkTwist" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkTwist">
+  TrunkTwist
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; TrunkTwist</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrunkWaviness" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrunkWaviness">
+  TrunkWaviness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; TrunkWaviness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_WindMaskByHeight" data-uid="Gbros.Meshes.TreeWoodMeshProvider.WindMaskByHeight">
+  WindMaskByHeight
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, AnimationCurve&gt; WindMaskByHeight</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">AnimationCurve</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Meshes_TreeWoodMeshProvider_LastError_" data-uid="Gbros.Meshes.TreeWoodMeshProvider.LastError*"></a>
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_LastError" data-uid="Gbros.Meshes.TreeWoodMeshProvider.LastError">
+  LastError
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LastError { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_TreeWoodMeshProvider_TrySchedule_" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrySchedule*"></a>
+
+  <h3 id="Gbros_Meshes_TreeWoodMeshProvider_TrySchedule_Gbros_Core_GeometryContext__Gbros_Meshes_MeshProviderRequest__Unity_Collections_Allocator_Unity_Jobs_JobHandle_Gbros_Core_GeometryResult_Gbros_Meshes_MeshGeometryData___" data-uid="Gbros.Meshes.TreeWoodMeshProvider.TrySchedule(Gbros.Core.GeometryContext@,Gbros.Meshes.MeshProviderRequest@,Unity.Collections.Allocator,Unity.Jobs.JobHandle,Gbros.Core.GeometryResult{Gbros.Meshes.MeshGeometryData}@)">
+  TrySchedule(in GeometryContext, in MeshProviderRequest, Allocator, JobHandle, out GeometryResult&lt;MeshGeometryData&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TrySchedule(in GeometryContext context, in MeshProviderRequest request, Allocator allocator, JobHandle dependency, out GeometryResult&lt;MeshGeometryData&gt; result)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="Gbros.Core.GeometryContext.html">GeometryContext</a></dt>
+    <dd></dd>
+    <dt><code>request</code> <a class="xref" href="Gbros.Meshes.MeshProviderRequest.html">MeshProviderRequest</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+    <dt><code>dependency</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+    <dt><code>result</code> <a class="xref" href="Gbros.Core.GeometryResult-1.html">GeometryResult</a>&lt;<a class="xref" href="Gbros.Meshes.MeshGeometryData.html">MeshGeometryData</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct AttributeDomain&lt;TKey&gt; | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct AttributeDomain&lt;TKey&gt; | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Core.Attributes.AttributeDomain`1">
+
+
+
+  <h1 id="Gbros_Core_Attributes_AttributeDomain_1" data-uid="Gbros.Core.Attributes.AttributeDomain`1" class="text-break">
+Struct AttributeDomain&lt;TKey&gt;  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Core.html">Core</a>.<a class="xref" href="Gbros.Core.Attributes.html">Attributes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Core.Attributes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public struct AttributeDomain&lt;TKey&gt; : IDisposable where TKey : unmanaged, IEquatable&lt;TKey&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TKey</code></dt>
+    <dd></dd>
+  </dl>
+
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Byte__System_Byte_">AttributeDomainExtensions.CountEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;byte&gt;, byte)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Int32__System_Int32_">AttributeDomainExtensions.CountEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;int&gt;, int)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Single__System_Single_">AttributeDomainExtensions.CountEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float&gt;, float)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float3__Unity_Mathematics_float3_">AttributeDomainExtensions.CountEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float3&gt;, float3)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float4__Unity_Mathematics_float4_">AttributeDomainExtensions.CountEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float4&gt;, float4)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_CountEquals__2_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId___1____1_">AttributeDomainExtensions.CountEquals&lt;TKey, TValue&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;TValue&gt;, TValue)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateByComparison__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Int32__Gbros_Core_ComparisonOperator_System_Int32_">AttributeDomainExtensions.EnumerateByComparison&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;int&gt;, ComparisonOperator, int)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateByComparison__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Single__Gbros_Core_ComparisonOperator_System_Single_">AttributeDomainExtensions.EnumerateByComparison&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float&gt;, ComparisonOperator, float)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Byte__System_Byte_">AttributeDomainExtensions.EnumerateEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;byte&gt;, byte)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Int32__System_Int32_">AttributeDomainExtensions.EnumerateEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;int&gt;, int)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Single__System_Single_">AttributeDomainExtensions.EnumerateEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float&gt;, float)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float3__Unity_Mathematics_float3_">AttributeDomainExtensions.EnumerateEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float3&gt;, float3)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float4__Unity_Mathematics_float4_">AttributeDomainExtensions.EnumerateEquals&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;float4&gt;, float4)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateEquals__2_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId___1____1_">AttributeDomainExtensions.EnumerateEquals&lt;TKey, TValue&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;TValue&gt;, TValue)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateHasFlag__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Byte__System_Byte_">AttributeDomainExtensions.EnumerateHasFlag&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;byte&gt;, byte)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateHasFlag__1_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId_System_Int32__System_Int32_">AttributeDomainExtensions.EnumerateHasFlag&lt;TKey&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;int&gt;, int)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_EnumerateHasFlag__2_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId___1____1_">AttributeDomainExtensions.EnumerateHasFlag&lt;TKey, TValue&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;TValue&gt;, TValue)</a>
+  </div>
+  <div>
+      <a class="xref" href="Gbros.Core.Attributes.AttributeDomainExtensions.html#Gbros_Core_Attributes_AttributeDomainExtensions_TryGetValue__2_Gbros_Core_Attributes_AttributeDomain___0__Gbros_Core_Attributes_AttributeId___1____0___1__">AttributeDomainExtensions.TryGetValue&lt;TKey, TValue&gt;(AttributeDomain&lt;TKey&gt;, AttributeId&lt;TValue&gt;, TKey, out TValue)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_attributes" data-uid="Gbros.Core.Attributes.AttributeDomain`1.attributes">
+  attributes
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Attributes attributes</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Attributes.Attributes.html">Attributes</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_indexer" data-uid="Gbros.Core.Attributes.AttributeDomain`1.indexer">
+  indexer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HashIndexer&lt;TKey&gt; indexer</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Attributes.HashIndexer-1.html">HashIndexer</a>&lt;TKey&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Count_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Count*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Count" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Count">
+  Count
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_IsCreated_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.IsCreated*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_IsCreated" data-uid="Gbros.Core.Attributes.AttributeDomain`1.IsCreated">
+  IsCreated
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsCreated { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Item_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Item*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Item_System_Int32_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Item(System.Int32)">
+  this[int]
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TKey this[int index] { get; }</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TKey</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Dispose_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Dispose*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Dispose" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Dispose">
+  Dispose()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Enumerate_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Enumerate*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Enumerate" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Enumerate">
+  Enumerate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;TKey&gt; Enumerate()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TKey&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_GetKey_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetKey*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_GetKey_System_Int32_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetKey(System.Int32)">
+  GetKey(int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TKey GetKey(int index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TKey</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_GetLiveAttributeNames_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetLiveAttributeNames*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_GetLiveAttributeNames" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetLiveAttributeNames">
+  GetLiveAttributeNames()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; GetLiveAttributeNames()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_GetOrCreate_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetOrCreate*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_GetOrCreate__1_Gbros_Core_Attributes_AttributeId___0__" data-uid="Gbros.Core.Attributes.AttributeDomain`1.GetOrCreate``1(Gbros.Core.Attributes.AttributeId{``0})">
+  GetOrCreate&lt;T&gt;(AttributeId&lt;T&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NativeArray&lt;T&gt; GetOrCreate&lt;T&gt;(AttributeId&lt;T&gt; id) where T : unmanaged</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NativeArray</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Has_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Has*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Has__1_Gbros_Core_Attributes_AttributeId___0__" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Has``1(Gbros.Core.Attributes.AttributeId{``0})">
+  Has&lt;T&gt;(AttributeId&lt;T&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Has&lt;T&gt;(AttributeId&lt;T&gt; id) where T : unmanaged</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Initialize_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Initialize*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Initialize_Unity_Collections_NativeArray__0__System_Int32_Unity_Collections_Allocator_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Initialize(Unity.Collections.NativeArray{`0},System.Int32,Unity.Collections.Allocator)">
+  Initialize(NativeArray&lt;TKey&gt;, int, Allocator)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Initialize(NativeArray&lt;TKey&gt; keys, int attributeCapacity, Allocator allocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>keys</code> <span class="xref">NativeArray</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>attributeCapacity</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>allocator</code> <span class="xref">Allocator</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryCompareInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryCompareInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryCompareInto_Gbros_Core_Attributes_AttributeId_System_Int32__Gbros_Core_ComparisonOperator_System_Int32_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryCompareInto(Gbros.Core.Attributes.AttributeId{System.Int32},Gbros.Core.ComparisonOperator,System.Int32,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryCompareInto(AttributeId&lt;int&gt;, ComparisonOperator, int, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryCompareInto(AttributeId&lt;int&gt; id, ComparisonOperator op, int compareValue, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>op</code> <a class="xref" href="Gbros.Core.ComparisonOperator.html">ComparisonOperator</a></dt>
+    <dd></dd>
+    <dt><code>compareValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryCompareInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryCompareInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryCompareInto_Gbros_Core_Attributes_AttributeId_System_Single__Gbros_Core_ComparisonOperator_System_Single_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryCompareInto(Gbros.Core.Attributes.AttributeId{System.Single},Gbros.Core.ComparisonOperator,System.Single,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryCompareInto(AttributeId&lt;float&gt;, ComparisonOperator, float, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryCompareInto(AttributeId&lt;float&gt; id, ComparisonOperator op, float compareValue, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>op</code> <a class="xref" href="Gbros.Core.ComparisonOperator.html">ComparisonOperator</a></dt>
+    <dd></dd>
+    <dt><code>compareValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_Gbros_Core_Attributes_AttributeId_System_Byte__System_Byte_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto(Gbros.Core.Attributes.AttributeId{System.Byte},System.Byte,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryEqualsInto(AttributeId&lt;byte&gt;, byte, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryEqualsInto(AttributeId&lt;byte&gt; id, byte value, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_Gbros_Core_Attributes_AttributeId_System_Int32__System_Int32_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto(Gbros.Core.Attributes.AttributeId{System.Int32},System.Int32,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryEqualsInto(AttributeId&lt;int&gt;, int, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryEqualsInto(AttributeId&lt;int&gt; id, int value, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_Gbros_Core_Attributes_AttributeId_System_Single__System_Single_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto(Gbros.Core.Attributes.AttributeId{System.Single},System.Single,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryEqualsInto(AttributeId&lt;float&gt;, float, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryEqualsInto(AttributeId&lt;float&gt; id, float value, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float3__Unity_Mathematics_float3_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto(Gbros.Core.Attributes.AttributeId{Unity.Mathematics.float3},Unity.Mathematics.float3,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryEqualsInto(AttributeId&lt;float3&gt;, float3, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryEqualsInto(AttributeId&lt;float3&gt; id, float3 value, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryEqualsInto_Gbros_Core_Attributes_AttributeId_Unity_Mathematics_float4__Unity_Mathematics_float4_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryEqualsInto(Gbros.Core.Attributes.AttributeId{Unity.Mathematics.float4},Unity.Mathematics.float4,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryEqualsInto(AttributeId&lt;float4&gt;, float4, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryEqualsInto(AttributeId&lt;float4&gt; id, float4 value, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<span class="xref">float4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>value</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryFloatRangeInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryFloatRangeInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryFloatRangeInto_Gbros_Core_Attributes_AttributeId_System_Single__System_Single_System_Single_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryFloatRangeInto(Gbros.Core.Attributes.AttributeId{System.Single},System.Single,System.Single,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryFloatRangeInto(AttributeId&lt;float&gt;, float, float, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryFloatRangeInto(AttributeId&lt;float&gt; id, float minValue, float maxValue, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>minValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>maxValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryHasFlagInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryHasFlagInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryHasFlagInto_Gbros_Core_Attributes_AttributeId_System_Byte__System_Byte_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryHasFlagInto(Gbros.Core.Attributes.AttributeId{System.Byte},System.Byte,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryHasFlagInto(AttributeId&lt;byte&gt;, byte, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryHasFlagInto(AttributeId&lt;byte&gt; id, byte mask, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>mask</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_QueryHasFlagInto_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryHasFlagInto*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_QueryHasFlagInto_Gbros_Core_Attributes_AttributeId_System_Int32__System_Int32_Unity_Collections_NativeList__0___Unity_Jobs_JobHandle_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.QueryHasFlagInto(Gbros.Core.Attributes.AttributeId{System.Int32},System.Int32,Unity.Collections.NativeList{`0}@,Unity.Jobs.JobHandle)">
+  QueryHasFlagInto(AttributeId&lt;int&gt;, int, ref NativeList&lt;TKey&gt;, JobHandle)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void QueryHasFlagInto(AttributeId&lt;int&gt; id, int mask, ref NativeList&lt;TKey&gt; results, JobHandle dependsOn = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>mask</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <span class="xref">NativeList</span>&lt;TKey&gt;</dt>
+    <dd></dd>
+    <dt><code>dependsOn</code> <span class="xref">JobHandle</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Remove_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Remove*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Remove_Unity_Collections_FixedString64Bytes_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Remove(Unity.Collections.FixedString64Bytes)">
+  Remove(FixedString64Bytes)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Remove(FixedString64Bytes attributeName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>attributeName</code> <span class="xref">FixedString64Bytes</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_RemoveOtherTypes_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.RemoveOtherTypes*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_RemoveOtherTypes_Unity_Collections_FixedString64Bytes_Gbros_Core_Attributes_AttributeValueType_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.RemoveOtherTypes(Unity.Collections.FixedString64Bytes,Gbros.Core.Attributes.AttributeValueType)">
+  RemoveOtherTypes(FixedString64Bytes, AttributeValueType)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveOtherTypes(FixedString64Bytes attributeName, AttributeValueType valueType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>attributeName</code> <span class="xref">FixedString64Bytes</span></dt>
+    <dd></dd>
+    <dt><code>valueType</code> <a class="xref" href="Gbros.Core.Attributes.AttributeValueType.html">AttributeValueType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_Remove_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Remove*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_Remove__1_Gbros_Core_Attributes_AttributeId___0__" data-uid="Gbros.Core.Attributes.AttributeDomain`1.Remove``1(Gbros.Core.Attributes.AttributeId{``0})">
+  Remove&lt;T&gt;(AttributeId&lt;T&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Remove&lt;T&gt;(AttributeId&lt;T&gt; id) where T : unmanaged</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_TryGetIndex_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGetIndex*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_TryGetIndex__0_System_Int32__" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGetIndex(`0,System.Int32@)">
+  TryGetIndex(TKey, out int)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetIndex(TKey key, out int index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd></dd>
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_TryGetKey_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGetKey*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_TryGetKey_System_Int32__0__" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGetKey(System.Int32,`0@)">
+  TryGetKey(int, out TKey)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetKey(int index, out TKey key)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>key</code> <span class="xref">TKey</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Core_Attributes_AttributeDomain_1_TryGet_" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGet*"></a>
+
+  <h3 id="Gbros_Core_Attributes_AttributeDomain_1_TryGet__1_Gbros_Core_Attributes_AttributeId___0__Unity_Collections_NativeArray___0___" data-uid="Gbros.Core.Attributes.AttributeDomain`1.TryGet``1(Gbros.Core.Attributes.AttributeId{``0},Unity.Collections.NativeArray{``0}@)">
+  TryGet&lt;T&gt;(AttributeId&lt;T&gt;, out NativeArray&lt;T&gt;)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGet&lt;T&gt;(AttributeId&lt;T&gt; id, out NativeArray&lt;T&gt; array) where T : unmanaged</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Gbros.Core.Attributes.AttributeId-1.html">AttributeId</a>&lt;T&gt;</dt>
+    <dd></dd>
+    <dt><code>array</code> <span class="xref">NativeArray</span>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

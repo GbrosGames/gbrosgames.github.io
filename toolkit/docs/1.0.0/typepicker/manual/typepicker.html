@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Configure TypePicker | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Configure TypePicker | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.typepicker.manual.typepicker">
+<h1 id="configure-typepicker">Configure TypePicker</h1>
+
+<h2 id="enable-the-drawer">Enable the drawer</h2>
+<p>Choose one Inspector renderer in <strong>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Scripting Define Symbols</strong> for the active build target:</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Add in Player Settings</th>
+<th>Supplied by integration</th>
+<th>Keep absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core with Gbros Inspector</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Odin Inspector</td>
+<td><code>GBROS_TYPEPICKER</code></td>
+<td>Odin supplies <code>ODIN_INSPECTOR</code></td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+<tr>
+<td>Core with Splines</td>
+<td><code>GBROS_INSPECTOR</code>, <code>GBROS_TYPEPICKER</code></td>
+<td>None</td>
+<td><code>ODIN_INSPECTOR</code>, <code>GBROS_ODIN_BRIDGE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Let Unity recompile after changing the symbols. Installing Core alone does not enable TypePicker or select a renderer. Odin must provide <code>ODIN_INSPECTOR</code>; do not add it manually. <code>GBROS_ODIN_BRIDGE</code> enables Core's optional Odin attribute bridge; the setups above keep it disabled. The TypePicker define controls editor registration and does not change runtime serialization by itself.</p>
+<p>The Core clean-consumer checks on Unity <code>6000.7.0f1</code> and Windows validate
+managed-reference assignment, replacement, clearing, nested graphs, collections,
+Undo/Redo, multi-object assignment, prefab reopen, and a warning-free development-player
+build. The Odin profile validates its enabled configuration, <code>OdinEditor</code> mapping, and
+the TypePicker coexistence drawer. Odin does not initialize its generated editors in
+batch mode, so actual interactive Odin Inspector selection has not been verified by
+that profile. Other platforms, render pipelines, and reload configurations are
+outside this evidence.</p>
+<h2 id="annotate-a-managed-reference-field">Annotate a managed-reference field</h2>
+<p>Use <code>[SerializeReference]</code> on an interface, abstract base, or polymorphic concrete field. Add
+<code>[TypePicker]</code> when the field needs options different from the default nested picker:</p>
+<ul>
+<li><code>AllowNull</code> controls whether the selected value can be cleared;</li>
+<li><code>PreferInline</code> requests inline rendering when the selected value can be flattened;</li>
+<li><code>ShowConcreteAliases</code> includes concrete and generated collection aliases;</li>
+<li><code>AllowEditorTypes</code> permits compatible managed-reference types from editor assemblies for
+that field only.</li>
+</ul>
+<p><code>AllowEditorTypes</code> is for authoring-only data that will not be included in a player build. It
+does not propagate into nested managed-reference fields.</p>
+<p>Apply <code>[TypePickerType]</code> to selectable classes to set a display name, category, order, hidden
+state, and inline mode. <code>SingleProperty</code> and <code>FlattenManagedReferenceChild</code> inline modes
+require <code>InlineMemberName</code> to identify the member that is rendered inline. Generic providers
+can use <code>[TypePickerGenericParameterSource]</code> to declare the base type and parameter index used
+when constructing compatible generic candidates.</p>
+<h2 id="managed-reference-collections">Managed-reference collections</h2>
+<p><code>TypePickerManagedReferenceList&lt;T&gt;</code> and <code>TypePickerManagedReferenceArray&lt;T&gt;</code> store their
+elements through <code>[SerializeReference]</code>; they are appropriate when each element may have a
+different concrete type. Their collection operations use managed arrays/lists and therefore
+allocate when an array grows or an element is inserted.</p>
+<p><code>TypePickerSerializedList&lt;T&gt;</code> and <code>TypePickerSerializedArray&lt;T&gt;</code> use ordinary
+<code>[SerializeField]</code> storage for homogeneous serializable values. They are not a replacement
+for polymorphic managed references.</p>
+<p><code>SerializableDictionary&lt;TKey,TValue&gt;</code> serializes parallel key/value lists and reconstructs a
+runtime dictionary in <code>OnAfterDeserialize</code>. Keys must be non-null and duplicate keys resolve
+to the last serialized value. Mutating the dictionary synchronizes the serialized lists;
+enumeration exposes the runtime dictionary.</p>
+<h2 id="custom-editor-integrations">Custom editor integrations</h2>
+<p><code>TypePickerPropertyElementFactory.RegisterCustomElementProvider</code> adds a UI Toolkit factory
+that runs in registration order. A provider receives the <code>SerializedProperty</code> and resolved
+<code>TypePickerFieldOptions</code>; it returns a custom <code>VisualElement</code> or <code>null</code> to let the standard
+TypePicker element handle the property. Registering the same delegate twice has no effect.
+Call <code>UnregisterCustomElementProvider</code> when an integration has a shorter lifetime than the
+current editor domain. Passing a null provider to registration throws
+<code>ArgumentNullException</code>; passing null to unregistration is ignored.</p>
+<p><code>TypePickerTypeMetadataRegistry.Register</code> supplies runtime editor metadata for a type and
+clears the candidate/metadata caches. The registry is editor state and should be rebuilt after
+an editor-domain reload. The optional Odin drawer delegates to the same TypePicker property
+layout for properties recognized by <code>TypePickerPropertyUtility</code>.</p>
+<h2 id="boundaries-and-limitations">Boundaries and limitations</h2>
+<p>TypePicker is an Inspector authoring tool, not a runtime type-discovery service. The runtime
+assembly contains no picker UI and the editor assembly must not be referenced by player code.
+The candidate list is reflection- and editor-cache based; large managed-reference type graphs
+increase domain reload and picker search cost. Keep selectable types discoverable and use
+categories, order, and hidden metadata to keep large lists navigable.</p>
+<p>The module has no packaged sample scene. Its editor behaviour is covered by the Core Inspector
+TypePicker tests, including inline managed-reference visibility and nested conditional fields.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

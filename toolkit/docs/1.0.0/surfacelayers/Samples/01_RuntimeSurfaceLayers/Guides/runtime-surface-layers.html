@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Runtime Surface Layers | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Runtime Surface Layers | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../../../../public/gbros-logo.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.surfacelayers.samples.runtime-surface-layers">
+<h1 id="runtime-surface-layers">Runtime Surface Layers</h1>
+
+<p>This sample uses material-authored <code>SurfaceLayerDefinition</code> data to compile directional
+surface transitions at runtime and apply them to ordinary Unity <code>MeshRenderer</code> objects.</p>
+<h2 id="open-the-sample">Open the sample</h2>
+<p>The Asset Store package already includes this sample. With the UPM package, first import <strong>Runtime
+Surface Layers</strong> from the <strong>Samples</strong> tab of Gbros Surface Layers in Package Manager.</p>
+<p>Open <code>Scenes/Runtime Surface Layers.unity</code>. The scene contains a central monolith and two
+differently scaled sentinels. Two share <code>Ground Surface Set.mat</code>, with a local Top angle
+override on layer zero of one consumer. The third uses <code>Warm Ground Surface Set.mat</code>.</p>
+<h2 id="what-to-inspect">What to inspect</h2>
+<ul>
+<li>Open the shared material and edit its complete Layers list, Rendering and Surface Boundary.</li>
+<li>Expand <code>Materials/Ground Surface Set.mat</code> to select Earth And Grass, Stone and Rim. These owned materials can be dragged into other sets. Warm Ground Surface Set owns the Warm Earth And Grass Material Variant; both sets share Stone and Rim.</li>
+<li>Expand Local Overrides on one renderer, enable a value, and reset it to inheritance.</li>
+<li>Assign the shared set once through Surface Material. It contains Earth And Grass, Stone and Rim, with textures and directional settings. The ordinary monolith mesh displays layer zero; multi-region generators select the other indices.</li>
+<li>Switch the triplanar coordinate space between <code>Local</code> and <code>World</code> on the differently scaled
+sentinels.</li>
+<li>Adjust the directional angle limits, boundary width, profile, and edge noise.</li>
+<li>Compare the <code>Top2</code> and <code>All4</code> sampling budgets.</li>
+<li>Disable a <code>SurfaceLayerRendererComponent</code> and verify that the original renderer materials
+and property blocks return.</li>
+</ul>
+<p>The component compiles the provider once per execution, applies the resulting runtime handle
+after decoration, and disposes it when disabled or destroyed. The scene is built from the
+clean <code>Runtime Layered Monoliths</code> prefab and uses the public sample presentation runtime.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

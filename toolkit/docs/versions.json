@@ -1,0 +1,6 @@
+{
+  "schema": "gbros.toolkit-docs-catalog/1",
+  "releases": [
+    {"slot": "1.0.0", "version": "1.0.0", "label": "1.0.0", "path": "1.0.0/"}
+  ]
+}

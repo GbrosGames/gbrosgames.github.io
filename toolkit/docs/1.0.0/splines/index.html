@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Gbros Splines | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Gbros Splines | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../manual/toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="gbros.splines">
+<h1 id="gbros-splines">Gbros Splines</h1>
+
+<p>Gbros Splines contains runtime components and supporting logic for procedural spline creation, processing, selection, distribution, and shape operations.</p>
+<p>The package is <code>com.gbros.splines</code>. Its version, supported Unity version, and dependency requirements
+are declared in <code>package.json</code>, which the Asset Store version ships as <code>Product.json</code>. It depends on
+<code>com.gbros.core</code>, and its base runtime is independent of Grid and Mesh adapter packages.</p>
+<p>For an existing project, follow the <a href="CHANGELOG.html#upgrade-guide">0.5.0 upgrade guide</a> and every earlier
+upgrade guide in the same changelog after your installed version, together with the Core <code>0.4.0</code> upgrade
+guide and every earlier Core guide after your installed Core version. These versions rename or replace serialized
+inputs, and values saved under a previous field name must be assigned again. Saved-content checks of the retained
+prereleases do not establish compatibility with assets saved before the provider conversions.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source container</td>
+<td>A <code>SplineContainer</code> read by a component or processor.</td>
+</tr>
+<tr>
+<td>Target container</td>
+<td>A <code>SplineContainer</code> written by a component or processor.</td>
+</tr>
+<tr>
+<td>Provider</td>
+<td>Inspector-configured value source used to locate containers, points, splines, or settings.</td>
+</tr>
+<tr>
+<td>Processor</td>
+<td>Runtime logic that performs the actual spline operation outside the authoring layer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">Getting started</h2>
+<p>Begin with <a href="manual/workflows.html">Spline workflows</a> for creation, offset, boolean, distribution,
+selection, and modifier operations. Open a workflow from the
+<a href="Samples/index.html">curated sample set</a>, which also explains where to find the samples. <strong>Offset
+Closed Shape</strong> is the recommended first sample; the set also includes
+point-based construction, boolean operations, area distribution and authoring, path modifiers,
+workflow tools, and knot connections.</p>
+<h2 id="editing-and-regeneration">Editing and Regeneration</h2>
+<p>When assembling your own workflow, keep authored inputs separate from generated containers. A change
+detection listener can execute the workflow after an authored spline changes; exclude generated
+containers from its source selection.</p>
+<h2 id="package-scope">Package scope</h2>
+<p>Base Splines documentation covers spline authoring, processing, and spline knot motion bindings used
+by sample timelines. Grid and mesh workflows remain in
+their internal adapter boundaries and are not included in this package.</p>
+<h2 id="technical-guides">Technical Guides</h2>
+<ul>
+<li><a href="manual/workflows.html">Spline workflows</a> — create, offset, combine, distribute, select and modify paths.</li>
+<li><a href="manual/adapters.html">Spline adapters</a> — connect Splines to Grid and Mesh workflows without moving shared contracts into either module.</li>
+<li><a href="manual/knot-constraints.html">Connecting spline knots</a> — execution, providers, coordinate spaces and limitations of knot constraints.</li>
+</ul>
+<h2 id="samples">Samples</h2>
+<ul>
+<li><a href="Samples/index.html">Importable Splines samples</a> — choose a workflow and find its sample guide.</li>
+<li><a href="Samples/path-modifiers.html">Path Modifiers</a> — compare randomization, arrays, obstacle avoidance, and bridge boundaries.</li>
+<li><a href="Samples/joined-segments.html">Joined Segments</a> — connect endpoints across separate spline containers.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MetaballSourceComponent | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MetaballSourceComponent | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Meshes.MetaballSourceComponent">
+
+
+
+  <h1 id="Gbros_Meshes_MetaballSourceComponent" data-uid="Gbros.Meshes.MetaballSourceComponent" class="text-break">
+Class MetaballSourceComponent  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Meshes.html">Meshes</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Meshes.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class MetaballSourceComponent : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MetaballSourceComponent</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Gbros.Meshes.MetaballColliderSourceComponent.html">MetaballColliderSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Meshes.MetaballFieldRecipeSourceComponent.html">MetaballFieldRecipeSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Meshes.MetaballMeshSourceComponent.html">MetaballMeshSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Meshes.MetaballPointsSourceComponent.html">MetaballPointsSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Meshes.MetaballPrimitiveSourceComponent.html">MetaballPrimitiveSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Meshes.SplineAdapters.MetaballSplineSourceComponent.html">MetaballSplineSourceComponent</a></div>
+      <div><a class="xref" href="Gbros.Splines.MeshAdapters.MetaballPolygonSourceComponent.html">MetaballPolygonSourceComponent</a></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent__ctor_" data-uid="Gbros.Meshes.MetaballSourceComponent.#ctor*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent__ctor" data-uid="Gbros.Meshes.MetaballSourceComponent.#ctor">
+  MetaballSourceComponent()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected MetaballSourceComponent()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_composition" data-uid="Gbros.Meshes.MetaballSourceComponent.composition">
+  composition
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[InlineProperty]
+[Title(&quot;Composition&quot;, true)]
+public MetaballSourceSettings composition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Meshes.MetaballSourceSettings.html">MetaballSourceSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_ExecutionOrder_" data-uid="Gbros.Meshes.MetaballSourceComponent.ExecutionOrder*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_ExecutionOrder" data-uid="Gbros.Meshes.MetaballSourceComponent.ExecutionOrder">
+  ExecutionOrder
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int ExecutionOrder { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_StableId_" data-uid="Gbros.Meshes.MetaballSourceComponent.StableId*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_StableId" data-uid="Gbros.Meshes.MetaballSourceComponent.StableId">
+  StableId
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string StableId { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_blend_" data-uid="Gbros.Meshes.MetaballSourceComponent.blend*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_blend" data-uid="Gbros.Meshes.MetaballSourceComponent.blend">
+  blend
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; blend { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_operation_" data-uid="Gbros.Meshes.MetaballSourceComponent.operation*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_operation" data-uid="Gbros.Meshes.MetaballSourceComponent.operation">
+  operation
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, MetaballOperation&gt; operation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Meshes.MetaballOperation.html">MetaballOperation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_smoothness_" data-uid="Gbros.Meshes.MetaballSourceComponent.smoothness*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_smoothness" data-uid="Gbros.Meshes.MetaballSourceComponent.smoothness">
+  smoothness
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; smoothness { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_NotifySourceChanged_" data-uid="Gbros.Meshes.MetaballSourceComponent.NotifySourceChanged*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_NotifySourceChanged" data-uid="Gbros.Meshes.MetaballSourceComponent.NotifySourceChanged">
+  NotifySourceChanged()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void NotifySourceChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_OnDidApplyAnimationProperties_" data-uid="Gbros.Meshes.MetaballSourceComponent.OnDidApplyAnimationProperties*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_OnDidApplyAnimationProperties" data-uid="Gbros.Meshes.MetaballSourceComponent.OnDidApplyAnimationProperties">
+  OnDidApplyAnimationProperties()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnDidApplyAnimationProperties()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_OnDisable_" data-uid="Gbros.Meshes.MetaballSourceComponent.OnDisable*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_OnDisable" data-uid="Gbros.Meshes.MetaballSourceComponent.OnDisable">
+  OnDisable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnDisable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_OnEnable_" data-uid="Gbros.Meshes.MetaballSourceComponent.OnEnable*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_OnEnable" data-uid="Gbros.Meshes.MetaballSourceComponent.OnEnable">
+  OnEnable()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnEnable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_OnValidate_" data-uid="Gbros.Meshes.MetaballSourceComponent.OnValidate*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_OnValidate" data-uid="Gbros.Meshes.MetaballSourceComponent.OnValidate">
+  OnValidate()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnValidate()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_Reset_" data-uid="Gbros.Meshes.MetaballSourceComponent.Reset*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_Reset" data-uid="Gbros.Meshes.MetaballSourceComponent.Reset">
+  Reset()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void Reset()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Gbros_Meshes_MetaballSourceComponent_TryCompileField_" data-uid="Gbros.Meshes.MetaballSourceComponent.TryCompileField*"></a>
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_TryCompileField_UnityEngine_Transform_Gbros_Meshes_MetaballProgramBuilder_System_String__" data-uid="Gbros.Meshes.MetaballSourceComponent.TryCompileField(UnityEngine.Transform,Gbros.Meshes.MetaballProgramBuilder,System.String@)">
+  TryCompileField(Transform, MetaballProgramBuilder, out string)
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract bool TryCompileField(Transform owner, MetaballProgramBuilder builder, out string error)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>owner</code> <span class="xref">Transform</span></dt>
+    <dd></dd>
+    <dt><code>builder</code> <a class="xref" href="Gbros.Meshes.MetaballProgramBuilder.html">MetaballProgramBuilder</a></dt>
+    <dd></dd>
+    <dt><code>error</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Gbros_Meshes_MetaballSourceComponent_Changed" data-uid="Gbros.Meshes.MetaballSourceComponent.Changed">
+  Changed
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;MetaballSourceComponent&gt; Changed</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Gbros.Meshes.MetaballSourceComponent.html">MetaballSourceComponent</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

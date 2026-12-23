@@ -1,0 +1,301 @@
+/* =============================================================
+   Gbros Toolkit docs — brand layer for the DocFX "modern" template.
+   Served at /toolkit/docs/brand.css; every docs version loads it from
+   its header script (release.json: site.brandStylesheetUrl = ../brand.css).
+   Colours and type come from the site tokens. Only colours, fonts and the
+   logo change here: no layout, so search, the sidebar and API pages keep
+   DocFX's own structure.
+   ============================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* ---------- CORE PALETTE ---------- */
+
+  /* Tenebrist blacks — the foundation. Most surfaces live here. */
+  --ink-void:        #000000;   /* absolute black, used full-bleed */
+  --ink-deep:        #07070a;   /* page bg, a hair off pure black  */
+  --ink-night:       #0e0e12;   /* card/panel surfaces             */
+  --ink-stone:       #16161b;   /* raised surfaces, hover bg       */
+  --ink-grave:       #1f1f25;   /* borders, divider lines on dark  */
+  --ink-iron:        #2a2a32;   /* hairlines, disabled fills       */
+
+  /* Torch Gold — signature accent. Use sparingly, like candlelight. */
+  --gold-ember:      #2a1a05;   /* deep glow, shadows under torch  */
+  --gold-flame:      #8a5a14;   /* burnished, struck-metal mid     */
+  --gold-torch:      #c8932b;   /* THE signature                   */
+  --gold-flare:      #e6b455;   /* lit highlight, hover            */
+  --gold-spark:      #f6dca0;   /* small text on dark, glints      */
+
+  /* Parchment — the rare light surface. Manuscripts, codices. */
+  --parchment-fog:   #ece4d2;   /* aged page                       */
+  --parchment-cream: #f5efde;   /* fresher vellum                  */
+  --parchment-bone:  #faf6ec;   /* near-white but never pure       */
+
+  /* Wine — a single accent of saved blood, used at most once per view. */
+  --wine-clot:       #3a0f12;
+  --wine-deep:       #6b1820;
+  --wine-blood:      #9a232c;
+
+  /* ---------- SEMANTIC TOKENS ---------- */
+
+  /* Backgrounds */
+  --bg-canvas:       var(--ink-deep);    /* page background */
+  --bg-surface:      var(--ink-night);   /* cards, panels   */
+  --bg-raised:       var(--ink-stone);   /* hover, popover  */
+  --bg-sunken:       var(--ink-void);    /* recessed wells  */
+  --bg-parchment:    var(--parchment-cream);
+
+  /* Foregrounds — on dark */
+  --fg-1:            #f1ece0;   /* primary text on dark, parchment-tinted */
+  --fg-2:            #b9b2a2;   /* secondary, subdued                     */
+  --fg-3:            #6e6a60;   /* tertiary, captions, metadata           */
+  --fg-4:            #3d3a35;   /* quaternary, disabled                   */
+
+  /* Foregrounds — on parchment (inverse mode) */
+  --fg-on-light-1:   #0a0a0a;
+  --fg-on-light-2:   #3a3a3a;
+  --fg-on-light-3:   #6e6a60;
+
+  /* Accent */
+  --accent:          var(--gold-torch);
+  --accent-hover:    var(--gold-flare);
+  --accent-press:    var(--gold-flame);
+  --accent-soft:     var(--gold-ember);
+  --accent-on:       var(--ink-void);    /* text color when on accent */
+
+  /* Borders */
+  --border-1:        var(--ink-grave);   /* default hairline   */
+  --border-2:        var(--ink-iron);    /* stronger, focused  */
+  --border-gold:     var(--gold-flame);  /* heraldic emphasis  */
+
+  /* Status — kept dim; this brand whispers, doesn't shout. */
+  --status-success:  #6b8e4e;
+  --status-warning:  var(--gold-torch);
+  --status-danger:   var(--wine-blood);
+  --status-info:     #5a7a8e;
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display:    "Cinzel", "Trajan Pro", "Cormorant Garamond", "Times New Roman", serif;
+  --font-body:       "Spectral", "Iowan Old Style", "Hoefler Text", "Garamond", Georgia, serif;
+  --font-mono:       "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --font-sans:       "Inter", -apple-system, "Segoe UI", system-ui, sans-serif; /* fallback only, avoid */
+
+  /* ---------- TYPE SCALE ---------- */
+  /* Modular scale, ratio ≈ 1.250 (major third), anchored 16px */
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-md:   16px;
+  --fs-lg:   18px;
+  --fs-xl:   22px;
+  --fs-2xl:  28px;
+  --fs-3xl:  36px;
+  --fs-4xl:  46px;
+  --fs-5xl:  60px;
+  --fs-6xl:  78px;
+  --fs-7xl:  104px;
+
+  /* Line heights */
+  --lh-tight:  1.02;
+  --lh-snug:   1.18;
+  --lh-normal: 1.45;
+  --lh-prose:  1.65;
+
+  /* Letter spacing — Cinzel sets best with positive tracking on caps */
+  --tracking-tightest: -0.02em;
+  --tracking-tight:    -0.01em;
+  --tracking-normal:    0;
+  --tracking-wide:      0.04em;
+  --tracking-wider:     0.08em;
+  --tracking-widest:    0.18em;   /* heraldic eyebrow caps */
+
+  /* Weights */
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-heavy:     800;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10: 128px;
+
+  /* ---------- RADII ---------- */
+  /* Subtle. This brand is forged metal & vellum, not bubbly software. */
+  --radius-none: 0;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;
+
+  /* ---------- ELEVATION / SHADOW ----------
+     Tenebrism: shadow is the absence of torchlight. Two systems:
+     1. Outer shadow — sits in the void, almost invisible
+     2. Inner ember — gold rim glow, sparingly                    */
+  --shadow-1: 0 1px 0 rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.5);
+  --shadow-2: 0 2px 0 rgba(0,0,0,0.7), 0 8px 24px rgba(0,0,0,0.6);
+  --shadow-3: 0 4px 0 rgba(0,0,0,0.8), 0 18px 48px rgba(0,0,0,0.7);
+  --shadow-ember: 0 0 0 1px var(--gold-flame), 0 0 24px -4px rgba(200,147,43,0.35);
+  --shadow-inner-well: inset 0 1px 0 rgba(255,255,255,0.02), inset 0 -1px 0 rgba(0,0,0,0.6);
+
+  /* ---------- MOTION ---------- */
+  /* Slow, deliberate. Like candlelight. Avoid spring/bounce. */
+  --ease-candle:   cubic-bezier(0.25, 0.1, 0.2, 1);
+  --ease-strike:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emerge:   cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:      120ms;
+  --dur-normal:    220ms;
+  --dur-slow:      400ms;
+  --dur-cinematic: 800ms;
+}
+
+/* ---------- Dark (the brand look) ---------- */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: var(--bg-canvas);
+  --bs-body-color: var(--fg-1);
+  --bs-emphasis-color: var(--fg-1);
+  --bs-secondary-color: var(--fg-2);
+  --bs-tertiary-color: var(--fg-3);
+  --bs-secondary-bg: var(--bg-raised);
+  --bs-tertiary-bg: var(--bg-surface);
+  --bs-border-color: var(--border-1);
+  --bs-border-color-translucent: var(--border-1);
+  --bs-heading-color: var(--fg-1);
+  --bs-link-color: var(--gold-torch);
+  --bs-link-color-rgb: 200, 147, 43;
+  --bs-link-hover-color: var(--gold-flare);
+  --bs-link-hover-color-rgb: 230, 180, 85;
+  --bs-code-color: var(--gold-spark);
+  --bs-highlight-bg: var(--gold-ember);
+  --bs-primary: var(--gold-torch);
+  --bs-primary-rgb: 200, 147, 43;
+  --bs-primary-text-emphasis: var(--gold-flare);
+  --bs-primary-bg-subtle: var(--gold-ember);
+  --bs-primary-border-subtle: var(--gold-flame);
+  --bs-warning-text-emphasis: var(--gold-flare);
+  --bs-warning-bg-subtle: var(--gold-ember);
+  --bs-warning-border-subtle: var(--gold-flame);
+  --bs-focus-ring-color: rgba(230, 180, 85, .35);
+}
+
+/* ---------- Light (parchment) ---------- */
+[data-bs-theme="light"] {
+  --bs-body-bg: var(--parchment-bone);
+  --bs-body-color: var(--fg-on-light-1);
+  --bs-secondary-color: var(--fg-on-light-2);
+  --bs-tertiary-color: var(--fg-on-light-3);
+  --bs-secondary-bg: var(--parchment-fog);
+  --bs-tertiary-bg: var(--parchment-cream);
+  --bs-link-color: var(--gold-flame);
+  --bs-link-color-rgb: 138, 90, 20;
+  --bs-link-hover-color: var(--gold-ember);
+  --bs-link-hover-color-rgb: 42, 26, 5;
+  --bs-primary: var(--gold-flame);
+  --bs-primary-rgb: 138, 90, 20;
+  --bs-focus-ring-color: rgba(138, 90, 20, .3);
+  --bs-code-color: var(--wine-deep);
+}
+
+/* ---------- Type ---------- */
+body {
+  font-family: var(--font-body);
+}
+
+/* Cinzel is all capitals, so it is kept to the wordmark and the top two heading levels of
+   manual pages. Smaller headings and every API reference heading (type and member names,
+   where letter case carries meaning) stay in Spectral. */
+.navbar-brand,
+article h1,
+article h2 {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-wide);
+}
+
+article h1 { font-weight: var(--fw-semibold); }
+
+h3, h4, h5, h6,
+body[data-yaml-mime="ManagedReference"] article h1,
+body[data-yaml-mime="ManagedReference"] article h2 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+code, kbd, pre, samp,
+.hljs {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Header: the shield, the wordmark, the torch line ---------- */
+[data-bs-theme="dark"] header.bg-body {
+  background-color: rgba(7, 7, 10, .92) !important;
+  border-bottom-color: var(--border-1) !important;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--fw-bold);
+  font-size: 13px;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--bs-body-color);
+}
+
+.navbar-brand:hover { color: var(--bs-link-hover-color); }
+
+/* The snapshot ships a flat black shield (inverted in dark mode). Swap it for the site's
+   lit shield with a pseudo-element, which every browser supports, and hide the original. */
+#logo { display: none; }
+
+.navbar-brand::before {
+  content: "";
+  flex: none;
+  width: 27px;
+  height: 32px;
+  margin-right: .6rem;
+  background: url("../../assets/img/brand/logo-mark.webp") center / contain no-repeat;
+}
+
+[data-bs-theme="dark"] .navbar-brand::before {
+  filter: drop-shadow(0 0 6px rgba(230, 150, 50, .45));
+}
+
+/* Release label and version dropdown from the snapshot's header script */
+.gbros-release-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.gbros-version-select {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  border-color: var(--bs-border-color);
+}
+
+/* ---------- Links and accents ---------- */
+article a:not(.btn) {
+  text-underline-offset: .2em;
+  text-decoration-color: rgba(var(--bs-link-color-rgb), .35);
+}
+
+article a:not(.btn):hover { text-decoration-color: currentColor; }
+
+.toc .nav > li > a.active,
+.toc a.active,
+.affix a.active {
+  color: var(--bs-link-color);
+}
+
+::selection { background: var(--gold-flame); color: var(--ink-void); }

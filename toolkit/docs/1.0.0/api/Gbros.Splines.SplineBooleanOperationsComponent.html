@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SplineBooleanOperationsComponent | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SplineBooleanOperationsComponent | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Splines.SplineBooleanOperationsComponent">
+
+
+
+  <h1 id="Gbros_Splines_SplineBooleanOperationsComponent" data-uid="Gbros.Splines.SplineBooleanOperationsComponent" class="text-break">
+Class SplineBooleanOperationsComponent  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Splines.html">Splines</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Splines.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SplineBooleanOperationsComponent : ExecutableComponent</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html">ExecutableComponent</a></div>
+      <div><span class="xref">SplineBooleanOperationsComponent</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabName">ExecutableComponent.SettingsTabName</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabOrder">ExecutableComponent.SettingsTabOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsSuppressExecutionLogs">ExecutableComponent.DiagnosticsSuppressExecutionLogs</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionOrder">ExecutableComponent.ExecutionOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionMode">ExecutableComponent.ExecutionMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteOnStart">ExecutableComponent.ExecuteOnStart</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_BeforeExecuted">ExecutableComponent.BeforeExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_AfterExecuted">ExecutableComponent.AfterExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreview">ExecutableComponent.realtimePreview</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreviewExecutionScope">ExecutableComponent.realtimePreviewExecutionScope</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Execute">ExecutableComponent.Execute()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfButton">ExecutableComponent.ExecuteSelfButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildrenButton">ExecutableComponent.ExecuteChildrenButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRootButton">ExecutableComponent.ExecuteRootButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_PrintButton">ExecutableComponent.PrintButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnValidate">ExecutableComponent.OnValidate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelf_System_Boolean_">ExecutableComponent.ExecuteSelf(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildren_System_Boolean_">ExecutableComponent.ExecuteChildren(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfAndChildren">ExecutableComponent.ExecuteSelfAndChildren()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRoot">ExecutableComponent.ExecuteRoot()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Print">ExecutableComponent.Print()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Initialize">ExecutableComponent.Initialize()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnExecuted">ExecutableComponent.OnExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnLastChildExecuted">ExecutableComponent.OnLastChildExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutingComponents">ExecutableComponent.ExecutingComponents</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionStarted">ExecutableComponent.DiagnosticsExecutionStarted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionFinished">ExecutableComponent.DiagnosticsExecutionFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchStarting">ExecutableComponent.ExecutionBatchStarting</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchFinished">ExecutableComponent.ExecutionBatchFinished</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Splines_SplineBooleanOperationsComponent__ctor_" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.#ctor*"></a>
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent__ctor" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.#ctor">
+  SplineBooleanOperationsComponent()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SplineBooleanOperationsComponent()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_Operations" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.Operations">
+  Operations
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Operations&quot;, true)]
+[InfoBox(&quot;Boolean operations are performed sequentially: Union combines all splines, Intersection finds overlapping regions, Difference subtracts second from first, XOR finds non-overlapping regions.&quot;, InfoMessageType.None)]
+[ListDrawerSettings(DraggableItems = true, ShowIndexLabels = true)]
+public IValueCollectionProvider&lt;Transform, SplineBooleanOperation&gt; Operations</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueCollectionProvider-2.html">IValueCollectionProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="Gbros.Splines.SplineBooleanOperation.html">SplineBooleanOperation</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_TargetContainer" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.TargetContainer">
+  TargetContainer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Target&quot;, true)]
+[Required(&quot;Target container is required for output&quot;)]
+public IValueProvider&lt;Transform, SplineContainer&gt; TargetContainer</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">SplineContainer</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_knotMergeDistance" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.knotMergeDistance">
+  knotMergeDistance
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+public IValueProvider&lt;Transform, float&gt; knotMergeDistance</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_openSplineMode" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.openSplineMode">
+  openSplineMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Open Spline Handling&quot;, true)]
+[InfoBox(&quot;When the first operation contains open splines, they are clipped against subsequent closed polygons. The mode below determines which segments are kept.&quot;, InfoMessageType.None)]
+[EnumToggleButtons]
+public SplineOpenPathMode openSplineMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Splines.SplineOpenPathMode.html">SplineOpenPathMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_overrideTangentMode" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.overrideTangentMode">
+  overrideTangentMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Tangent Settings&quot;, true)]
+public bool overrideTangentMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_segmentPrecision" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.segmentPrecision">
+  segmentPrecision
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+public IValueProvider&lt;Transform, float&gt; segmentPrecision</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_simplifyEpsilon" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.simplifyEpsilon">
+  simplifyEpsilon
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Simplification&quot;, true)]
+public IValueProvider&lt;Transform, float&gt; simplifyEpsilon</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_tangentMode" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.tangentMode">
+  tangentMode
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+[ShowIf(&quot;overrideTangentMode&quot;)]
+[EnumToggleButtons]
+public TangentMode tangentMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">TangentMode</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_treatClosedAsOpen" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.treatClosedAsOpen">
+  treatClosedAsOpen
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[TabGroup(&quot;Settings&quot;, Order = -1000)]
+public bool treatClosedAsOpen</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Splines_SplineBooleanOperationsComponent_ExecutionLayer_" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.ExecutionLayer*"></a>
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_ExecutionLayer" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.ExecutionLayer">
+  ExecutionLayer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override ExecutionLayer ExecutionLayer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Execution.ExecutionLayer.html">ExecutionLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Splines_SplineBooleanOperationsComponent_OnExecute_" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.OnExecute*"></a>
+
+  <h3 id="Gbros_Splines_SplineBooleanOperationsComponent_OnExecute" data-uid="Gbros.Splines.SplineBooleanOperationsComponent.OnExecute">
+  OnExecute()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void OnExecute()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

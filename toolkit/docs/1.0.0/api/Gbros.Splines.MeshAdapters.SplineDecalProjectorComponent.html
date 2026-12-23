@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SplineDecalProjectorComponent | Gbros Toolkit 1.0.0 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SplineDecalProjectorComponent | Gbros Toolkit 1.0.0 ">
+      
+      
+      <link rel="icon" href="../public/gbros-logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../public/gbros-logo.png" alt="Gbros Toolkit">
+            Gbros Toolkit
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent">
+
+
+
+  <h1 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent" class="text-break">
+Class SplineDecalProjectorComponent  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Gbros.html">Gbros</a>.<a class="xref" href="Gbros.Splines.html">Splines</a>.<a class="xref" href="Gbros.Splines.MeshAdapters.html">MeshAdapters</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Gbros.Splines.MeshAdapters.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SplineDecalProjectorComponent : ExecutableComponent</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html">ExecutableComponent</a></div>
+      <div><span class="xref">SplineDecalProjectorComponent</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabName">ExecutableComponent.SettingsTabName</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_SettingsTabOrder">ExecutableComponent.SettingsTabOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsSuppressExecutionLogs">ExecutableComponent.DiagnosticsSuppressExecutionLogs</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionOrder">ExecutableComponent.ExecutionOrder</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionMode">ExecutableComponent.ExecutionMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteOnStart">ExecutableComponent.ExecuteOnStart</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_BeforeExecuted">ExecutableComponent.BeforeExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_AfterExecuted">ExecutableComponent.AfterExecuted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreview">ExecutableComponent.realtimePreview</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_realtimePreviewExecutionScope">ExecutableComponent.realtimePreviewExecutionScope</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Execute">ExecutableComponent.Execute()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfButton">ExecutableComponent.ExecuteSelfButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildrenButton">ExecutableComponent.ExecuteChildrenButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRootButton">ExecutableComponent.ExecuteRootButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_PrintButton">ExecutableComponent.PrintButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnValidate">ExecutableComponent.OnValidate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelf_System_Boolean_">ExecutableComponent.ExecuteSelf(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteChildren_System_Boolean_">ExecutableComponent.ExecuteChildren(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteSelfAndChildren">ExecutableComponent.ExecuteSelfAndChildren()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecuteRoot">ExecutableComponent.ExecuteRoot()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Print">ExecutableComponent.Print()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_Initialize">ExecutableComponent.Initialize()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnExecuted">ExecutableComponent.OnExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_OnLastChildExecuted">ExecutableComponent.OnLastChildExecuted()</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutingComponents">ExecutableComponent.ExecutingComponents</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionStarted">ExecutableComponent.DiagnosticsExecutionStarted</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_DiagnosticsExecutionFinished">ExecutableComponent.DiagnosticsExecutionFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchStarting">ExecutableComponent.ExecutionBatchStarting</a>
+    </div>
+    <div>
+      <a class="xref" href="Gbros.Core.Execution.ExecutableComponent.html#Gbros_Core_Execution_ExecutableComponent_ExecutionBatchFinished">ExecutableComponent.ExecutionBatchFinished</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent__ctor_" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.#ctor*"></a>
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent__ctor" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.#ctor">
+  SplineDecalProjectorComponent()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SplineDecalProjectorComponent()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_debugLog" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.debugLog">
+  debugLog
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[FoldoutGroup(&quot;Debug&quot;, false)]
+[PropertyOrder(1000)]
+public bool debugLog</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_maskResolution" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.maskResolution">
+  maskResolution
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 5)]
+[Title(&quot;Projection&quot;, true)]
+public IValueProvider&lt;Transform, int&gt; maskResolution</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_maskTexture" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.maskTexture">
+  maskTexture
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowInInspector]
+public Texture2D maskTexture</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Texture2D</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_maskTextureProperty" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.maskTextureProperty">
+  maskTextureProperty
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 5)]
+public string maskTextureProperty</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_materialInstance" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.materialInstance">
+  materialInstance
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowInInspector]
+public Material materialInstance</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">Material</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_overridePriority" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.overridePriority">
+  overridePriority
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 5)]
+[Title(&quot;Priority&quot;, true)]
+[ToggleLeft]
+public bool overridePriority</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_precision" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.precision">
+  precision
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; precision</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_priority" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.priority">
+  priority
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[ShowIf(&quot;overridePriority&quot;)]
+public IValueProvider&lt;Transform, int&gt; priority</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_projectionDepth" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.projectionDepth">
+  projectionDepth
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; projectionDepth</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_projectorInstance" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.projectorInstance">
+  projectorInstance
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 5)]
+[Title(&quot;Runtime&quot;, true)]
+[ShowInInspector]
+public DecalProjector projectorInstance</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">DecalProjector</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_sourceMaterial" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.sourceMaterial">
+  sourceMaterial
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Material&quot;, true)]
+[Required]
+public IValueProvider&lt;Transform, Material&gt; sourceMaterial</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Material</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_splineContainer" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.splineContainer">
+  splineContainer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;Spline&quot;, true)]
+public IValueProvider&lt;Transform, SplineContainer&gt; splineContainer</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">SplineContainer</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_tileSize" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.tileSize">
+  tileSize
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[PropertySpace(SpaceBefore = 15)]
+[Title(&quot;TileSize&quot;, true)]
+public IValueProvider&lt;Transform, Vector2&gt; tileSize</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <span class="xref">Vector2</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_tileSizeProperty" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.tileSizeProperty">
+  tileSizeProperty
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string tileSizeProperty</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_transition" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.transition">
+  transition
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[InlineProperty]
+public SurfaceTransitionSettings transition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.SurfaceLayers.SurfaceTransitionSettings.html">SurfaceTransitionSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_verticalOffset" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.verticalOffset">
+  verticalOffset
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IValueProvider&lt;Transform, float&gt; verticalOffset</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Providers.IValueProvider-2.html">IValueProvider</a>&lt;<span class="xref">Transform</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_ExecutionLayer_" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.ExecutionLayer*"></a>
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_ExecutionLayer" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.ExecutionLayer">
+  ExecutionLayer
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override ExecutionLayer ExecutionLayer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Gbros.Core.Execution.ExecutionLayer.html">ExecutionLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_OnExecute_" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.OnExecute*"></a>
+
+  <h3 id="Gbros_Splines_MeshAdapters_SplineDecalProjectorComponent_OnExecute" data-uid="Gbros.Splines.MeshAdapters.SplineDecalProjectorComponent.OnExecute">
+  OnExecute()
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void OnExecute()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Gbros Toolkit 1.0.0 documentation.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
