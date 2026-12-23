@@ -1,41 +1,6 @@
-#logo {
-  width: 36px;
-  height: 36px;
-  margin-right: .5rem;
-  object-fit: contain;
-}
-
-[data-bs-theme="dark"] #logo {
-  filter: invert(1);
-}
-
-.gbros-release {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  margin-right: 1rem;
-  white-space: nowrap;
-}
-
-.gbros-release-label {
-  font-size: .875rem;
-  color: var(--bs-secondary-color);
-}
-
-.gbros-release-label.gbros-preview {
-  padding: .125rem .5rem;
-  border: 1px solid var(--bs-warning-border-subtle);
-  border-radius: var(--bs-border-radius-pill);
-  background-color: var(--bs-warning-bg-subtle);
-  color: var(--bs-warning-text-emphasis);
-}
-
-.gbros-version-select {
-  width: auto;
-}
-
-@media (max-width: 575.98px) {
-  .gbros-version-slot {
-    display: none;
-  }
-}
+/* The DocFX modern template links public/main.css from every page head, so stylesheets imported here
+   block the first paint. gbros.css holds this template's own rules; the docs build appends an
+   @import of the website brand stylesheet (release.json site.brandStylesheetUrl) after it, so the
+   brand overrides apply before the page is shown instead of after the header script runs. */
+@import url("gbros.css");
+@import url("../../brand.css");

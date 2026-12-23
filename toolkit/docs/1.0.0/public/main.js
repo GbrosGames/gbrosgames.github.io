@@ -18,13 +18,6 @@ async function readJson(url) {
   return response.json()
 }
 
-function addStylesheet(href) {
-  const link = create('link')
-  link.rel = 'stylesheet'
-  link.href = href
-  document.head.append(link)
-}
-
 function versionSelect(release, catalog, catalogUrl) {
   const releases = Array.isArray(catalog?.releases) ? catalog.releases : []
   if (releases.length < 2 || !releases.some(entry => entry.slot === release.slot)) return null
@@ -78,7 +71,6 @@ async function showRelease() {
   slot.id = 'gbros-version-slot'
   group.append(label, slot)
   brand.after(group)
-  if (release.site.brandStylesheetUrl) addStylesheet(new URL(release.site.brandStylesheetUrl, root).href)
   const catalogUrl = new URL(release.site.versionCatalogUrl, root)
   const select = versionSelect(release, await readJson(catalogUrl), catalogUrl)
   if (!select) return
